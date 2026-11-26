@@ -33,6 +33,10 @@ and examples (StubbedManagers shapes, mockito reference) are in the
   await tester.pumpAndSettle();
   ```
 - Use `tester.pumpAndSettle()` after tap / scroll / stream events.
+- Compare colours with `isSameColorAs(color)`, not `equals`: `Paint.color`
+  and other computed colours are rebuilt objects that don't compare `==`.
+- tapd widget tests run in the `en_CA` locale, so expected strings use
+  Canadian spelling ("Colour", not "Color").
 - Stub sync values with `thenReturn`; stub futures/streams with
   `thenAnswer((_) async => ...)` / `thenAnswer((_) => Stream.value(...))`.
 - **Test description casing** — descriptions must start with a capital letter, unless

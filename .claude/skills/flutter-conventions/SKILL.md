@@ -310,6 +310,11 @@ Widget _buildCoach(BuildContext context) {
 - For async content use **`AsyncBuilder.future`** or **`AsyncBuilder.stream`**
   in place of `FutureBuilder` and `StreamBuilder`. The `errorReason` parameter
   is required. Import: `package:adair_flutter_lib/widgets/async_builder.dart`.
+  **Exception:** a stream that only emits on change and has no initial
+  value (e.g. tapd's `PreferenceManager.stream` of changed keys) keeps a
+  plain `StreamBuilder`, which builds from current state before any event;
+  `AsyncBuilder` would show its loading state until the first change. Add a
+  comment saying why.
 
 ## Async / setState pattern
 

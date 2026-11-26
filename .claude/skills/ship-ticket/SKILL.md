@@ -115,8 +115,8 @@ before implementing.
 Run the `adair-code-audit` skill in pre-commit mode. Its Step 1 scans the
 main checkout's submodules, so give it the scope explicitly: the
 uncommitted changes in this worktree (and the lib worktree, if any). Its
-own steps cover format, tests, coverage, and ARB coverage, plus a findings
-review with the user.
+own steps cover format, tests, coverage, and ARB coverage. It applies its
+findings without asking, so don't stop for approval here.
 
 ## Step 6 — Verify on a device
 

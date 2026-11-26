@@ -24,8 +24,8 @@ codebase (full-audit mode, explicit opt-in only).
 **Start immediately.** Do not enter plan mode, present a plan, or ask for
 confirmation before launching Step 2's exploration agents — launching those
 four agents in parallel is the first action of this skill, right after Step 1
-(or immediately, in full-audit mode). Plan mode only ever applies later, at
-Step 4, after findings exist to review.
+(or immediately, in full-audit mode). Don't use plan mode at any point: the
+findings are applied without waiting for approval (Step 4).
 
 ---
 
@@ -183,14 +183,12 @@ After all four agents finish, compile results.
 - **Full-audit mode**: write to a plan file at
   `.claude/plans/flutter-audit-<date>.md`.
 - **Pre-commit mode**: hold the findings in-memory to prefix the final
-  checklist report (Step 11) — no separate plan file needed unless the
-  findings are extensive enough that plan-mode review is warranted.
+  checklist report (Step 11). No separate plan file.
 
-Present findings as severity-grouped **lists, not tables**. The plan
-preview panel is narrow, so tables wrap badly. Each finding carries its
-own proposed fix and side effects, so the user reviews one self-contained
-item at a time. Don't put fixes or side effects in a separate section at
-the end; the user would have to scroll back and forth between them.
+Write findings as severity-grouped **lists, not tables**: the report is
+read in narrow panels, where tables wrap badly. Each finding carries its
+own fix and side effects, so it reads as one self-contained item. Don't put
+fixes or side effects in a separate section at the end.
 
 ```
 ### 🔴 Bugs & Potential Crashes
@@ -236,9 +234,19 @@ nested bullets rather than long sentences.
 
 ---
 
-## Step 4 — User Review & False Positive Handling
+## Step 4 — Triage & False Positive Handling
 
-After presenting the findings, enter plan mode and wait for the user to review.
+**Don't ask the user to approve findings, and don't enter plan mode.** The
+user has asked for every fix to be applied automatically (2026-11-26).
+Triage the findings yourself: dismiss false positives with a one-line
+reason, and apply everything else in Step 5, including efficiency
+suggestions and duplication extractions. Mention the findings (applied and
+dismissed) in the final report instead.
+
+The only findings not applied are ones that can't land in this change:
+moving code into another repo (e.g. into `adair-flutter-lib`, which needs
+its own PR) or a product decision the request doesn't settle. List those in
+the final report as follow-ups, and don't block on them.
 
 Common false positives to anticipate across any Flutter project. Also apply
 the Step 4 false positives in each affected submodule's project-level file.
@@ -269,16 +277,16 @@ the Step 4 false positives in each affected submodule's project-level file.
   read may be intentional (e.g. an admin tool, a small bounded collection). Treat these
   as discussion points, not defects, unless the collection is known to be large/growing.
 
-When the user dismisses a finding:
-- Remove it from the findings.
+When you dismiss a finding, or the user later disagrees with one:
+- Remove it from the applied findings and list it under Dismissed in the report.
 - If the dismissal reveals an ambiguity or gap in `flutter-conventions`, update the relevant rule
   there too — so the same thing isn't flagged again in a future review.
 
 ---
 
-## Step 5 — Implement Approved Fixes
+## Step 5 — Implement Fixes
 
-Once the user approves the revised finding list, exit plan mode and implement all fixes.
+Implement every finding that survived Step 4, without asking first.
 
 ### Fix ordering: bugs first, then conventions, then quality, then efficiency/cost
 
@@ -306,7 +314,7 @@ Once the user approves the revised finding list, exit plan mode and implement al
 - Error state fix — add `_error = ""` alongside `_isSaving = true` in the opening
   `setState` of async save methods.
 
-**Efficiency/cost fixes (only the ones the user approved):**
+**Efficiency/cost fixes:**
 - Memoize/cache expensive `build()`-time computation in a field, recomputed only when
   the underlying input changes.
 - Add `const` to widget constructors where the arguments are all compile-time constant.
@@ -382,7 +390,9 @@ project-level file.
 All tests must pass. If any fail, investigate and fix:
 
 - If the fix is in a **test file** (wrong stub, missing mock, incorrect assertion) → fix it directly.
-- If the fix is in an **implementation file** (`lib/`, or non-Dart source) → flag the issue to the user with a description of the problem and wait for approval before making any change.
+- If the fix is in an **implementation file** (`lib/`, or non-Dart source) → fix it and
+  describe the problem and the fix in the final report. Stop and ask only when the test
+  and the code disagree about what the behavior should be and the request doesn't say.
 
 If tests fail with a mockito `MissingStubError` or a `noSuchMethod`/type cast
 error on a mock, check whether `test/mocks/mocks.mocks.dart` is stale
@@ -414,9 +424,8 @@ Apply the same threshold to Dart and non-Dart coverage:
   one-line explanation of what's uncovered and why (e.g. "the `catch` block
   on line 42 has no test", "the `else` branch of the role check on line 78
   is untested") — not just the percentage.
-- Then ask the user whether to write tests to close each gap. Do **not**
-  write those tests automatically — this is a decision point, not an
-  auto-fix.
+- Then write tests to close each gap without asking, rerun the coverage
+  check, and report what's still uncovered (and why it can't be tested).
 - **Total coverage** is informational — note any significant regressions but
   do not block on this metric.
 
