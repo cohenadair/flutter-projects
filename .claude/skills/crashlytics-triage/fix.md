@@ -274,6 +274,9 @@ guarantees each PR's diff is exactly that issue's fix.
    pro-iq's `dart-defines/`) isn't in the new worktree. Copy it from the
    main checkout before building (list in
    `.claude/troubleshooting/ios-xcode-spm.md` → Worktrees).
+   Run `flutter pub get` in it before the first `dart format`, or the
+   formatter reformats dozens of unrelated files (see
+   `.claude/troubleshooting/flutter-dart.md` → Formatting).
 4. **Do all remaining work for this issue in that worktree directory** — the
    rest of Step 6's fix, Step 7's commit/push/`gh pr create`. Run test
    commands (`flutter test`, `dart format`, `gen_mocks.sh`)
