@@ -63,6 +63,18 @@
   unaffected. If it times out again, shorten the window or lower
   `pageSize` and say so in the report.
 
+### `crashlytics_list_events` / `crashlytics_get_issue`: "An Internal error has occurred"
+
+- **Seen:** tapd iOS (`191da136`), crashlytics-triage, 2026-11-26. It
+  failed every time for the same issue, with and without filters, while
+  `crashlytics_get_report` worked.
+- **Fix:** retry once. If it fails again, use `crashlytics_get_report`
+  with an `issueId` filter: `topAppleDevices` / `topAndroidDevices` and
+  `topOperatingSystems` give device and OS. Take the message and stack
+  from the `topIssues` row (`title`/`subtitle`) or an earlier
+  `crashlytics_batch_get_events` result. Say in the report that sample
+  events were unavailable.
+
 ### `crashlytics_get_report` interval error: "must be less than 90 days in the past"
 
 - **Fix:** use a start time ~85 days back, not exactly 90.

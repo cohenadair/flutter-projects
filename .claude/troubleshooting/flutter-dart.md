@@ -63,6 +63,18 @@
   now requires `purchases_flutter ^10.13.1`.
 - **Related:** memory `project_flutter_350_material_ui_migration.md`.
 
+## Formatting
+
+### `dart format` in a new worktree reformats dozens of unrelated files
+
+- **Seen:** tapd, crashlytics-triage fix worktree, 2026-11-26.
+- **Cause:** before `flutter pub get`, `dart format` can't read the
+  package's language version, so it applies the tall style and adds
+  trailing commas. A later run in the short style keeps those commas.
+- **Fix:** run `flutter pub get` before `dart format` in any new
+  worktree. If it already happened, `git checkout -- .` and reapply only
+  your edits.
+
 ## Tests & mocks
 
 ### Confusing mockito failures after adding a manager/wrapper member
