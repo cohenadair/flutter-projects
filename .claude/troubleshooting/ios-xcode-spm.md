@@ -113,3 +113,12 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
   screenshot after boot can be black, so wait and take another. Anything
   that needs taps in the app waits until the user is back. Shut the
   simulator down afterwards.
+
+### `flutter build ios --simulator` runs past 10 minutes in a fresh worktree
+
+- **Symptom:** the first simulator build in a new worktree exceeds Bash's
+  10-minute limit and moves to the background; later builds are quick.
+- **Cause:** a new worktree resolves and builds every Swift package from
+  scratch.
+- **Fix:** run the first build with `run_in_background: true` and wait for
+  its completion notice, instead of retrying it.

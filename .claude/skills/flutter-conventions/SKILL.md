@@ -258,6 +258,12 @@ When a wrapper or manager that exists in a downstream project (`pro-iq`,
 - Keep `build()` short. Extract each meaningful section to a `_build*` private
   method. When a `Column` / `Row` has multiple children, each child should be a
   `_build*` call — not an inline widget tree.
+- **No `const` constructor on a widget that reads a manager in `build()`**
+  (e.g. `PreferenceManager.get.targetSkin`). Flutter skips rebuilding an
+  identical `const` instance, so it would keep showing the old value after
+  its parent rebuilds. Make the constructor non-const, with a comment and
+  `// ignore: prefer_const_constructors_in_immutables`; see tapd's
+  `TargetCircle`.
 - `build()` comes after lifecycle methods (`initState`, `dispose`, `didUpdateWidget`, etc.) but before any other methods; `_build*` helpers follow it.
 - Conditional widgets: invert the condition and `return const SizedBox()` early.
   Do **not** use `if (cond) ...[widget]` spread syntax inside widget lists.
