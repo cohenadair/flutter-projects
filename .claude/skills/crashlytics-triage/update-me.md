@@ -110,6 +110,11 @@ Only for appIds whose `ignoredIssues` is non-empty:
 4. If this fetch fails, report it inline (same as UM-7's failure rule) and
    leave that app's `ignoredIssues` untouched in UM-8.
 
+One call per app with no `issueErrorTypes` filter also works and returns
+every type at once (confirmed 2026-11-26). Use it when you only need to know
+which ignored IDs had events, since the Type is already known from the
+first report.
+
 No sample-event fetch is needed — these were already classified when first
 reported. Reuse the classification from that report if it's still in the
 conversation; otherwise one `crashlytics_batch_get_events` call per app for
@@ -126,6 +131,11 @@ For each appId:
    `knownIssueIds` if a prior run's UM-8 write only ever stored the
    *open* set (see UM-8), so a reopen correctly surfaces again rather than
    staying silently suppressed.
+   A "new" ID that is already in that app's `ignoredIssues` was triaged in
+   a follow-up turn (the bookkeeping in SKILL.md writes `ignoredIssues`,
+   never `knownIssueIds`). Seen 2026-11-26 with pro-iq's 2667f4bf. List it
+   as new to the checkpoint but already triaged, quote its stored note,
+   and skip its sample-event fetch.
 3. **First-ever run for this appId** (UM-2's key absent): every currently
    open issue counts as "new," but say so explicitly in the report (UM-7) —
    this is an initial baseline, not really 30 issues that appeared since

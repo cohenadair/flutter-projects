@@ -303,6 +303,10 @@ Structure:
   also toggles the row open/closed. Confirmed live (2026-08-19): clicking
   the actual button (not just near it) leaves the row's expanded state
   untouched, and the OS clipboard visibly updates.
+- **Don't copy personal data from event logs into the report.** Sample
+  events' `logs` can contain a user's email (e.g. a BackupRestoreManager
+  "Current user:" line from older builds, seen 2026-11-26). Write traces
+  from `exceptions`/`threads`, not `logs`.
 - Keep the visual style consistent with this codebase's dark-UI conventions
   (see this run's output for a working reference: dark background, colored
   badges for Fatal/Non-fatal/ANR and the three origin buckets, monospace for IDs
@@ -312,6 +316,10 @@ Structure:
   copy button specifically (via its element ref, not just an approximate
   coordinate) to confirm it copies without toggling the row — a static
   screenshot doesn't prove either interaction actually works.
+  The browser pane can't script a `file://` page outside the project
+  folder (confirmed 2026-11-26). See `.claude/troubleshooting/tooling.md` →
+  "Browser pane can't click-test a local HTML file". On an unattended run,
+  skip this check and say so in the report.
 - Close the chat reply with a one-line reminder: give me the Reference
   ID(s) (and project, if ambiguous) from the page and say "fix" to hand them
   to Fix mode.

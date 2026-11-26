@@ -96,6 +96,19 @@
 
 ## Generated HTML
 
+### Browser pane can't click-test a local HTML file: "This tab shows a local file, not a web page"
+
+- **Symptom:** `preview_start {url: "file:///…/report.html"}` opens a
+  "static snapshot", and `javascript_tool`/`find`/clicks fail with "This tab
+  shows a local file, not a web page; page tools can't act on it here."
+- **Seen:** crashlytics-triage (Update Me HTML), 2026-11-26.
+- **Cause:** the desktop app's browser pane renders files outside the
+  project folder as static snapshots with no script access.
+- **Fix:** for an unattended run, skip the interactive check and say so in
+  the report. Otherwise write the file inside the project folder, or serve
+  it through a `.claude/launch.json` static-server entry and `preview_start
+  {name}` (never a Bash-started server).
+
 ### Generated HTML shows `â€”` instead of em dashes
 
 - **Cause:** a raw `.html` file (delivered with `SendUserFile`, not
