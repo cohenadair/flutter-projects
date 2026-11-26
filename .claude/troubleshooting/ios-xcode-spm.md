@@ -99,3 +99,17 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
   `macos/Runner/`. The first clean release build compiles every SPM package
   for arm64 and x86_64. It can take 30+ minutes under memory pressure and
   look hung (xcodebuild at 0% CPU while `swift-frontend` runs).
+
+## Simulator
+
+### Simulator tool: "Mobile simulator tools require an attended session, and nobody is at this one."
+
+- **Seen:** crashlytics-triage (Tapd iPad link check), 2026-11-26.
+- **Cause:** the desktop app's simulator tool (`attach`, `launch`, taps,
+  screenshots) refuses while the user is away from the session.
+- **Fix:** for a quick check, use `xcrun simctl` from Bash: `boot <udid>`,
+  wait until SpringBoard is running (`simctl bootstatus` can return early),
+  `openurl <udid> <url>`, then `io <udid> screenshot <path>`. The first
+  screenshot after boot can be black, so wait and take another. Anything
+  that needs taps in the app waits until the user is back. Shut the
+  simulator down afterwards.
