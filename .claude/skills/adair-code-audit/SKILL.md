@@ -104,6 +104,20 @@ Current project-level files:
 Both detection phases below operate **only on submodules** — the root repo
 is always excluded.
 
+### A pull request was given
+
+When the user passes a PR (URL or number), its diff is the scope; skip
+Phases A and B.
+- Check out its head branch in a sibling worktree
+  (`git -C <repo> worktree add ../<repo>-<branch> <branch>`), prepared as
+  [worktree-setup.md](../reproduce-bug/worktree-setup.md) describes, so the
+  main checkout's branch isn't switched.
+- `git fetch` and diff against `origin/<base>...HEAD`, never the local base
+  branch. A stale local base pulls already-merged files into the scope.
+  Give the agents that exact command.
+- Apply fixes and run Steps 6–10 in the worktree. Leave the fixes
+  uncommitted, and ask before committing or pushing to the PR branch.
+
 ### Phase A — uncommitted changes
 
 From the **repo root** (`/Users/cohen/Documents/flutter-projects`), run:

@@ -320,7 +320,10 @@ Widget _buildCoach(BuildContext context) {
   value (e.g. tapd's `PreferenceManager.stream` of changed keys) keeps a
   plain `StreamBuilder`, which builds from current state before any event;
   `AsyncBuilder` would show its loading state until the first change. Add a
-  comment saying why.
+  comment saying why. Filter it to the keys the widget reads, so unrelated
+  preferences don't rebuild it. Filter once in `initState`, never with
+  `.where` in `build()`, which resubscribes on every rebuild. tapd's
+  `TargetAppearanceBuilder` is the example.
 
 ## Async / setState pattern
 
