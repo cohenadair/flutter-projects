@@ -32,6 +32,15 @@ and examples (StubbedManagers shapes, mockito reference) are in the
   await pumpContext(tester, (_) => MyWidget());
   await tester.pumpAndSettle();
   ```
+- **A pumped widget fills the test view.** `pumpContext` gives it the whole
+  screen as tight constraints, so a fixed-height `Container` (e.g. tapd's
+  `Scoreboard` bar) is stretched and centres its children down the screen.
+  When a test checks positions or overlaps, wrap the widget in
+  `Align(alignment: Alignment.topCenter, child: ...)` so it lays out at its
+  own size, as it does in the app.
+- **A regression test must fail without its fix.** Revert the fix briefly
+  (copy the file aside first, never `git stash`), run the test, then restore
+  it. A test of an overlap or a tap that passes either way proves nothing.
 - Use `tester.pumpAndSettle()` after tap / scroll / stream events.
 - Compare colours with `isSameColorAs(color)`, not `equals`: `Paint.color`
   and other computed colours are rebuilt objects that don't compare `==`.
