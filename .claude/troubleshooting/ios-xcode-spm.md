@@ -81,6 +81,21 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
 
 ## Worktrees
 
+### `requires minimum platform version 15.6 for the iOS platform, but this target supports 15.0` on a worktree's first iOS build
+
+- **Symptom:** `Target Integrity (Xcode): The package product
+  'adair-install-attribution-product' requires minimum platform version
+  15.6 for the iOS platform, but this target supports 15.0`, though
+  `IPHONEOS_DEPLOYMENT_TARGET` is already 15.6 in `project.pbxproj`.
+- **Seen:** tapd (PR worktree), 2026-11-26.
+- **Cause:** the worktree's generated
+  `ios/Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage/Package.swift`
+  starts at `.iOS("15.0")`. Flutter only raises it to the project's
+  deployment target (`SwiftPackageManager.updateMinimumDeployment`) partway
+  through the build, after Xcode has already resolved the packages.
+- **Fix:** build again (`flutter build ios --simulator --debug`). The
+  manifest now says 15.6 and the build succeeds. No file changes needed.
+
 ### iOS build fails in the FlutterFire Crashlytics step in a fresh worktree
 
 - **Cause:** gitignored config (`firebase.json`, Firebase options, plists)
