@@ -74,8 +74,15 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
 
 ### `.ipa` export fails with "No Accounts" / "missing Xcode-Token"
 
-- **Seen:** tapd, 2026-09-19.
-- **Cause:** the Apple ID session in Xcode expired.
+- **Seen:** tapd, 2026-09-19; tapd 3.0.5, 2026-11-27.
+- **Symptom:** the archive succeeds, then `Building App Store IPA` prints
+  `error: exportArchive No Accounts` and `error: exportArchive No signing
+  certificate "iOS Distribution" found`, and the release report says
+  `no .ipa found in build/ios/ipa/`. The archive is still left in
+  `build/ios/archive/`.
+- **Cause:** the Apple ID session in Xcode expired. The distribution
+  certificate for team RQ74DU9PML is cloud-managed, not in the keychain,
+  so the export needs the signed-in account.
 - **Fix:** the user signs in again in Xcode → Settings → Accounts. Not
   something to work around from a script.
 
