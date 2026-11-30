@@ -242,9 +242,9 @@ everything below for that PR only.
    block, but name them in the report.
 2. **Lib first.** If an app PR depends on a lib PR, merge the lib PR first
    (steps 3–4), then the app PR.
-3. **Squash merge and delete the branch:**
+3. **Squash merge with an empty commit body (title only) and delete the branch:**
    ```bash
-   gh pr merge <n> --repo <owner>/<repo> --squash --delete-branch
+   gh pr merge <n> --repo <owner>/<repo> --squash --delete-branch --body ""
    ```
    Never the default branch or `pr-media`. Confirm with `gh pr view <n>
    --json state,mergeCommit` and `git ls-remote --heads origin <branch>`
