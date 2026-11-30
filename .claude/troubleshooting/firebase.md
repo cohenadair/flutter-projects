@@ -22,6 +22,17 @@
   The read-only tools are fine for looking up a production document's shape.
 - **Related:** `reproduce-bug` Step 5.
 
+### `firestore_query_collection`: "Collection id \"tenants/pro-iq/videos\" is invalid because it contains \"/\""
+
+- **Seen:** pro-iq, querying a tenant subcollection, 2026-11-23.
+- **Cause:** the plugin's `firestore_query_collection` takes a top-level
+  collection ID only, so it can't reach subcollections such as
+  `tenants/<tenant>/videos`.
+- **Fix:** use `firestore_list_documents` with
+  `parent: "projects/pro-iq/databases/(default)/documents/tenants/<tenant>"`,
+  `collectionId: "videos"`, and a `mask.fieldPaths` list to keep the
+  output small, then filter the results yourself.
+
 ### No `crashlytics_*` tools in ToolSearch
 
 - **Cause:** two Firebase servers load. The plugin's server has no
