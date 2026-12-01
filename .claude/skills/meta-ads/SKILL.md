@@ -125,7 +125,11 @@ applies to another.
   and ads together, linked by `parent_ad_object_id`) instead of
   `ad_entities`, with no metrics. Whenever listing campaigns, make both
   calls (in parallel) so drafts aren't silently missed.
-- **Budgets** are in cents of the account currency (`500` = $5.00).
+- **Budgets** are sent in cents of the account currency (`500` = $5.00), but
+  `ads_get_ad_entities` reads them back in whole units
+  (`{"value":"10","unit":"CAD"}` = $10.00/day; seen 2026-12-01). The
+  account currency is CAD, so `$` amounts in this skill and `apps.md` mean
+  CAD.
 - **Field quirks** (2026-10-13): `learning_stage_info` is accepted at
   `level: "adset"` but not returned, and `promoted_object` comes back with only
   empty pixel fields (no app ID or store URL), so neither can confirm learning
