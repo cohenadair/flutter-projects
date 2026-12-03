@@ -152,3 +152,25 @@
   the native error's `details` `{domain, code}`). If it regresses, check
   the app's lib bump first.
 - **Related:** memory `project_skan_error_10_testflight.md`.
+
+## Cloud Functions
+
+### "Mailjet send failures" alert from `sendmonthlycostreport`, but the report arrived
+
+- **Symptom:** the Cloud Monitoring alert "Mailjet send failures" fires
+  for `sendmonthlycostreport`. The function's only ERROR is the
+  `run.googleapis.com/requests` 504 "The request has been terminated
+  because it has reached the maximum request timeout". There is no
+  ECONNRESET, and `Sent cost report for …` is logged about 10s later.
+- **Seen:** pro-iq, 2026-12-03 (first scheduled run, cold start).
+- **Cause:** `sendMonthlyCostReport` sets no `timeoutSeconds`, so it uses
+  the 60s default. A cold start plus BigQuery, a per-tenant Storage
+  `getFiles`, and the Mailjet send took about 70s. Cloud Run 504s the
+  scheduler request, but the instance keeps running and sends the email.
+  Scheduled functions don't retry by default, so no duplicate is sent. The
+  alert matches any ERROR on the revision, including this 504.
+- **Fix:** none applied (user's call, 2026-12-03). If it recurs or the
+  report stops arriving, add `timeoutSeconds: 300` to the `onSchedule`
+  options in `pro-iq/functions/src/cost-report.ts`. Diagnose with
+  `gcloud logging read 'resource.labels.service_name="sendmonthlycostreport" AND logName:"requests"' --project pro-iq --format 'value(timestamp,httpRequest.latency,httpRequest.status)'`.
+- **Related:** Pro-IQ-Inc/pro-iq#125 (the real ECONNRESET case).
