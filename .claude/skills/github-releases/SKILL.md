@@ -42,6 +42,8 @@ Ask the user whether they want to:
 
 Ask the user for `{version}` if not already provided. Check the sub-project's
 `pubspec.yaml` to verify the version matches the build that was committed.
+A release build leaves its version bump uncommitted; if it is, ask to commit
+and push it first, so the tag includes it.
 
 ---
 

@@ -100,8 +100,13 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
 - **Cause:** the Apple ID session in Xcode expired. The distribution
   certificate for team RQ74DU9PML is cloud-managed, not in the keychain,
   so the export needs the signed-in account.
-- **Fix:** the user signs in again in Xcode → Settings → Accounts. Not
-  something to work around from a script.
+- **Fix:** set `ASC_API_KEY_PATH`, `ASC_API_KEY_ID` and
+  `ASC_API_KEY_ISSUER_ID` in `release_credentials.sh`;
+  `build_and_upload_release.sh` then exports with the API key. Set for team
+  RQ74DU9PML (key SPL8D368Z6, Admin). Without the variables, the user signs
+  in again in Xcode → Settings → Accounts.
+- **Key role:** the App Manager key 2G8593G253 fails with `Cloud signing
+  permission error`; the Admin key exports successfully (2026-12-03).
 
 ## Worktrees
 
@@ -140,6 +145,20 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
   look hung (xcodebuild at 0% CPU while `swift-frontend` runs).
 
 ## Simulator
+
+### Status bar hidden, or its text colour never changes
+
+- **Symptom:** no time, Wi-Fi, or battery in the app, even though
+  `SystemChrome.setEnabledSystemUIMode` restores the overlays; or the text
+  colour ignores `AppBar` / `SystemUiOverlayStyle`.
+- **Seen:** activity-log 2.0.6 RC, Xcode 27.2 / iOS 27.2, 2026-12-03.
+- **Cause:** `UIViewControllerBasedStatusBarAppearance` = `false` makes
+  Flutter use the deprecated `UIApplication` status bar setters, which had no
+  effect here, so `UIStatusBarHidden` = `true` was never undone.
+- **Fix:** remove `UIViewControllerBasedStatusBarAppearance`,
+  `UIStatusBarHidden`, and `UIStatusBarStyle` from `Info.plist`. Then check
+  pages without an `AppBar`: they keep the previous page's text colour unless
+  wrapped in `AnnotatedRegion<SystemUiOverlayStyle>`.
 
 ### Simulator tool: "Mobile simulator tools require an attended session, and nobody is at this one."
 

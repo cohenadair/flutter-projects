@@ -338,7 +338,8 @@ cd /Users/cohen/Documents/flutter-projects && \
   matches", "no profiles for X were found") — these are Apple Developer
   account/keychain state, not something to guess-fix from a script.
   Auto-fixing this class wrong risks masking a real account problem.
-  Report what the log shows and ask.
+  Report what the log shows and ask. For an expired Xcode sign-in, see
+  `.claude/troubleshooting/ios-xcode-spm.md` (API key signing).
 - Any missing/expired credential (`APPLE_APP_SPECIFIC_PASSWORD`,
   `GOOGLE_PLAY_JSON_KEY` invalid or expired) — never regenerate or guess at
   credentials; tell the user which one and point at where it's configured:
