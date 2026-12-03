@@ -217,7 +217,10 @@ Android upload picked up another session's uncommitted edit.
    ```
    `<flutter dir>` is `<project>/mobile`, or `pro-iq` for pro-iq. If
    anything shows up, **stop and ask** the user to finish or stop it. Never
-   kill it yourself, since it may be the user's own `flutter run`.
+   kill it yourself, since it may be the user's own `flutter run`. The
+   exception is an orphaned Crashlytics `run` / `upload-symbols` script
+   (parent PID 1, no CPU time, days old): it isn't a build, so mention it
+   and carry on.
 2. **Re-check `git status`** in the project repo. If files have
    uncommitted changes that weren't there at Step 4, someone else is
    editing. Stop and ask before building them into the release.

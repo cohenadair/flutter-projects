@@ -90,7 +90,8 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
 
 ### `.ipa` export fails with "No Accounts" / "missing Xcode-Token"
 
-- **Seen:** tapd, 2026-09-19; tapd 3.0.5, 2026-11-27.
+- **Seen:** tapd, 2026-09-19; tapd 3.0.5, 2026-11-27; activity-log 2.0.6,
+  2026-12-03.
 - **Symptom:** the archive succeeds, then `Building App Store IPA` prints
   `error: exportArchive No Accounts` and `error: exportArchive No signing
   certificate "iOS Distribution" found`, and the release report says
