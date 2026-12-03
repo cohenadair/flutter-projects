@@ -4,7 +4,9 @@ description: >
   Creates or amends coordinated GitHub releases for a Flutter sub-project and its
   associated adair-flutter-lib release. Use when the user says things like
   "create a release", "publish vX.Y.Z", "cut a new release", "amend a release",
-  "update a release", or "fix a release tag".
+  "update a release", or "fix a release tag". Also tags server-only
+  (Cloud Functions) releases, e.g. "tag the server release" or "release
+  the functions".
 ---
 
 # GitHub Releases Skill
@@ -29,7 +31,8 @@ one on `adair-flutter-lib`, both tagged at their respective target commits.
 
 Ask the user whether they want to:
 - **Create** a new release (proceed to the [Create a New Release](#create-a-new-release) steps), or
-- **Amend** an existing release (skip to the [Amend an Existing Release](#amend-an-existing-release) steps).
+- **Amend** an existing release (skip to the [Amend an Existing Release](#amend-an-existing-release) steps), or
+- **Server** release: Cloud Functions deployed without an app release (skip to [Server-Only Release](#server-only-release)).
 
 ---
 
@@ -239,6 +242,31 @@ gh release view v{version} --repo {owner}/{project-slug}
 # Adair Flutter Lib Changes
 See https://github.com/cohenadair/adair-flutter-lib/releases/tag/anglers-log-v2.7.13
 ```
+
+---
+
+## Server-Only Release
+
+For Cloud Functions changes deployed to production without an app release
+(pro-iq only so far). App versions aren't bumped, and adair-flutter-lib isn't
+released.
+
+1. **Version:** `functions/package.json` (and the root of
+   `package-lock.json`, both places) holds `"version": "X.Y.Z+YYYYMMDDNN"`,
+   e.g. `1.0.0+2026120301`. Bump `X.Y.Z` as semver and set the build part to
+   today's date plus a two-digit counter. Edit the files directly:
+   `npm version` drops the `+build` part.
+2. **Commit** `Set functions version to {version}` and push it to `main`.
+3. **Notes:** `# Node.js Version` (the `engines.node` value) and
+   `# Functions Changes`, from the previous release tag of either kind
+   (`v*` or `functions-v*`, whichever is newer) to the version commit:
+   `git log <prev-tag>..<sha> --oneline --reverse -- functions`.
+4. **Release:** `gh release create functions-v{version} --repo {owner}/{project-slug}
+   --target <full sha> --title functions-v{version} --notes-file <file>
+   --latest=false`, so the app release stays Latest. The URL shows `+` as
+   `%2B`. Verify with `gh release list`.
+
+First one: `functions-v1.0.0+2026120301` (pro-iq #139, 2026-12-03).
 
 ---
 
