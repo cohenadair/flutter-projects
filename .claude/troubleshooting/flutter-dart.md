@@ -2,6 +2,22 @@
 
 ## Compiler & language
 
+### App time is an hour off the phone clock; "can't be in the future" errors
+
+- **Symptom:** users in a region that changed its time zone rules (BC,
+  America/Vancouver, permanent UTC-7) see app times an hour behind the
+  device, and valid entries rejected as future.
+- **Seen:** activity-log, 2026-12-03 (all apps using `TimeManager`).
+- **Cause:** `TimeManager` takes only the zone name from the OS; offsets
+  come from the tzdata bundled in the `timezone` package. 0.10.x predates
+  tzdata 2026b.
+- **Fix:** `timezone: ^0.11.2` plus a `dependency_overrides` entry in the lib,
+  each app, and `screenshots/capture`. In 0.11, `TimeZone.offset` is a
+  `Duration`. For future rule changes, update `timezone`.
+- **Didn't work:** a plain constraint bump; `flutter_local_notifications` 19
+  and `syncfusion_flutter_calendar` 28 require `timezone` 0.10, so it forces
+  major upgrades of both.
+
 ### `--dart-define` value is empty at runtime
 
 - **Symptom:** `String.fromEnvironment(...)` (or `int`/`bool`) returns `""`
