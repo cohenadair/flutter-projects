@@ -50,8 +50,11 @@
   fake tokens from a script run with `firebase emulators:exec --only
   functions,firestore`, and point `GOOGLE_APPLICATION_CREDENTIALS` at a
   throwaway service account JSON (key from `openssl genrsa`) so no send can
-  succeed. Check the logs and `notificationCount`. Failed sends remove the
-  tokens. Delivery stays unverified.
+  succeed. Check the logs and `notificationCount`. Failed sends remove
+  tokens only for dead-token errors. Delivery stays unverified.
+- **Watch:** without `firebase.json` in a worktree, the functions emulator
+  logs "codebase source must be specified" but `emulators:exec` still
+  exits 0. Check that the log shows the function running.
 
 ## Crashlytics
 
