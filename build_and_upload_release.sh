@@ -40,6 +40,14 @@
 #   APPLE_APP_SPECIFIC_PASSWORD — App-specific password from appleid.apple.com
 #   APPLE_TEAM_ID               — 10-character Apple Developer Team ID
 #
+# Optional env vars (Apple platforms; set all three or none):
+#   ASC_API_KEY_PATH            — App Store Connect API team key (.p8), Admin
+#                                 role (App Manager can't cloud sign)
+#   ASC_API_KEY_ID              — that key's ID
+#   ASC_API_KEY_ISSUER_ID       — the team's issuer ID
+# When set, xcodebuild signs with the key instead of the Apple ID signed in to
+# Xcode. The key must belong to APPLE_TEAM_ID.
+#
 # Required env vars (Android):
 #   GOOGLE_PLAY_JSON_KEY  — Path to the Google service-account JSON key file
 #   ANDROID_PACKAGE_NAME  — App package name (e.g. ca.proiq.pro_iq). Defaults to
@@ -160,6 +168,25 @@ fi
 if [[ "$needs_android" == "true" && "$SKIP_UPLOAD" != "true" ]]; then
   [[ -z "${GOOGLE_PLAY_JSON_KEY:-}" ]]  && missing_vars+=("GOOGLE_PLAY_JSON_KEY")
   [[ -z "${ANDROID_PACKAGE_NAME:-}" ]]  && missing_vars+=("ANDROID_PACKAGE_NAME")
+fi
+
+# Empty unless an API key is configured, which leaves xcodebuild using the
+# Apple ID signed in to Xcode. Expand with ${XCODE_AUTH_ARGS[@]+...}: macOS's
+# bash 3.2 treats an empty array as unbound under `set -u`.
+XCODE_AUTH_ARGS=()
+if [[ "$needs_apple" == "true" && -n "${ASC_API_KEY_PATH:-}${ASC_API_KEY_ID:-}${ASC_API_KEY_ISSUER_ID:-}" ]]; then
+  [[ -z "${ASC_API_KEY_PATH:-}" ]]      && missing_vars+=("ASC_API_KEY_PATH")
+  [[ -z "${ASC_API_KEY_ID:-}" ]]        && missing_vars+=("ASC_API_KEY_ID")
+  [[ -z "${ASC_API_KEY_ISSUER_ID:-}" ]] && missing_vars+=("ASC_API_KEY_ISSUER_ID")
+  if [[ -n "${ASC_API_KEY_PATH:-}" && ! -f "$ASC_API_KEY_PATH" ]]; then
+    echo "Error: ASC_API_KEY_PATH is not a file: $ASC_API_KEY_PATH" >&2
+    exit 1
+  fi
+  XCODE_AUTH_ARGS=(
+    -authenticationKeyPath "${ASC_API_KEY_PATH:-}"
+    -authenticationKeyID "${ASC_API_KEY_ID:-}"
+    -authenticationKeyIssuerID "${ASC_API_KEY_ISSUER_ID:-}"
+  )
 fi
 
 if [[ ${#missing_vars[@]} -gt 0 ]]; then
@@ -448,6 +475,25 @@ build_and_upload() {
       echo "flutter build ipa failed" > "$status_file"; return 1
     }
 
+    # `flutter build ipa` can't pass an API key to xcodebuild, and it exits 0
+    # when only its export fails (e.g. Xcode is signed out). With a key
+    # configured, discard its export and export the archive with the key.
+    if [[ ${#XCODE_AUTH_ARGS[@]} -gt 0 ]]; then
+      local ios_archive
+      ios_archive=$(find "build/ios/archive" -maxdepth 1 -name "*.xcarchive" \
+        -print -quit)
+      rm -rf "build/ios/ipa"
+      echo "==> [$platform] xcodebuild -exportArchive (API key)"
+      xcodebuild -exportArchive \
+        -archivePath "$ios_archive" \
+        -exportOptionsPlist "$export_options" \
+        -exportPath "build/ios/ipa" \
+        -allowProvisioningUpdates \
+        "${XCODE_AUTH_ARGS[@]}" || {
+        echo "xcodebuild exportArchive failed" > "$status_file"; return 1
+      }
+    fi
+
     local ipa_path
     ipa_path=$(find "build/ios/ipa" -name "*.ipa" | head -1)
     if [[ -z "$ipa_path" ]]; then
@@ -526,6 +572,7 @@ build_and_upload() {
       -configuration "$xcode_configuration" \
       -archivePath "$archive_path" \
       -allowProvisioningUpdates \
+      ${XCODE_AUTH_ARGS[@]+"${XCODE_AUTH_ARGS[@]}"} \
       CODE_SIGN_STYLE=Automatic \
       DEVELOPMENT_TEAM="$APPLE_TEAM_ID" || {
       echo "xcodebuild archive failed" > "$status_file"; return 1
@@ -540,7 +587,8 @@ build_and_upload() {
       -archivePath "$archive_path" \
       -exportOptionsPlist "$export_options" \
       -exportPath "$export_path" \
-      -allowProvisioningUpdates || {
+      -allowProvisioningUpdates \
+      ${XCODE_AUTH_ARGS[@]+"${XCODE_AUTH_ARGS[@]}"} || {
       echo "xcodebuild exportArchive failed" > "$status_file"; return 1
     }
 
