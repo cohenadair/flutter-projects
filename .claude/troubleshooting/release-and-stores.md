@@ -47,3 +47,12 @@ holds the incidents and quirks behind them.
 - **Cause:** `bump_pubspec_version.sh`'s `read -p` only fires on a real TTY,
   which a tool invocation isn't.
 - **Fix:** always pass `--version=X.Y.Z` explicitly.
+
+## Play API shows production `completed` for a release Console never sent to review
+
+- **Seen:** tapd 3.0.5 (2026112701), 2026-12-03. Console blocked the
+  submission with a pre-review check (16 KB crash), while
+  `store_release.py status` showed production `completed` and the public
+  listing still showed 3.0.4.
+- **Fix:** don't treat `completed` as live. Check Console's Publishing
+  overview, or the public listing's "Updated on" date.
