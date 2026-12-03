@@ -56,6 +56,18 @@
   logs "codebase source must be specified" but `emulators:exec` still
   exits 0. Check that the log shows the function running.
 
+### Redeploying functions to running emulators
+
+- **Seen:** pro-iq#140, 2026-12-03.
+- **Fix:** don't restart the emulators: a restart without `--export-on-exit`
+  drops the test data. After checking out the branch, run `npm run build` in
+  `functions/`. The functions emulator reloads the build (the log prints a
+  new `Loaded functions definitions`). Grep `functions/lib/index.js` for a
+  string the branch adds to confirm.
+- **Watch:** with emulator data imported from `emulator-data/`, users' FCM
+  tokens may be real. Sends go to production FCM using the Mac's gcloud
+  application-default credentials, so they can reach real devices.
+
 ## Crashlytics
 
 ### `crashlytics_get_report` 404s for an app that's registered in Firebase
