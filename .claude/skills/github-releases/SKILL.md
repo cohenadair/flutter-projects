@@ -180,8 +180,10 @@ gh release create {project-slug}-v{version} \
   --notes-file <scratchpad>/lib-release-notes.md
 ```
 
-`gh release create` automatically creates the tag at HEAD if it does not
-already exist.
+`gh release create` creates a missing tag at the remote default branch's
+HEAD. When releasing a build that's already out, pass
+`--target <full sha>` (both repos) with the commit it was built from, so
+later commits aren't tagged.
 
 ---
 

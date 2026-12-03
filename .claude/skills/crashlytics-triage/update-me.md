@@ -96,12 +96,13 @@ Only for appIds whose `ignoredIssues` is non-empty:
 
 1. Call `crashlytics_get_report` (`topIssues`, `FATAL`, `NON_FATAL`, and
    `ANR` for Android apps, one call each, `pageSize` 100) with `intervalStartTime` = the app's
-   `lastCheckTime` and `intervalEndTime` = now. **Don't** filter by
-   `issue.state` here — muted and closed issues still appear in the report
-   when they have events in the window, and those are exactly the ones this
-   step exists to catch.
-2. **Still occurring** = every `ignoredIssues` ID that appears in that
-   result (i.e. has ≥1 event since the last check). Record its
+   `lastCheckTime` and `intervalEndTime` = now. This covers `left-open`
+   entries. `topIssues` can omit muted and closed issues, so for each
+   `muted`/`closed` entry also call `crashlytics_get_report`
+   (`topVersions`, `filter.issueId`, same window): any row with events means
+   it occurred.
+2. **Still occurring** = every `ignoredIssues` ID with ≥1 event in those
+   results. Record its
    `eventsCount`/`impactedUsersCount` for the window, current
    `issue.state`, `lastSeenVersion`, and any `signals` (e.g.
    `SIGNAL_REGRESSED`).
@@ -204,10 +205,11 @@ appId):
    `status: "left-open"`, `since` = now, and a short `note` (the Likely
    Origin's gist is fine). Don't overwrite an existing entry for the same
    ID — keep its original `status`/`since`.
-3. Prune `ignoredIssues` entries whose ID is absent from UM-4's **raw**
-   85-day results (before the `OPEN` filter — muted/closed issues with
-   events still appear there), i.e. no events in ~85 days; they've aged
-   out. Don't prune just because an issue was quiet since the last check.
+3. Prune `ignoredIssues` entries with no events in ~85 days; they've aged
+   out. For a `left-open` entry that means absent from UM-4's raw results.
+   For `muted`/`closed`, confirm with a `topVersions` + `issueId` call over
+   the 85-day window first, or keep the entry. Don't prune just because an
+   issue was quiet since the last check.
 4. Set `lastCheckTime` to now (ISO 8601, UTC). Do this *after* UM-4b has
    used the old value.
 5. Write the **whole file** back in one shot (read-modify-write the full

@@ -67,6 +67,14 @@
   integrated yet". Don't report it as zero issues.
 - **Related:** `crashlytics-triage` → summary.md → SM-7.
 
+### `topIssues` doesn't list muted or closed issues that have events
+
+- **Seen:** tapd Android, 2026-12-03. Closed issues `17ba69fb…` and
+  `47127b34…` had events on 3.0.4, but `topIssues` filtered to that version
+  returned no results.
+- **Fix:** query each one with `topVersions` and `filter.issueId`.
+- **Related:** `crashlytics-triage` → update-me.md → UM-4b.
+
 ### `crashlytics_batch_get_events` output saved to a file instead of inline
 
 - **Symptom:** a batch of ~20+ mobile events exceeds the inline output
