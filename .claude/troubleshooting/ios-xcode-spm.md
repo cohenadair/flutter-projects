@@ -5,6 +5,22 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
 
 ## Swift Package Manager
 
+### Simulator install: "Activity Log" Needs to Be Updated
+
+- **Symptom:** `does not contain code for any platform and CPU architecture
+  combination that is runnable on this device` for
+  `ActiveSessionExtension.appex`, `[iOS-simulator, x86_64]`.
+- **Seen:** activity-log on an iOS 27.2 simulator, 2026-12-03.
+- **Cause:** `ios/Runner.xcodeproj/project.pbxproj` sets
+  `EXCLUDED_ARCHS[sdk=iphonesimulator*] = arm64`, so the extension is built
+  x86_64 only.
+- **Fix (to verify the app only):** copy `Runner.app` to the scratchpad,
+  delete its `PlugIns` folder, then `xcrun simctl install`. Live Activities
+  can't be tested this way; the project setting isn't fixed yet.
+- **Related:** if SpringBoard then keeps crashing (`The system shell
+  probably crashed`), `xcrun simctl erase` the simulator. To fake a time
+  zone: `SIMCTL_CHILD_TZ=America/Vancouver xcrun simctl launch ...`.
+
 ### `Could not resolve package dependencies` during a release build
 
 - **Symptom:** iOS/macOS build fails resolving packages, a missing `.zip`
