@@ -56,6 +56,14 @@
   logs "codebase source must be specified" but `emulators:exec` still
   exits 0. Check that the log shows the function running.
 
+### `firebase deploy --only functions`: "Could not get operation details for operation … The service has encountered an internal error"
+
+- **Seen:** pro-iq, `sendPasswordResetEmail`, 2026-12-03.
+- **Cause:** a transient Cloud Run error on one function. The others deploy
+  fine, and the CLI then reports "Deploys failed. Skipping deletes."
+- **Fix:** redeploy only the failed one:
+  `firebase deploy --only functions:<name> --project pro-iq`.
+
 ### Redeploying functions to running emulators
 
 - **Seen:** pro-iq#140, 2026-12-03.
