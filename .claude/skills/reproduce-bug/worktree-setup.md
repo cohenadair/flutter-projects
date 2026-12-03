@@ -21,7 +21,8 @@ config the apps need, so prepare it before building:
    builds debug APKs without it, signed with the standard debug key, so
    repro with debug builds (anglers-log and activity-log release builds
    fail without it).
-3. `flutter pub get` in the worktree's app root. App dependencies on
+3. For Cloud Functions work, `npm ci` in the worktree's `functions/`.
+   `flutter pub get` in the worktree's app root. App dependencies on
    `adair-flutter-lib` are relative paths, and a sibling worktree resolves
    them to the main checkout's lib.
 4. If the build fails on missing generated files, run the project's

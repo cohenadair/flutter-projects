@@ -41,6 +41,18 @@
 - **Fix:** search `+firebase crashlytics`; if still missing, restart the
   session.
 
+### Verifying a push-sending Cloud Function on the local emulators
+
+- **Seen:** pro-iq#139, 2026-12-02.
+- **Cause:** there's no FCM emulator, so `admin.messaging()` in the
+  functions emulator calls production FCM.
+- **Fix:** don't import saved emulator data (it may hold real tokens). Seed
+  fake tokens from a script run with `firebase emulators:exec --only
+  functions,firestore`, and point `GOOGLE_APPLICATION_CREDENTIALS` at a
+  throwaway service account JSON (key from `openssl genrsa`) so no send can
+  succeed. Check the logs and `notificationCount`. Failed sends remove the
+  tokens. Delivery stays unverified.
+
 ## Crashlytics
 
 ### `crashlytics_get_report` 404s for an app that's registered in Firebase
