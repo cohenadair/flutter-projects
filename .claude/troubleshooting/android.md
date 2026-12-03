@@ -37,6 +37,28 @@
 
 ## Builds
 
+### Release build crashes at launch: `Failed to create an instance of androidx.work.impl.WorkDatabase`
+
+- **Seen:** tapd 3.0.5, 2026-12-03 (Crashlytics `74287264…`, tapd#129). Play
+  Console reported it as "Your release may not support 16 KB page sizes".
+- **Cause:** AGP 9's R8 removes `WorkDatabase_Impl.<init>()`; the rule in
+  the old `room-runtime` (2.2.5, via `google_mobile_ads`) doesn't name it.
+  `build/app/outputs/mapping/release/usage.txt` lists what R8 removed.
+- **Fix:** in `android/app/proguard-rules.pro`:
+  `-keep class * extends androidx.room.RoomDatabase { void <init>(); }`.
+- **Watch:** debug builds don't run R8, so after an AGP upgrade launch a
+  release build once.
+
+### Reproducing a release-only (R8) bug in a worktree
+
+- **Fix:** write a worktree `android/keystore.properties` pointing at
+  `~/.android/debug.keystore` (alias `androiddebugkey`, passwords
+  `android`), never the release keystore. tapd also needs
+  `mobile/assets/sensitive.properties` symlinked to the main checkout's
+  target, or the build fails with `No file or variants found for asset`.
+  Turn on airplane mode before launching a crashing build, and uninstall it
+  before going online, so the crash isn't sent to production Crashlytics.
+
 ### `(eval):1: no such file or directory: ./gradlew` in a worktree
 
 - **Seen:** pro-iq worktree, 2026-11-24.
