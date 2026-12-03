@@ -183,7 +183,10 @@ gh release create {project-slug}-v{version} \
 `gh release create` creates a missing tag at the remote default branch's
 HEAD. When releasing a build that's already out, pass
 `--target <full sha>` (both repos) with the commit it was built from, so
-later commits aren't tagged.
+later commits aren't tagged. For the sub-project, that's the build-number
+bump commit. The apps depend on the lib by path, so for the lib use the
+last `origin/main` commit before that bump's commit date
+(`git log --format='%h %cI %s'`).
 
 ---
 
