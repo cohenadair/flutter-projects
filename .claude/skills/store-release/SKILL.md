@@ -82,7 +82,10 @@ Read-only (on Google Play it opens an edit and discards it). Per target:
   name, for `media.of_version`).
 - **Google Play** — `build_found_in` (track → release status for this
   version code), `tracks`, `locales`, and `media` (image counts per locale
-  and image type, plus the promo `video` URL).
+  and image type, plus the promo `video` URL). A production release shows
+  `completed` as soon as it's committed: the API can't tell "in review"
+  from "live", so when reporting say the Play Console's Publishing
+  overview is where review state shows.
 
 Check before going further:
 
