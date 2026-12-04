@@ -9,8 +9,8 @@ description: >
   review", "submit the release", "create the store releases", "promote to
   production", "send 2.8.1 to app review", "prepare the release", "is tapd
   in review yet?", and (Media mode) "upload the new screenshots", "update
-  the Play listing images". anglers-log, activity-log, and tapd only (not
-  pro-iq). Never builds or uploads a build (that's
+  the Play listing images". anglers-log, activity-log, and tapd; pro-iq's
+  tenants (pro-iq, hill-method-coaching) are Google Play status only. Never builds or uploads a build (that's
   `build-and-upload-release`), and isn't chained from it unless asked.
 ---
 
@@ -61,10 +61,16 @@ python3 /Users/cohen/Documents/flutter-projects/.claude/skills/store-release/sto
 `anglers-log`, `activity-log`, or `tapd` (iOS + Android each). Narrow with
 `--platform` only when the user names one.
 
-**pro-iq is out of scope**: there's no App Store Connect API access for
-its teams, so the user creates those releases (both stores, every tenant)
-manually. If asked to submit pro-iq, say so and stop — don't work around
-it with another project's key or by calling the store APIs directly.
+**pro-iq is status only, Google Play only.** Its two tenants are the
+projects `pro-iq` and `hill-method-coaching` (credentials from
+`set_platform_credentials <tenant>` in `pro-iq/release_credentials.sh`);
+the script refuses `prepare`, `submit`, and `media` for them. Their Apple
+teams have no App Store Connect API key yet (the user is getting them from
+the clients, as of 2026-12-04), so iOS/macOS state can't be read and the
+user creates every pro-iq release manually. If asked to submit pro-iq, say
+so and stop — don't work around it with another project's key or by
+calling the store APIs directly. A "status of all my apps" request
+includes both tenants' Google Play status.
 
 ## Step 2 — Run `status` and check the build
 
@@ -407,5 +413,6 @@ checkout.
 Projects are listed in `PROJECTS` at the top of `store_release.py`
 (project dir, Apple bundle ID, Android package, platforms). A project on a
 different Apple team also needs that team's key in `config.json`. The
-script assumes one app per project; a multi-tenant project like pro-iq
-would need per-tenant bundle IDs and credentials added back.
+script assumes one app per project, so each tenant of a multi-tenant
+project is its own entry with a `tenant` key (see pro-iq). An entry's
+optional `commands` list limits what can run on it.

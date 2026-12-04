@@ -94,6 +94,24 @@ PROJECTS = {
         "android_package": "com.cohenadair.colortap",
         "platforms": ["ios", "android"],
     },
+    # pro-iq tenants: Google Play status only. Their Apple teams have no App
+    # Store Connect API key yet, and their releases are made by hand.
+    "pro-iq": {
+        "dir": "pro-iq",
+        "tenant": "pro-iq",
+        "apple_bundle_id": "ca.proiq.proiqapp",
+        "android_package": "ca.proiq.pro_iq",
+        "platforms": ["android"],
+        "commands": ["status"],
+    },
+    "hill-method-coaching": {
+        "dir": "pro-iq",
+        "tenant": "hill-method-coaching",
+        "apple_bundle_id": "com.hillmethodcoaching.proiqapp",
+        "android_package": "com.hillmethodcoaching.pro_iq",
+        "platforms": ["android"],
+        "commands": ["status"],
+    },
 }
 
 ASC_PLATFORMS = {"ios": "IOS"}
@@ -290,20 +308,29 @@ def play_token(json_key_path):
 
 # ── Target resolution ────────────────────────────────────────────────────────
 
-def read_credentials(project_dir):
+def read_credentials(project_dir, tenant=None):
     """APPLE_TEAM_ID and GOOGLE_PLAY_JSON_KEY from release_credentials.sh.
 
     Only these two values are read; the Apple ID password never leaves the
-    shell.
+    shell. A multi-tenant project's file sets them per tenant through
+    `set_platform_credentials <tenant>`.
     """
+    select = ""
+    if tenant:
+        select = ("set_platform_credentials " + tenant
+                  + " >/dev/null 2>&1 || exit 4; ")
     script = (
         "source ./release_credentials.sh >/dev/null 2>&1 || exit 3; "
+        + select +
         'printf "%s\\n%s\\n" "${APPLE_TEAM_ID:-}" "${GOOGLE_PLAY_JSON_KEY:-}"'
     )
     result = subprocess.run(
         ["bash", "-c", script],
         cwd=project_dir, capture_output=True, text=True,
     )
+    if result.returncode == 4:
+        raise Stop("release_credentials.sh has no credentials for tenant "
+                   + tenant)
     if result.returncode != 0:
         raise Stop("release_credentials.sh not found in " + project_dir)
     lines = result.stdout.split("\n")
@@ -326,7 +353,7 @@ def resolve_targets(args):
     project = PROJECTS[args.project]
     project_dir = os.path.join(REPO_ROOT, project["dir"])
     pubspec_version, pubspec_build = read_pubspec_version(project_dir)
-    credentials = read_credentials(project_dir)
+    credentials = read_credentials(project_dir, project.get("tenant"))
 
     targets = []
     for platform in project["platforms"]:
@@ -1705,6 +1732,9 @@ def main():
     )
     args = parser.parse_args()
 
+    allowed = PROJECTS[args.project].get("commands")
+    if allowed and args.command not in allowed:
+        parser.error(args.project + " only supports: " + ", ".join(allowed))
     if not 0 < args.rollout_fraction <= 1:
         parser.error("--rollout-fraction must be in (0, 1]")
     if args.command == "status" and (
