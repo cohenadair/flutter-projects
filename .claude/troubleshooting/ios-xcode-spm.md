@@ -107,6 +107,14 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
   in again in Xcode → Settings → Accounts.
 - **Key role:** the App Manager key 2G8593G253 fails with `Cloud signing
   permission error`; the Admin key exports successfully (2026-12-03).
+- **pro-iq macOS variant (2026-12-05, 1.4.0+2026120501):** `xcodebuild
+  -exportArchive` fails with `No Accounts` and `No signing certificate "Mac
+  Installer Distribution" found` for team 5H63B7B676. iOS still uploads,
+  because "Apple Distribution: Pro IQ Inc" is in the keychain, but the Mac
+  Installer cert isn't. pro-iq's `release_credentials.sh` sets no
+  `ASC_API_KEY_*` vars, so the export has only the expired Xcode session.
+  Same fix: sign in again in Xcode, or add an Admin API key for team
+  5H63B7B676 (per tenant) to pro-iq's `release_credentials.sh`.
 
 ## Worktrees
 
