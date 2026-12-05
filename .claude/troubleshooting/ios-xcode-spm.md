@@ -114,7 +114,8 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
   Installer cert isn't. pro-iq's `release_credentials.sh` sets no
   `ASC_API_KEY_*` vars, so the export has only the expired Xcode session.
   Same fix: sign in again in Xcode, or add an Admin API key for team
-  5H63B7B676 (per tenant) to pro-iq's `release_credentials.sh`.
+  5H63B7B676 (per tenant) to pro-iq's `release_credentials.sh`. Signing in
+  again and retrying `--skip-version-bump --tenant=pro-iq macos` uploaded.
 
 ## Worktrees
 
