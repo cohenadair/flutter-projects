@@ -97,7 +97,12 @@ Run steps 1–3 for each repo.
 
 1. **Check the branch:** `git -C <repo> branch --show-current` must be the
    repo's default branch (`main` or `master`). If it isn't, stop and ask.
-   Don't switch branches yourself.
+   Don't switch branches yourself. **Exception:** if the user asked to
+   release from a named feature branch and it's checked out, build it as
+   is: skip the app repo's pull, and note in the final report how many
+   commits it is ahead of the default branch and whether it's pushed
+   (`git ls-remote --heads origin <branch>`). Still pull
+   `adair-flutter-lib`.
 2. **Pull without touching local changes:**
    ```bash
    git -C <repo> pull --ff-only
