@@ -51,6 +51,20 @@
 - **Fix:** make the nearest ancestor a `Material(color: ...)` instead of
   `Container(color: ...)` / `ColoredBox`.
 
+### "RenderFlex overflowed" inside a scrollable IntrinsicHeight page
+
+- **Symptom:** `A RenderFlex overflowed by 16 pixels on the bottom` in a
+  `Column` that sits in a `SingleChildScrollView` > `IntrinsicHeight`
+  (tapd's `ScrollScaffold`), only at some screen sizes.
+- **Seen:** tapd menu (2026-12-06), from a row of `Expanded` stat tiles
+  whose labels ("Games (Normal)") could wrap.
+- **Cause:** the intrinsic-height pass measured a label as one line, but
+  real layout wrapped it to two, so the column came out taller than it was
+  sized for. Swapping `Row.spacing` for `SizedBox` gaps didn't help.
+- **Fix:** keep text that sits in `Expanded` children at a fixed height:
+  `maxLines: 1` inside `FittedBox(fit: BoxFit.scaleDown)`. To find the
+  culprit, remove one child of the column at a time and rerun the test.
+
 ## Flutter upgrades
 
 ### Flutter 3.50 / `material_ui` migration gotchas
