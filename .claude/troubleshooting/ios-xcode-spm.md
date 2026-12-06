@@ -155,6 +155,22 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
 
 ## Simulator
 
+### Seeding SharedPreferences: `simctl spawn ... defaults write` has no effect
+
+- **Symptom:** `xcrun simctl spawn <udid> defaults write <bundle> flutter.x`
+  succeeds, but the app still shows the old value, even after a hot
+  restart. `plutil -replace flutter.coins` fails with `Key path not found`.
+- **Seen:** tapd (review screenshots), 2026-12-06.
+- **Cause:** the app reads the plist in its own data container, not the
+  simulator's global domain, and keeps it cached while running. `plutil`
+  treats the dot in `flutter.coins` as a key path.
+- **Fix:** stop `flutter run`, then
+  `P=$(xcrun simctl get_app_container <udid> <bundle> data)/Library/Preferences/<bundle>.plist`
+  and `/usr/libexec/PlistBuddy -c "Set :flutter.coins 600" $P`, then start
+  `flutter run` again. To hot reload/restart a background `flutter run`,
+  start it with `--pid-file <file>` and send `kill -USR1` (reload) or
+  `kill -USR2` (restart).
+
 ### Debug `.app` launched on the simulator shows a blank screen
 
 - **Symptom:** a `flutter build ios --simulator --debug` app installed with
