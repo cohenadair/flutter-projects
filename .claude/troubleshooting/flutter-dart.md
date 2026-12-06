@@ -65,6 +65,19 @@
   `maxLines: 1` inside `FittedBox(fit: BoxFit.scaleDown)`. To find the
   culprit, remove one child of the column at a time and rerun the test.
 
+### Bold text looks only slightly bolder (google_fonts, offline)
+
+- **Symptom:** `fontWeight: FontWeight.w700` on theme text looks barely
+  heavier than regular, even though `Quicksand-Bold.ttf` is bundled.
+- **Seen:** tapd menu title, 2026-12-06.
+- **Cause:** the theme sets `fontFamily: GoogleFonts.quicksand().fontFamily`,
+  which registers only the regular face under that family name. Other
+  weights are synthesized from it, not loaded from the bold file.
+- **Fix:** build the style with `GoogleFonts.quicksand(textStyle: style,
+  fontWeight: FontWeight.w700)` (tapd: `boldTitleStyle` in
+  `lib/utils/theme.dart`), and preload that weight in
+  `test/flutter_test_config.dart`.
+
 ## Flutter upgrades
 
 ### Flutter 3.50 / `material_ui` migration gotchas
