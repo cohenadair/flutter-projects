@@ -155,6 +155,18 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
 
 ## Simulator
 
+### Debug `.app` launched on the simulator shows a blank screen
+
+- **Symptom:** a `flutter build ios --simulator --debug` app installed with
+  the simulator tool's `launch` (or `simctl launch`) stays blank.
+- **Seen:** tapd, 2026-12-06.
+- **Cause:** debug builds are JIT and wait for the Flutter tool to attach
+  and send the kernel; with no `flutter run` attached, nothing renders.
+- **Fix:** run `flutter run -d <udid>` with `run_in_background: true`
+  (output to a log file in the scratchpad), then drive it with the
+  simulator tool. Stop that process when done. Or build `--profile` /
+  `--release` for a standalone launch.
+
 ### Status bar hidden, or its text colour never changes
 
 - **Symptom:** no time, Wi-Fi, or battery in the app, even though
