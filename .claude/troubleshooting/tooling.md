@@ -2,6 +2,17 @@
 
 ## git
 
+### `flutter: command not found` from a script run by the Bash tool
+
+- **Symptom:** `build_and_upload_release.sh: line 243: flutter: command not
+  found`, reported as `Error: flutter pub get failed`.
+- **Seen:** tapd release, 2026-12-07.
+- **Cause:** the tool shell's `PATH` lacked the entry `~/.zshrc` adds for
+  `~/Documents/sdks/flutter/bin`. Why it wasn't loaded isn't established.
+- **Fix:** `export PATH="$PATH:$HOME/Documents/sdks/flutter/bin"` before the
+  script. The build number was already bumped, so retry with
+  `--skip-version-bump`.
+
 ### `gh release create` fails: `"workflow" scope may be required`
 
 - **Symptom:** `! Failed to create release, "workflow" scope may be

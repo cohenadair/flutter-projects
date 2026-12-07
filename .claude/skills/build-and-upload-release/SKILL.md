@@ -40,6 +40,10 @@ project before doing anything else.
 
 ## Step 2 — Prompt for the version number immediately
 
+**"RC build"** means an ordinary run of this skill (TestFlight and the Play
+internal track). If the current version hasn't been released yet, keep it
+without asking, so only the build number changes, and say so.
+
 This is the **only required input** — ask for it before anything else,
 right after the project is known (don't wait to gather platform/tenant
 preferences first).
@@ -231,6 +235,11 @@ Android upload picked up another session's uncommitted edit.
    editing. Stop and ask before building them into the release.
 
 ### Run the script
+
+First check `command -v flutter`. If it prints nothing, start the same
+command with `export PATH="$PATH:$HOME/Documents/sdks/flutter/bin"`,
+because the tool shell doesn't always load it and the script then stops
+after bumping the build number.
 
 ```bash
 # anglers-log / activity-log / tapd — root script, project dir as an argument
