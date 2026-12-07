@@ -217,3 +217,22 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
   scratch.
 - **Fix:** run the first build with `run_in_background: true` and wait for
   its completion notice, instead of retrying it.
+
+## Runtime
+
+### Game music or sound effects silent on a real iPhone, fine on the simulator
+
+- **Symptom:** on device, turning music on plays nothing, sound effects
+  are missing for a while, or popup chimes never play. Dart-side player
+  state says `playing`. Can't be reproduced on the simulator.
+- **Seen:** tapd, iPhone 14 on iOS 27, 2026-12-06. Fix not yet confirmed
+  on the device.
+- **Cause:** Google Mobile Ads manages `AVAudioSession` by default. It sets
+  the category to Ambient while a muted video ad (such as a video banner)
+  plays and SoloAmbient for unmuted ones; both obey the silent switch. It
+  also hands audio back to other apps when its videos stop. audioplayers
+  only sets its `.playback` category once, at plugin start. The simulator
+  has no silent switch and serves test ads.
+- **Fix:** in `AppDelegate`, before ads load:
+  `MobileAds.shared.audioVideoManager.isAudioSessionApplicationManaged = true`
+  (`import GoogleMobileAds`; the module is visible to Runner under SPM).
