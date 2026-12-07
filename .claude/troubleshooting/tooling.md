@@ -56,6 +56,12 @@
   work in zsh, which this shell is.
 - **Fix:** use `${(P)var}` in zsh, or run the snippet with `bash -c '…'`.
 
+### `(eval):1: no matches found: --include=*.dart`
+
+- **Cause:** zsh expands unquoted globs itself, and errors out when one
+  matches no file, before `grep` ever runs. `--include=*.dart` is a glob.
+- **Fix:** quote it: `grep -rn "…" lib --include='*.dart'`.
+
 ### `xargs: command line cannot be assembled, too long`
 
 - **Cause:** macOS `xargs -I{}` limits the replacement command line to 255
