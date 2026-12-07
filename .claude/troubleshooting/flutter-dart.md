@@ -196,3 +196,14 @@
   re-exports.
 - **Fix:** run `dart analyze lib test` from the Flutter root before
   reporting any compile-error finding.
+
+### More space below a card's buttons than beside them
+
+- **Symptom:** buttons at the bottom of a card with equal padding sit about
+  4px further from the bottom edge than from the side.
+- **Cause:** on mobile, a 40px Material button has a 48px tap target, which
+  adds 4px of invisible space above and below it.
+- **Fix:** reduce the card's bottom padding by 4 when it ends in buttons,
+  keeping the tap target (see tapd's `RewardCard`).
+- **In widget tests:** a `Card` holding a `Column` stretches to the whole
+  `Scaffold` body; wrap it in a `Column` before measuring its bottom edge.
