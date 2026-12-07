@@ -39,6 +39,21 @@
 
 ## Widgets
 
+### `PopupMenuButton` ripple draws behind its child and past its edges
+
+- **Symptom:** tapping a chip (or other shaped child) wrapped in a
+  `PopupMenuButton` shows a rectangular splash under the chip that spills
+  past its rounded border; taps on the chip's own `onDeleted` icon open
+  nothing.
+- **Seen:** tapd, 2026-12-06.
+- **Cause:** the button's own `InkWell` paints on the nearest `Material`
+  behind the child, unclipped by the child's shape. A `Chip`'s delete icon
+  wins the gesture arena, so the button never sees the tap.
+- **Fix:** give the button a `GlobalKey<PopupMenuButtonState<T>>`, set
+  `enabled: false`, and make the child an `ActionChip` whose `onPressed`
+  calls `key.currentState?.showButtonMenu()`; put the arrow in the chip's
+  label. See tapd's `_MenuState._buildDifficultyChip`.
+
 ### "ListTile wrapped in a ColoredBox" assertion
 
 - **Symptom:** Flutter asserts that a `ListTile` is wrapped in a
@@ -119,6 +134,19 @@
   your edits.
 
 ## Tests & mocks
+
+### Mock of a generic method returns the wrong type ("is not a subtype of")
+
+- **Symptom:** `type 'MockAndroidFlutterLocalNotificationsPlugin' is not a
+  subtype of type 'IOSFlutterLocalNotificationsPlugin?'` from
+  `resolvePlatformSpecificImplementation`.
+- **Seen:** tapd, 2026-12-06.
+- **Cause:** mockito matches calls without their type arguments, so two
+  `when(m.method<A>())` / `when(m.method<B>())` stubs collapse into one, and
+  the last wins.
+- **Fix:** one stub that answers by type:
+  `when(m.method()).thenAnswer((i) => i.typeArguments.single == A ? a : b)`.
+  See tapd's `notification_manager_test.dart`.
 
 ### Confusing mockito failures after adding a manager/wrapper member
 
