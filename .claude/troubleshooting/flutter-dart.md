@@ -2,6 +2,25 @@
 
 ## Compiler & language
 
+### `SizedBox` width ignored in a `ListTile` subtitle
+
+- **Symptom:** a `Wrap` inside a fixed-width `SizedBox` lays out as if it
+  had the whole row (7 items, then 1).
+- **Seen:** tapd, 2026-12-07.
+- **Cause:** the parent passes a tight width, which overrides the
+  `SizedBox`.
+- **Fix:** wrap it in `Align(alignment: AlignmentDirectional.centerStart)`.
+
+### Blank gap above content after wrapping text in `FittedBox`
+
+- **Symptom:** with large text, a page or tile that measures its height
+  (`IntrinsicHeight`) has a large empty space.
+- **Seen:** tapd, 2026-12-07.
+- **Cause:** `FittedBox`'s intrinsic height is its child's at that width, so
+  text without a line limit is measured as wrapped, though it's drawn on
+  one shrunk line.
+- **Fix:** give the `Text` inside the `FittedBox` `maxLines: 1`.
+
 ### Path.getBounds is bigger than a rotated oval
 
 - **Symptom:** a "fits inside its box" test fails for a shape that visibly

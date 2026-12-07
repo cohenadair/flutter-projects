@@ -2,6 +2,16 @@
 
 ## git
 
+### `flutter pub get` version solving fails in a worktree of an old tag
+
+- **Symptom:** building an older release (e.g. tapd v3.0.5, for an upgrade
+  test) fails version solving on `timezone`.
+- **Seen:** tapd, 2026-12-07.
+- **Cause:** the old app resolves `adair-flutter-lib` to the current
+  checkout, which needs newer packages.
+- **Fix:** in the worktree only, add `dependency_overrides` for the package
+  named in the error (here `timezone: ^0.11.2`).
+
 ### `flutter: command not found` from a script run by the Bash tool
 
 - **Symptom:** `build_and_upload_release.sh: line 243: flutter: command not

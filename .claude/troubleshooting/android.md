@@ -2,6 +2,16 @@
 
 ## Emulator
 
+### Emulator boots but `am start -W` and `screencap` hang
+
+- **Symptom:** the install succeeds, then adb shell commands time out; the
+  first emulator process may later exit with code 139.
+- **Seen:** tapd, 2026-12-07 (16 GB Mac, under 1 GB of swap free).
+- **Cause:** host memory pressure.
+- **Fix:** `adb emu kill`, then boot once with `-no-window -no-snapshot`;
+  adb screenshots and input work headless.
+- **Related:** `reproduce-bug` devices.md → Android (check memory first).
+
 ### Emulator hangs on boot (`offline` in adb) or crawls
 
 - **Symptom:** the VM sits idle and `adb devices` shows `offline`, or the

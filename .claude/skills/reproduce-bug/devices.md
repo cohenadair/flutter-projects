@@ -139,5 +139,6 @@ capture the relevant lines.
 | App | Notes |
 |---|---|
 | anglers-log | Android package `com.cohenadair.anglerslog`. Grant `ACCESS_FINE_LOCATION` and `ACCESS_COARSE_LOCATION` on install. Onboarding: a "Location Accuracy" system dialog (No thanks), Next, Next, Set Permission, Next, then "Not Now" on the Pro page. The first launch of a debug build takes 30–60 s on the emulator. |
+| tapd | App root is `tapd/mobile`; bundle ID and package `com.cohenadair.colortap`. A fresh install shows instructions after the first Play. Preferences are legacy `shared_preferences`: enums such as `flutter.target_type` and `flutter.difficulty` are stored as numbers, not names. Debug builds use Google test ads. A developer reward interval of 0 isn't valid (the daily reward card throws). To play automatically, use a temporary entry point that sends real pointer events and registers VM service extensions for state; delete it afterwards. |
 
 Add a row when you learn something about another app.
