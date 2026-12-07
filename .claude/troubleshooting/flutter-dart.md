@@ -207,3 +207,12 @@
   keeping the tap target (see tapd's `RewardCard`).
 - **In widget tests:** a `Card` holding a `Column` stretches to the whole
   `Scaffold` body; wrap it in a `Column` before measuring its bottom edge.
+
+### Badge `offset` or `alignment` does nothing on a dot badge
+
+- **Symptom:** setting `offset` on a `Badge` with no `label` doesn't move the
+  dot, e.g. it floats outside a pill-shaped button's corner.
+- **Seen:** tapd, 2026-12-07.
+- **Cause:** `Badge` passes `Offset.zero` to its layout when `label` is null.
+- **Fix:** pass `label: const SizedBox()`, `largeSize: <dot size>` and
+  `padding: insetsZero`, then set `offset` (Flutter adds 8 to its y).
