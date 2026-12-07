@@ -76,6 +76,10 @@ runs don't have to ask again.
    This is typically the next unreleased version, even if `pubspec.yaml`
    hasn't been bumped yet — don't assume it must match the current
    `pubspec.yaml` version.
+   **For "the RC builds"**, don't ask: take the version and build number
+   from the app's `pubspec.yaml` (Tapd's is `mobile/pubspec.yaml`), name the
+   build under test at the top of the note, and use the checked-out `HEAD`
+   in Step 2, because RC work can sit on a branch not yet merged to `main`.
 4. Look up the sub-project's platforms in the **platform reference table**
    above. If it's missing, ask the user and add a row to this file before
    continuing (see that section for how). These platforms are what Step 4's
