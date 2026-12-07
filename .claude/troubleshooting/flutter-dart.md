@@ -216,3 +216,15 @@
 - **Cause:** `Badge` passes `Offset.zero` to its layout when `label` is null.
 - **Fix:** pass `label: const SizedBox()`, `largeSize: <dot size>` and
   `padding: insetsZero`, then set `offset` (Flutter adds 8 to its y).
+
+### Equal widget spacing around icons looks unequal
+
+- **Symptom:** the gap between a label and a trailing
+  `Icons.arrow_drop_down` looks different from the gap after the leading
+  icon, even when the widget spacing is set deliberately.
+- **Seen:** tapd, 2026-12-07.
+- **Cause:** each icon glyph has its own blank space inside its box; the
+  drop-down arrow's is large (7 of 24 units on each side).
+- **Fix:** set the spacing by what's visible (4 before the arrow, against 8
+  after an 18px leading icon), and measure the gaps in a device screenshot's
+  pixels.
