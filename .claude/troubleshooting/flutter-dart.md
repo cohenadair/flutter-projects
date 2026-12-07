@@ -49,6 +49,20 @@
 
 ## Widgets
 
+### Animations nearly vanish with "Remove animations" on; iOS Reduce Motion ignored
+
+- **Symptom:** with Android's "Remove animations" on, a timed popup only
+  blinks on screen. With iOS's Reduce Motion on, nothing changes.
+- **Seen:** tapd, 2026-12-07.
+- **Cause:** the two settings set different `AccessibilityFeatures` flags:
+  Android sets `disableAnimations`, iOS sets `reduceMotion`. Under
+  `disableAnimations`, an `AnimationController` with the default
+  `AnimationBehavior.normal` runs at 5% of its duration, including ones that
+  only time how long something stays visible.
+- **Fix:** check both flags (tapd's `isMotionReduced`), and give a
+  controller whose duration must be kept
+  `animationBehavior: AnimationBehavior.preserve` (tapd's `GamePopups`).
+
 ### Offscreen widget-to-image render: `_InkState._build` null check, or "Invalid image dimensions"
 
 - **Symptom:** drawing a widget to a PNG in its own tree (own
@@ -163,6 +177,17 @@
   your edits.
 
 ## Tests & mocks
+
+### Animation test passes without the fix when a stream starts the animation
+
+- **Symptom:** a widget test pumps past an animation's duration and expects
+  it to still be running or finished, and passes with or without the change.
+- **Seen:** tapd, 2026-12-07.
+- **Cause:** an animation started by a stream event starts timing on its
+  first frame, so the first timed `pump` after the event advances it by
+  nothing.
+- **Fix:** `await tester.pump()` after adding the event, then pump the
+  duration. Confirm the test fails without the fix.
 
 ### Mock of a generic method returns the wrong type ("is not a subtype of")
 

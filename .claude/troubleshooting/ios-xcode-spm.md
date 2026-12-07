@@ -155,6 +155,16 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
 
 ## Simulator
 
+### Simulator tool: a tap is reported as sent but nothing happens
+
+- **Symptom:** `Tapped at (x, y)` is returned, and the screenshot shows the
+  Flutter app unchanged, with correct coordinates.
+- **Seen:** tapd on an iPad Pro 13-inch simulator, 2026-12-07, just after a
+  swipe and just after a launch.
+- **Cause:** not established; the tool reports taps as sent, not landed.
+- **Fix:** take a screenshot, then tap again; adding `duration: 0.15`
+  worked after a launch. Don't treat the first miss as an app bug.
+
 ### Seeding SharedPreferences: `simctl spawn ... defaults write` has no effect
 
 - **Symptom:** `xcrun simctl spawn <udid> defaults write <bundle> flutter.x`
