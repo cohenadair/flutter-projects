@@ -2,6 +2,16 @@
 
 ## Compiler & language
 
+### Path.getBounds is bigger than a rotated oval
+
+- **Symptom:** a "fits inside its box" test fails for a shape that visibly
+  fits, e.g. `Actual: <54.32040786743164>` for a limit of 50.
+- **Seen:** tapd, 2026-12-07.
+- **Cause:** `Path.getBounds` bounds the control points, not the curve, so a
+  turned oval reports bigger bounds than it draws.
+- **Fix:** sample the curve with `path.computeMetrics()` and
+  `getTangentForOffset`, and check those points.
+
 ### App time is an hour off the phone clock; "can't be in the future" errors
 
 - **Symptom:** users in a region that changed its time zone rules (BC,
