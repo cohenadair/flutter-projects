@@ -39,6 +39,25 @@
 
 ## Widgets
 
+### Offscreen widget-to-image render: `_InkState._build` null check, or "Invalid image dimensions"
+
+- **Symptom:** drawing a widget to a PNG in its own tree (own
+  `BuildOwner`/`PipelineOwner`, `RenderObjectToWidgetAdapter`, then
+  `RenderRepaintBoundary.toImage`) throws `Null check operator used on a
+  null value` at `_InkState._build (material_ui/src/ink_decoration.dart)`,
+  or `Exception: Invalid image dimensions.`
+- **Seen:** tapd, 2026-12-06 (share score image).
+- **Cause:** `GlobalKey.currentContext` looks keys up in the app's main
+  `BuildOwner`, not the offscreen one, so widgets that rely on global keys
+  (`Ink`, `Chip`, buttons) fail there. The zero-size image came from
+  wrapping the boundary in a `RenderPositionedBox`, which loosens the
+  constraints so an unsized child lays out at 0×0.
+- **Fix:** in the offscreen tree, draw chips as a `DecoratedBox` + `Row`
+  instead of `Chip`/`Ink`. Make the boundary the `RenderView`'s direct
+  child so it's laid out at exactly the image size. See tapd's
+  `WidgetImageWrapper` and `ShareScoreImage`. To check the output, call it
+  in `tester.runAsync` with real fonts loaded via `FontLoader`.
+
 ### `PopupMenuButton` ripple draws behind its child and past its edges
 
 - **Symptom:** tapping a chip (or other shaped child) wrapped in a
