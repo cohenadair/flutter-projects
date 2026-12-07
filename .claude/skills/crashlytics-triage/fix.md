@@ -80,7 +80,8 @@ For each selected issue:
    issue) that should directly shape the approach rather than being
    rediscovered from scratch. While you have it open, apply the platform
    label from the **Platform label** section below if it's missing.
-3. `crashlytics_list_events` then `crashlytics_batch_get_events` — pull
+3. `crashlytics_list_events` (it requires `filter.issueId`) then
+   `crashlytics_batch_get_events` — pull
    (set `intervalEndTime` to now or leave it out: an end at midnight today
    returned `[]` for a fresh issue's same-day events)
    sample events with full stack traces. Grab a few samples if the crash has
