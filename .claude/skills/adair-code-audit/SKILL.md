@@ -118,6 +118,22 @@ Phases A and B.
 - Apply fixes and run Steps 6–10 in the worktree. Leave the fixes
   uncommitted, and ask before committing or pushing to the PR branch.
 
+### A branch was named
+
+When the user names a branch (e.g. "the feature branch"), treat it like a
+PR: diff `origin/<base>...<branch>` after `git fetch`, and skip Phases A
+and B, even if the checkout also has uncommitted changes (e.g. a version
+bump).
+
+### Report only
+
+When the user asks for a report and no code changes, stop after Step 4:
+skip Steps 5–10's edits, but still run the read-only checks (`dart
+analyze`, `dart format --output=none --set-exit-if-changed`,
+`flutter test`, the ARB key diff). Write the Step 3 findings to
+`.claude/plans/<project>-<branch>-audit-<date>.md`, give the top findings
+in chat, and list fixes as proposed rather than applied.
+
 ### Phase A — uncommitted changes
 
 From the **repo root** (`/Users/cohen/Documents/flutter-projects`), run:
