@@ -56,3 +56,15 @@ holds the incidents and quirks behind them.
   listing still showed 3.0.4.
 - **Fix:** don't treat `completed` as live. Check Console's Publishing
   overview, or the public listing's "Updated on" date.
+
+## Play upload fails at commit: "Changes cannot be sent for review automatically"
+
+- **Symptom:** `curl: (22) ... error: 400` at `==> [android] Committing edit`,
+  with `Please set the query parameter changesNotSentForReview to true.`
+- **Seen:** tapd 3.1.0 (2026120801), internal track, 2026-12-08.
+- **Cause:** Play won't auto-send this app's changes for review. Usually a
+  rejected or blocked submission is waiting in Console (not confirmed here).
+  The edit isn't committed, so nothing changed on Play.
+- **Fix:** not auto-fixable. Ask the user to check Console's Publishing
+  overview. `build_and_upload_release.sh` has no flag for
+  `changesNotSentForReview`.
