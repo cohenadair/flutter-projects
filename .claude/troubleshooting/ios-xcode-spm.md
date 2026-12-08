@@ -230,6 +230,20 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
 
 ## Runtime
 
+### Game audio dead after returning from the background until app restart
+
+- **Symptom:** on device, music and sound effects are silent after
+  backgrounding the app; toggling the music setting doesn't help.
+- **Seen:** tapd RC, iPhone 14 on iOS 27, 2026-12-07. Fix not yet confirmed
+  on the device.
+- **Cause (inferred from plugin source, not reproduced):** audioplayers_darwin
+  6.5.0 sets the `AVAudioSession` category once at launch and never calls
+  `setActive(true)`. With `isAudioSessionApplicationManaged = true` (below),
+  the ads SDK doesn't either, so the app has to.
+- **Fix:** call `setCategory(.playback)` and `setActive(true)` on app resume
+  (`AppLifecycleListener.onResume`). flutter_fgbg's foreground event is
+  `willEnterForeground`, too early to activate.
+
 ### Game music or sound effects silent on a real iPhone, fine on the simulator
 
 - **Symptom:** on device, turning music on plays nothing, sound effects
