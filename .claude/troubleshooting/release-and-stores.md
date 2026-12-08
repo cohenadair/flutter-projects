@@ -67,4 +67,9 @@ holds the incidents and quirks behind them.
   The edit isn't committed, so nothing changed on Play.
 - **Fix:** not auto-fixable. Ask the user to check Console's Publishing
   overview. `build_and_upload_release.sh` has no flag for
-  `changesNotSentForReview`.
+  `changesNotSentForReview`. With the user's OK, upload the built AAB once
+  with a scratchpad copy of its `play_api_curl` and `google_play_upload`,
+  adding `?changesNotSentForReview=true` to `:commit` (no rebuild). Run it
+  from `<project>/mobile`: the key path in `release_credentials.sh` is
+  relative. The user then sends the changes from Console, which also sends
+  anything else waiting there. Worked 2026-12-08.
