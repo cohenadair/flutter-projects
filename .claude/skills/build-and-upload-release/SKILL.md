@@ -106,7 +106,8 @@ Run steps 1–3 for each repo.
    is: skip the app repo's pull, and note in the final report how many
    commits it is ahead of the default branch and whether it's pushed
    (`git ls-remote --heads origin <branch>`). Still pull
-   `adair-flutter-lib`.
+   `adair-flutter-lib`, unless the user named that branch for it too; then
+   treat it the same way.
 2. **Pull without touching local changes:**
    ```bash
    git -C <repo> pull --ff-only
