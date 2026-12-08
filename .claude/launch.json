@@ -14,6 +14,12 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["serve", "-l", "8742", "activity-log/web/public"],
       "port": 8742
+    },
+    {
+      "name": "tapd-website",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "-l", "8743", "tapd/web/public"],
+      "port": 8743
     }
   ]
 }
