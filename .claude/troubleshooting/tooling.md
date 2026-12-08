@@ -143,3 +143,17 @@
   guesses Windows-1252. The file itself is valid UTF-8.
 - **Fix:** put `<meta charset="UTF-8">` first in `<head>`. Check with
   `file <path>` ("UTF-8 text") and `grep -c "â€" <path>` (0).
+
+## Media
+
+### ffmpeg segfaults on a long audio filter chain (`SIGSEGV: 11`)
+
+- **Symptom:** `died with <Signals.SIGSEGV: 11>` cleaning up a voice
+  recording with one long `-filter_complex` chain; `anlmdn` also crashed
+  when run alone on a `pcm_f32le` WAV. Each filter passed alone on the
+  original AAC.
+- **Seen:** social-posts voiceover cleanup, ffmpeg 9.0.2, 2026-12-08.
+- **Cause:** not pinned down; `anlmdn` is one trigger.
+- **Fix:** drop `anlmdn`, and run one ffmpeg pass per filter stage through
+  32-bit float WAV files. `afftdn=nr=18:nf=-50:tn=1` does the denoising.
+- **Didn't work:** removing only the `asendcmd` noise sampling.
