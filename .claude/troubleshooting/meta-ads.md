@@ -77,6 +77,10 @@ was resolved. Read this on any Meta error or unexpected result. The
   like `IRELAND_FINSERV` / `AUSTRALIA_UNIVERSAL` appear just because those
   countries are targeted. They don't mean the "financial products and
   services" checkbox is ticked, so don't flag them (2026-10-14).
+- **`regional_regulation_multi_geo_warning`** shows only in the `delivery`
+  field; `ads_get_errors` returns nothing. Seen on Tapd (Android), which had
+  almost no Australian delivery (2026-12-08). Cause not confirmed; check the
+  warning text in Ads Manager and the ad set's advertiser verification.
 - **Per-placement video ads (`placement_videos`) get rewritten by Ads Manager**
   when the ad set's placements change. The rewritten creative can fail with
   unrelated errors (e.g. "WhatsApp number required" #2446880). The live ad is

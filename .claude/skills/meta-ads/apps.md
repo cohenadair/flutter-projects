@@ -15,6 +15,11 @@ Store links: `https://apps.apple.com/app/<App Store ID>` and
 
 ## Notes
 
+**All paused 2026-12-08:** every campaign and ad set, for all apps (the
+return wasn't worth the cost). Lifetime spend just after the pause was CAD
+9,683.20 across the account. The daily budgets are still set on the
+campaigns. The notes below are history from before the pause.
+
 ### Activity Log
 
 - English-only app, so ads are English-only.

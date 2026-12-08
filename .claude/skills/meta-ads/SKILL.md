@@ -69,7 +69,11 @@ applies to another.
 
 - **One campaign per platform** (iOS / Android). Creative, copy, and store
   wording are platform-specific — never mix platforms in one ad.
-- **Budget cap: at most $30/day across all campaigns in the account**
+- **All ads are paused (2026-12-08), on the user's call: the return wasn't
+  worth the cost, and they want zero spend.** Every campaign and ad set is
+  paused. Don't recommend reactivating, and don't activate anything unless
+  the user asks.
+- **Budget cap if ads restart: at most $30/day across all campaigns in the account**
   (raised from $20 on 2026-10-30). Since 2026-11-19: Tapd $10/day per
   platform, Anglers' Log $5/day per platform, and Activity Log paused (its
   campaigns still have $4/day set). Check the total before adding, raising
