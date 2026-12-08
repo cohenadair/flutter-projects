@@ -133,6 +133,13 @@ expect(Activity.fromMap(map).createdAt, 0);
   Firebase or platform SDK. They contain no business logic — only the minimal surface
   area needed to make the underlying API testable. Example: `FirestoreWrapper.doc()`,
   `StorageWrapper.putData()`.
+  **This is strict, with no exceptions:** each wrapper method is a single call
+  to the SDK with its arguments passed through. No branching, loops, error
+  handling, multi-step composition, setup or teardown, or state. Anything more
+  is not a wrapper: put it in a util (stateless, e.g. tapd's
+  `widgetToPng` in `lib/utils/widget_image_utils.dart`) or a manager (state or
+  orchestration). A class that only builds on framework APIs is a util even
+  if a test would like to mock it.
 - **Every third-party library must have a wrapper** so its methods can be mocked in
   tests. If a pub package class is used directly in production code (e.g.
   `VideoPlayerController`), create a wrapper around it before writing

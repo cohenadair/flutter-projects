@@ -106,8 +106,13 @@ The rules most often missed in review, to call out in the briefing:
   inline errors should reset the error field (`_error = ""`) alongside the busy flag in
   the opening `setState`, so stale errors don't persist into the next attempt.
 - **Architecture violations** (if the project uses a wrapper/manager pattern):
-  - Business logic inside wrappers (wrappers should be thin, 1:1 SDK delegations to a
-    single third-party library — they must not call other wrappers).
+  - **Anything but a 1:1 delegation inside a wrapper** (strict; never dismiss
+    or downgrade it). Open every wrapper the change adds or edits and flag any
+    method that has branching, loops, error handling, several steps, setup or
+    teardown, or state, or that calls another wrapper. Also flag a "wrapper"
+    that wraps no third-party library or platform API of its own. The fix is
+    to move the logic to a util (stateless) or a manager, per
+    `flutter-conventions` → Wrappers vs. managers.
   - Generic-enough wrappers or managers living in a sub-project that should be moved to
     `adair-flutter-lib`.
   Note: managers may freely call other managers. Only wrappers are prohibited from

@@ -98,7 +98,7 @@
 - **Fix:** in the offscreen tree, draw chips as a `DecoratedBox` + `Row`
   instead of `Chip`/`Ink`. Make the boundary the `RenderView`'s direct
   child so it's laid out at exactly the image size. See tapd's
-  `WidgetImageWrapper` and `ShareScoreImage`. To check the output, call it
+  `widgetToPng` (`lib/utils/widget_image_utils.dart`) and `ShareScoreImage`. To check the output, call it
   in `tester.runAsync` with real fonts loaded via `FontLoader`.
 
 ### `PopupMenuButton` ripple draws behind its child and past its edges
@@ -196,6 +196,20 @@
   your edits.
 
 ## Tests & mocks
+
+### Widget test hangs forever awaiting a `Completer` inside `tester.runAsync`
+
+- **Symptom:** `flutter test` never finishes (`--timeout` doesn't stop it);
+  with a `.timeout()` on the future: `TimeoutException ... Future not
+  completed`, although the code completing the completer should have run.
+- **Seen:** tapd, 2026-12-08.
+- **Cause:** the `Completer` was created in the test's fake async zone. Its
+  future notifies listeners with a microtask in that zone, which never runs
+  while `runAsync` is waiting.
+- **Fix:** poll a flag set by the stub, with real `Future.delayed` calls
+  inside `runAsync`; see tapd's `tapAndShare` in
+  `test/test_utils/test_utils.dart`. Separately, `ensureVisible` needs a
+  `pump()` before a tap, or the tap misses.
 
 ### Animation test passes without the fix when a stream starts the animation
 
