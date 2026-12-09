@@ -1,0 +1,59 @@
+{
+  "posts": [
+    {
+      "id": "2026-12-09-spot",
+      "posted": "2026-12-09T17:15:51+00:00",
+      "video": "/Users/cohen/Library/Mobile Documents/com~apple~CloudDocs/projects/anglers-log/marketing/2026-12-09/spot-final.mp4",
+      "caption": "Ever found the perfect spot… then forgot exactly where it was? 🎣\n\nAnglers' Log pins every catch to a map, with the bait, weather and time saved alongside it. Free to start, no account needed.\n\nGet it here: link in bio\n\n#fishing #fishinglife #bassfishing #fishingtips #anglerslog #anglerslogapp",
+      "yt_title": "Never lose a great fishing spot again 🎣 #shorts",
+      "results": {
+        "ig": {
+          "media_id": "18099085394158202",
+          "url": "https://www.instagram.com/reel/DgvF3OGKRBf/"
+        },
+        "fb": {
+          "video_id": "1682314463402689",
+          "url": "https://www.facebook.com/reel/1682314463402689/"
+        },
+        "yt": {
+          "video_id": "k6uAZTsLN_U",
+          "url": "https://youtube.com/shorts/k6uAZTsLN_U",
+          "privacy": "public"
+        }
+      },
+      "metrics": [
+        {
+          "at": "2026-12-09T17:37:25+00:00",
+          "ig": {
+            "views": 4,
+            "reach": 0,
+            "likes": 0,
+            "comments": 0,
+            "saved": 0,
+            "shares": 0,
+            "total_interactions": 0,
+            "ig_reels_avg_watch_time": 0
+          },
+          "fb": {
+            "post_video_likes_by_reaction_type": {},
+            "post_video_avg_time_watched": 0,
+            "post_video_social_actions": {},
+            "post_video_view_time": 0,
+            "blue_reels_play_count": 1,
+            "fb_reels_total_plays": 1,
+            "fb_reels_replay_count": 0,
+            "post_video_retention_graph": {},
+            "post_video_followers": 0
+          },
+          "yt": {
+            "viewCount": 0,
+            "likeCount": 0,
+            "dislikeCount": 0,
+            "favoriteCount": 0,
+            "commentCount": 0
+          }
+        }
+      ]
+    }
+  ]
+}

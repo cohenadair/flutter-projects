@@ -1,0 +1,257 @@
+---
+name: social-posts
+description: >
+  Plans, posts and measures organic social media posts (Instagram Reels,
+  Facebook Page Reels, YouTube Shorts) for the user's apps, starting with
+  Anglers' Log, through each platform's own API — no Postiz or other
+  scheduler. Also builds the videos (voiceover, music, on-screen captions).
+  Use when the user says things like "plan this week's posts", "queue some
+  posts", "schedule the posts", "make a social video", "add a voiceover",
+  "post this video", "run the due posts", "how are the posts doing", "social
+  media metrics", "analyse our posts", or "set up social posting for <app>". Organic posting is the user's cheaper
+  alternative to Meta Ads (2026-12-07); for paid ads use `meta-ads`.
+---
+
+# Social posts
+
+Everything runs through [`scripts/social.py`](scripts/social.py) (Python 3.9
+standard library, no installs). Run it from anywhere:
+
+```bash
+python3 .claude/skills/social-posts/scripts/social.py <command> --app anglers-log
+```
+
+`add-music`, `voiceover` and `captions` only edit video and need no `--app`.
+
+A post goes: **plan** it, **make** the video, **queue** it as a draft, get
+the user's **approval**, **post**, then **analyse**.
+
+Two different things are called captions: the **post text** (`caption` in the
+queue) and **on-screen captions** (burned into the video).
+
+| File | What it holds |
+|---|---|
+| [`scripts/apps.json`](scripts/apps.json) | Per-app IDs: Meta app, Facebook Page, Instagram account, YouTube category, platforms, store IDs and the App Store provider token (a public value, not a secret). |
+| `marketing/<app>/queue.json` | Planned posts. Committed. |
+| `marketing/<app>/posts.json` | Every published post with its IDs, URLs and metric snapshots. Committed. |
+| `marketing/<app>/voiceover-<slug>.md` | A video's script and build settings. Committed. |
+| `marketing/<app>/captions-<slug>.json` | Its on-screen captions. Committed. |
+| iCloud `projects/<app>/marketing/yyyy-mm-dd/` | The post's media, by due date. Never in the repo. |
+| [`scripts/transcribe.swift`](scripts/transcribe.swift), [`scripts/captions.swift`](scripts/captions.swift) | Word timings; caption images. |
+| iCloud `projects/keys/meta-page-token-<app>-social-posts-skill.json` | Facebook Page token (also used for Instagram). Never in the repo. |
+| iCloud `projects/keys/google-oauth-client-<app>-social-posts-skill.json` | Google OAuth Desktop client. |
+| iCloud `projects/keys/google-oauth-token-<app>-social-posts-skill.json` | YouTube refresh token. |
+
+Never print, paste or commit token values. Setup commands prompt for
+secrets with hidden input, so the user runs them in their own terminal.
+
+## Platforms (as of 2026-12-07)
+
+- **Instagram** — Reels, uploaded straight from the Mac (resumable upload;
+  no public URL needed). Images would need a public URL; not built yet.
+- **Facebook Page** — Reels through `video_reels`. Limit: 30 API reels per
+  24 hours.
+- **YouTube** — Shorts (vertical, 3 min or less). The first upload
+  (2026-12-09) came back **public**, even though Google's API audit form
+  (https://support.google.com/youtube/contact/yt_api_form, submitted around
+  2026-12-07) hadn't been confirmed. The script reads the real privacy
+  status and adds a note if an upload is ever private (then the user makes
+  it public in YouTube Studio).
+- **TikTok** — not set up: sign-up needs a phone number, and the user's is
+  on Tapd's TikTok account. Revisit after the first month (second number
+  needed). TikTok has a posting API, but its approval rules haven't been
+  checked.
+
+## Setup (once per app)
+
+### Meta (Instagram + Facebook)
+
+1. In the app's Meta developer app (ID in `apps.json`), add the use cases
+   **Manage everything on your Page** and **Manage messaging & content on
+   Instagram**. In development mode the app's admins get these permissions
+   without App Review.
+2. In Graph API Explorer, pick that app, choose **Get User Access Token**,
+   and tick: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`,
+   `read_insights`, `business_management`, `instagram_basic`,
+   `instagram_content_publish`, `instagram_manage_insights`. Generate the
+   token and grant access to the app's Page and Instagram account.
+3. The user runs `setup-meta` in their own terminal and pastes the app secret
+   and that token at the hidden prompts. It saves a non-expiring Page token.
+
+### YouTube
+
+1. In the app's Google Cloud project, enable **YouTube Data API v3** and
+   **YouTube Analytics API**.
+2. OAuth consent screen: External, add the channel owner as a test user,
+   then **Publish app** (In production). In Testing status, refresh tokens
+   expire after 7 days. Unverified production apps still work for the owner
+   after a warning screen.
+3. Create an OAuth client of type **Desktop app**, download its JSON, and
+   save it as the `google-oauth-client-…` file above.
+4. The user runs `setup-youtube`; it opens the browser for consent.
+
+Then run `check` — every platform should print OK.
+
+## Modes
+
+### Plan
+
+1. Read `queue.json` and `posts.json` so nothing repeats too soon, and run
+   Analyse mode to favor what worked.
+2. Pick the source video:
+   - The app's media library (Anglers' Log: `~/Downloads/anglers-log-videos`;
+     vertical masters are `Universal/*_9x16.mp4`, Spanish in `ES Videos/`).
+     These are silent.
+   - Simulator recordings: not built yet.
+3. Agree with the user: voiceover or music only. For a voiceover, write the
+   script in `voiceover-<slug>.md` (about 3 words a second) and get approval
+   before they record.
+
+### Make the video
+
+Each post's media goes in iCloud Drive,
+`projects/<app>/marketing/yyyy-mm-dd/` (the due date): raw recording,
+enhanced audio, music, and **one** final video, `<slug>-final.mp4`. Build
+everything else in the scratchpad. Never queue a silent video.
+
+Music has to be baked into the file (the APIs can't use the platforms' music
+libraries). The user picks and downloads a track licensed for commercial
+social use; on Pixabay, avoid tracks labeled Content ID.
+
+**Music only:** `add-music --video … --music … [--start <s>] --out …`
+(normalized to -14 LUFS).
+
+**Voiceover** (use this instead of `add-music`, not after it):
+
+1. The user records 2-3 takes in Voice Memos (`raw.m4a`) on the iPhone's own
+   mic with Control Center > Mic Mode > Voice Isolation (AirPods recordings
+   were noisy). That is clean enough to skip enhancing: convert it with
+   `ffmpeg -i raw.m4a -ar 48000 -ac 1 enhanced.wav`. A noisy recording goes
+   through https://podcast.adobe.com/enhance instead; local ffmpeg cleanup
+   wasn't good enough (2026-12-08).
+2. Pick the best take (its timeline matches the raw file's). Either cut it
+   out with `ffmpeg -i enhanced.wav -af atrim=A:B,asetpts=PTS-STARTPTS
+   take.wav` or skip that and pass `--take A:B` to `voiceover`. A different
+   take can supply a single line (give every `--line` times in the recording
+   and omit `--take`).
+3. Word timings: `swiftc scripts/transcribe.swift -o <scratchpad>/transcribe`,
+   then run it on the recording (needs an installed English speech model; it
+   mishears some words, so trust the script for wording). Pick each cut
+   point at the quietest moment of the gap between lines: end a line just
+   after its last word, start the next just before its first word. Cutting
+   too early clips an ending (the "s" of "catches"); starting too early or
+   too late leaves the previous line's tail or breath in the next one.
+4. Scene changes: `ffmpeg -i video.mp4 -vf "fps=2,scale=150:-1,tile=6x6"
+   -frames:v 1 frames.png` shows a frame every 0.5 s.
+5. `voiceover --video … --voice enhanced.wav --take A:B --line 0:2.4@0.7
+   --line 2.4:6.3@3.55 … --music … --music-start 0.45 --out <scratch>.mp4`.
+   Each `--line` is `START:END@AT`: seconds in the take, then when it's heard
+   in the video. Start each line just after its scene appears, with gaps of
+   about 1 s or less (a bit before a scene is fine). A short line can feel quiet: add `+2` (dB) after the time,
+   as in `11.5:13.2@11.9+2`. `--music-lufs` (default -29) sets the music level.
+6. On-screen captions (always, since many people watch muted): write
+   `captions-<slug>.json`, a list of `{"from", "to", "text"}` in video
+   seconds, 3-6 words each, in the script's wording. Then `captions --video
+   <scratch>.mp4 --captions … --out <slug>-final.mp4` and check a few frames.
+7. Record the take, `--line` and music settings in `voiceover-<slug>.md`, and
+   send the user the final video.
+
+### Queue and approve
+
+1. Add the item to `queue.json`: `id` (`YYYY-MM-DD-<slug>`), `status:
+   "draft"`, `due` (ISO with the user's UTC offset on that date), `platforms`,
+   `video`, `caption`, `yt_title`, `yt_description`.
+2. `validate` it, then show the user the video and the post text.
+3. **Posting publishes publicly, so only the user's own approval in chat
+   turns `"draft"` into `"pending"`.** Nothing without `"pending"` posts.
+
+Post text: a hook line that names a problem anglers have, one or two
+sentences on how the app solves it, "link in bio" (Instagram/Facebook) or a
+direct link (YouTube), then 3-5 hashtags. Plain words, no hype, US spelling.
+Say "free to start", not "free". Link line: "Get it here:" (not "Download
+free"). Always include `#anglerslogapp`, the app's own tag. On-screen captions
+carry no semicolons. YouTube titles: under 70 chars, ending `#shorts`.
+
+### Post
+
+- `run-due` posts every `pending` item whose `due` time has passed, including
+  overdue ones, all at once. Approving a past-due item means it goes out on
+  the next run. `--dry-run` shows what would go out and changes nothing.
+- Status after: `posted`, `partial` (some platforms failed) or `failed`.
+  `posting` means a run was interrupted: check each platform before doing
+  anything.
+- To retry a `partial` item, set its `platforms` to **only the failed ones**,
+  then set it back to `pending` with the user's OK. Otherwise it double posts.
+- `post --video … --caption … --yt-title …` posts one video now, outside the
+  queue. Only on the user's explicit request.
+- One platform failing doesn't stop the others. Errors are saved on the queue
+  item; `posts.json` records a post only if at least one platform worked.
+
+Nothing posts by itself: a session has to run `run-due`. The scheduled task
+`social-posts-run-due` (daily at about 12:05 local, set up 2026-12-09) runs it
+for Anglers' Log, so the Mac must be awake and the app open (a missed run goes
+out on the next launch). It never approves or retries; see its prompt in
+`~/.claude/scheduled-tasks/social-posts-run-due/SKILL.md`.
+
+### Analyse
+
+1. `metrics --days 30` pulls fresh numbers for every post in the window,
+   prints a table, and appends a snapshot to `posts.json` (`--json` for the
+   raw values).
+2. Compare posts by views and reach per platform, then saves and shares on
+   Instagram (strongest signals of content people value). Give 1–3 concrete
+   changes for the next batch.
+3. **Free vs paid:** compare the organic total with what Meta Ads delivered
+   for the same app (the user wants a feel for how many views come free vs
+   what they paid for; views are not installs).
+   - Organic: `metrics --days 3650` (all posts) ends with a `TOTAL views` line
+     per platform: Instagram `views`, Facebook reel plays, YouTube
+     `viewCount`. It uses the newest snapshot per post, so don't add up
+     `posts.json` snapshots yourself (they're cumulative).
+   - Paid: load the Meta Ads tools (`ToolSearch` `+ads get_ad_entities`) and
+     follow the `meta-ads` skill (default account `14363318`).
+     `ads_get_ad_entities`, `level: "campaign"`, lifetime, fields `name`,
+     `amount_spent`, `impressions`, `reach`, `cpm`. Keep campaigns whose name
+     starts with the app's display name (for Anglers' Log that includes the
+     legacy "(OG)" campaign), sum their impressions and spend, and list which
+     campaigns you counted. All ads were paused 2026-12-08, so the paid side
+     is a fixed lifetime total.
+   - Report: organic views per platform and total; paid impressions and
+     spend; organic views as a % of paid impressions; and, as a rough "what
+     it would have cost", organic views / 1000 x the paid CPM (spend /
+     impressions x 1000, in the account's currency, CAD).
+   - Caveats to state each time: an impression is an ad shown, while a view
+     is a play (Instagram counts repeat plays, Facebook counts 3 s plays,
+     YouTube counts engaged views), so the two are similar but not equal;
+     both measure attention, not installs; and the organic number is small
+     while there are few posts, so repeat the comparison as posts add up.
+4. Commit `posts.json` so the history survives. (The scheduled posting task
+   and `metrics` both change it and neither commits.)
+
+Metric names: Instagram `views`, `reach`, `likes`, `comments`, `saved`,
+`shares`, `total_interactions`, `ig_reels_avg_watch_time`. Facebook returns
+whatever `video_insights` has for the reel (for example
+`blue_reels_play_count`, `post_impressions_unique`). YouTube gives
+`viewCount`, `likeCount`, `commentCount`, plus `analytics_*` watch-time
+values once YouTube Analytics catches up (2–3 days).
+
+No platform reports app installs per post. Installs come from tagged links to
+`anglerslog.ca/?src=<where>`: on a phone the home page redirects to the right
+store (script in `anglers-log/web/public/index.html`, with the App Store
+provider token, also in `apps.json`); desktops and bots see the site. Use
+`src=ig_bio`, `src=fb_bio`, `src=yt_channel`, and `src=yt_<post id>` in each
+YouTube description (already set in the queue). Read the counts in App Store
+Connect (Analytics > Campaigns) and the Play Console (UTM-tagged traffic).
+The bios use these links (iPhone and desktop confirmed 2026-12-09; Android
+not yet tried).
+
+## Troubleshooting
+
+Add entries here (or in `.claude/troubleshooting/`) as they come up.
+
+- **`check` shows the wrong YouTube channel** (e.g. the personal one): rerun
+  `setup-youtube`; it overwrites the saved token. In the picker, choose the
+  app's channel. If that channel is a Brand Account, Google shows a second
+  "Choose an account or brand account" step: pick the app there, not the
+  personal name. Then remove the wrong grant at
+  myaccount.google.com/permissions.

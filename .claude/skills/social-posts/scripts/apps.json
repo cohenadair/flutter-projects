@@ -1,0 +1,17 @@
+{
+  "anglers-log": {
+    "name": "Anglers' Log",
+    "meta_app_id": "1100097140947439",
+    "fb_page_id": "1596128913937921",
+    "ig_user_id": "17841401891198301",
+    "yt_category_id": "17",
+    "platforms": [
+      "ig",
+      "fb",
+      "yt"
+    ],
+    "app_store_id": "959989008",
+    "app_store_provider_token": "117133518",
+    "play_package": "com.cohenadair.anglerslog"
+  }
+}
