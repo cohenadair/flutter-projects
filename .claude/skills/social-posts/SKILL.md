@@ -242,8 +242,7 @@ provider token, also in `apps.json`); desktops and bots see the site. Use
 `src=ig_bio`, `src=fb_bio`, `src=yt_channel`, and `src=yt_<post id>` in each
 YouTube description (already set in the queue). Read the counts in App Store
 Connect (Analytics > Campaigns) and the Play Console (UTM-tagged traffic).
-The bios use these links (iPhone and desktop confirmed 2026-12-09; Android
-not yet tried).
+The bios use these links (iPhone, Android and desktop confirmed 2026-12-09).
 
 ## Troubleshooting
 
