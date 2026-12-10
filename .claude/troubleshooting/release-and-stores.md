@@ -61,7 +61,8 @@ holds the incidents and quirks behind them.
 
 - **Symptom:** `curl: (22) ... error: 400` at `==> [android] Committing edit`,
   with `Please set the query parameter changesNotSentForReview to true.`
-- **Seen:** tapd 3.1.0 (2026120801, 2026120802), internal track, 2026-12-08.
+- **Seen:** tapd 3.1.0 (2026120801, 2026120802), internal track, 2026-12-08;
+  tapd 3.1.0 (2026120902), 2026-12-09.
 - **Cause:** Play won't auto-send this app's changes for review. Usually a
   rejected or blocked submission is waiting in Console (not confirmed here).
   The edit isn't committed, so nothing changed on Play.
@@ -72,7 +73,7 @@ holds the incidents and quirks behind them.
   adding `?changesNotSentForReview=true` to `:commit` (no rebuild). Run it
   from `<project>/mobile`: the key path in `release_credentials.sh` is
   relative. The user then sends the changes from Console, which also sends
-  anything else waiting there. Worked 2026-12-08 (twice).
+  anything else waiting there. Worked 2026-12-08 (twice) and 2026-12-09.
   Quick recipe: `sed -n '293,383p' build_and_upload_release.sh` into a
   scratchpad file, change `:commit"` to `:commit?changesNotSentForReview=true"`,
   then from `<project>/mobile`: `source ./release_credentials.sh`, source the
