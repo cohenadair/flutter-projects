@@ -1635,7 +1635,16 @@ def play_submit(target, token, notes, media, args):
         edit.call("PUT", "/tracks/production", {
             "track": "production", "releases": [release],
         })
-        edit.call("POST", ":commit")
+        try:
+            edit.call("POST", ":commit")
+        except ApiError as e:
+            if not (args.command == "prepare" and e.code == 400
+                    and "sent for review automatically" in str(e)):
+                raise
+            # Play can't auto-send this app's changes; a draft is only
+            # staged, so commit it for the user to send from the Console.
+            edit.call("POST", ":commit?changesNotSentForReview=true")
+            actions.append("committed with changesNotSentForReview")
         edit.committed = True
         actions.append("production release {} ({})".format(
             release["status"], target["build"]))

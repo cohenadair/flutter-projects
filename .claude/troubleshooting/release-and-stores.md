@@ -80,3 +80,6 @@ holds the incidents and quirks behind them.
   file, and run `ANDROID_PACKAGE_NAME=<applicationId> APP_VERSION=<pubspec
   version> google_play_upload "$PWD/build/app/outputs/bundle/release/app-release.aab"`.
   Line numbers drift; find `play_api_curl` and `google_play_upload` first.
+- **`store_release.py prepare`:** hits the same 400 when committing the draft; it now retries
+  the commit with `changesNotSentForReview=true` automatically (worked for tapd 3.1.0, 2026-12-10).
+  The draft then waits in Console for the user to send.
