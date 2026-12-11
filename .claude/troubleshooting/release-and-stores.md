@@ -62,7 +62,7 @@ holds the incidents and quirks behind them.
 - **Symptom:** `curl: (22) ... error: 400` at `==> [android] Committing edit`,
   with `Please set the query parameter changesNotSentForReview to true.`
 - **Seen:** tapd 3.1.0 (2026120801, 2026120802), internal track, 2026-12-08;
-  tapd 3.1.0 (2026120902), 2026-12-09; tapd 3.1.0 (2026121101), 2026-12-11.
+  tapd 3.1.0 (2026120902), 2026-12-09; tapd 3.1.0 (2026121101, 2026121103), 2026-12-11.
 - **Cause:** Play won't auto-send this app's changes for review. Usually a
   rejected or blocked submission is waiting in Console (not confirmed here).
   The edit isn't committed, so nothing changed on Play.
