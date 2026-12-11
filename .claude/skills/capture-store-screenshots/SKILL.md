@@ -11,7 +11,7 @@ description: >
   screenshots", "regenerate the iPad screenshots", "recapture 04 on
   Android", or edits seed data and wants new screenshots. Works for any
   project registered in `screenshots/capture/projects.json` (currently
-  Anglers' Log).
+  Anglers' Log and Tapd; Tapd also records promo video clips).
 ---
 
 # Capture store screenshots
@@ -21,6 +21,9 @@ The tool lives in `screenshots/capture/`, next to the studio in the
 Anglers' Log, `anglers-log/screenshots/capture/`). Read both READMEs
 first; they document how a run works, `capture.json`, the seed format, and
 the screen catalog. Don't restate them to the user.
+
+Tapd's captures include video clips (`v01`-`v06`); see its
+`screenshots/capture/README.md` for recording and `build_video.py`.
 
 Never edit the app's code to make a screenshot work. Change the seed,
 `capture.json`, or the project's capture entrypoint instead. If a screenshot

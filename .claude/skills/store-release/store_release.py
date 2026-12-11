@@ -16,7 +16,8 @@ Commands:
                      committed without sending it for review.
 
 Media (--media): a folder or .zip exported by the screenshots tool, laid out
-as <ios|android>/<device>/<WxH>/<locale>/<files>. iOS folders may also hold
+as <device>_<WxH>_<locale>_<NN-layout>.png in one flat folder (or nested
+as <ios|android>/<device>/<WxH>/<locale>/<files>). iOS folders may also hold
 app preview videos (.mp4/.mov/.m4v), and the App Store product page header
 and search results banners (uploaded as PNG). Google Play can't host videos;
 its promo video is a YouTube URL (--play-video-url).
@@ -450,6 +451,28 @@ def banner_png(path, scratch):
     return out
 
 
+IOS_EXPORT_DEVICES = {"iphone", "ipad", "app-store-header",
+                      "app-store-search"}
+# The screenshots tool's flat export names: <device>_<WxH>_<locale>_<file>.
+FLAT_EXPORT_NAME = re.compile(
+    r"^(?P<device>[a-z0-9-]+)_(?P<size>\d+x\d+)_(?P<locale>.+?)_"
+    r"(?P<file>\d\d-[^_/]+\.[A-Za-z0-9]+)$")
+
+
+def nested_export_path(rel):
+    """`rel` as <platform>/<device>/<WxH>/<locale>/<file>.
+
+    The screenshots tool exports one flat folder; its names are mapped back
+    to the nested layout here. Other paths are returned as they are.
+    """
+    match = FLAT_EXPORT_NAME.match(rel)
+    if match is None:
+        return rel
+    platform = "ios" if match["device"] in IOS_EXPORT_DEVICES else "android"
+    return "/".join([platform, match["device"], match["size"],
+                     match["locale"], match["file"]])
+
+
 def load_media(paths, scratch):
     """Index every exported file by store slot and locale.
 
@@ -468,7 +491,8 @@ def load_media(paths, scratch):
                 if name.startswith("."):
                     continue
                 file_path = os.path.join(dirpath, name)
-                rel = os.path.relpath(file_path, root).replace(os.sep, "/")
+                rel = nested_export_path(
+                    os.path.relpath(file_path, root).replace(os.sep, "/"))
                 files.append((rel, file_path))
 
     # Visit slot folders in ASC_MEDIA_SLOTS order so the first listed size

@@ -150,7 +150,7 @@ old export without asking.
 **Source.** `--media` takes the screenshots studio's
 (`screenshots/studio`) **Export bundle** / **Export all** zip as downloaded,
 or that zip extracted. Its layout is
-`<ios|android>/<device>/<WxH>/<locale>/NN-<layout>.png`. Pass `--media`
+`<device>_<WxH>_<locale>_NN-<layout>.png` in one flat folder (the older nested `<ios|android>/<device>/<WxH>/<locale>/NN-<layout>.png` layout also works). Pass `--media`
 more than once to combine exports (e.g. an iOS zip and an Android zip).
 Ask the user which file to use; it's usually the newest
 `<app>-…zip` in `~/Downloads`.
