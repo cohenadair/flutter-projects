@@ -157,3 +157,24 @@
 - **Fix:** drop `anlmdn`, and run one ffmpeg pass per filter stage through
   32-bit float WAV files. `afftdn=nr=18:nf=-50:tn=1` does the denoising.
 - **Didn't work:** removing only the `asendcmd` noise sampling.
+
+## Tapd capture: `Purchases has not been configured` kills `flutter run`
+
+**Symptom:** `PurchasesHybridCommon/CommonFunctionality.swift:23: Fatal error:
+Purchases has not been configured` then `Lost connection to device`, with
+`captured 0/N` in `screenshots/capture`.
+
+**Cause:** the capture entrypoint skips `PurchasesManager.init()`, but the menu's
+Remove Ads card calls RevenueCat. Unlike a Dart error, the native fatal error
+can't be caught.
+
+**Fix:** `PurchasesWrapper.set(_OfflinePurchasesWrapper())` in
+`tapd/screenshots/capture/capture_app.dart` (offerings and customer info fail
+with a `PlatformException`, which the app already handles).
+
+## Tapd capture bot: taps near the top never score
+
+The scoreboard overlay sits on top of the game and takes taps in the top
+~150 px, so a bot tapping a target there scores nothing, and the target is
+then missed. The bot only taps below `_topMargin`, and down to the bottom
+edge (a target is missed only once it's fully off screen).
