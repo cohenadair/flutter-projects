@@ -45,7 +45,7 @@ queue) and **on-screen captions** (burned into the video).
 Never print, paste or commit token values. Setup commands prompt for
 secrets with hidden input, so the user runs them in their own terminal.
 
-**Only Anglers' Log is set up** (`scripts/apps.json`, as of 2026-12-12). Tapd has no YouTube channel or token here, so a Tapd upload (e.g. its Play listing video) needs `setup-youtube` for Tapd first; don't post to Anglers' Log's channel instead.
+**Set up:** Anglers' Log (Instagram, Facebook, YouTube) and Tapd (YouTube only, as of 2026-12-12). Tapd reuses Anglers' Log's Google OAuth client, so Google's consent screen says "Anglers' Log"; the saved token is for the Tapd channel. `check --app tapd` also reports a Meta failure (it checks Meta regardless of `platforms`); ignore it.
 
 ## Platforms (as of 2026-12-07)
 

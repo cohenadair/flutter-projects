@@ -13,5 +13,15 @@
     "app_store_id": "959989008",
     "app_store_provider_token": "117133518",
     "play_package": "com.cohenadair.anglerslog"
+  },
+  "tapd": {
+    "name": "Tapd",
+    "yt_category_id": "20",
+    "platforms": [
+      "yt"
+    ],
+    "app_store_id": "1019522139",
+    "app_store_provider_token": "117133518",
+    "play_package": "com.cohenadair.colortap"
   }
 }
