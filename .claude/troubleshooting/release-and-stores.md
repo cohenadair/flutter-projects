@@ -89,4 +89,4 @@ holds the incidents and quirks behind them.
 - **Symptom:** `App Store Connect rejected <file>.mp4: SPEC_MISMATCH` (screenshots in the same run upload fine).
 - **Seen:** tapd, 2026-12-11.
 - **Cause:** the 6.9" iPhone preview slot needs 886x1920 (or 1320x2868 etc.), not the 1080x1920 the Tapd promo is built at.
-- **Fix:** `python3 build_video.py --device iphone --max-clip 4.5 --fps 30 --width 886 --out tapd-app-preview-886x1920.mp4` (Tapd), then name it `iphone_1320x2868_en_01-preview.mp4` in the `--media` folder and rerun `store_release.py media`.
+- **Fix:** `python3 build_video.py --device iphone --max-clip 4.5 --fps 30 --width 886 --out tapd-app-preview-886x1920.mp4` (Tapd), then name it `iphone_1320x2868_en_01-preview.mp4` in the `--media` folder and rerun `store_release.py media`. iPad 13" previews use 1200x1600 (`--device ipad --width 1200 --height 1600`, named `ipad_2064x2752_en_01-preview.mp4`); the iPad clips are recorded with `capture.py tapd --devices ipad --only v01-colors,...`.
