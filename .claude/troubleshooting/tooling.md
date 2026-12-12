@@ -178,3 +178,14 @@ The scoreboard overlay sits on top of the game and takes taps in the top
 ~150 px, so a bot tapping a target there scores nothing, and the target is
 then missed. The bot only taps below `_topMargin`, and down to the bottom
 edge (a target is missed only once it's fully off screen).
+
+## Tapd capture on Android: `NewHighScorePage` timed out / emulator didn't boot
+
+- **Symptom:** `en run failed (Bad state: Timed out waiting for Found 0 widgets with type "NewHighScorePage"; captured 3/10)` plus `Tap at (...) didn't score`, and sometimes `Timed out waiting for Pixel_9_Pro to boot` for the next device.
+- **Seen:** tapd, 2026-12-11.
+- **Cause:** the emulator is slow enough that the bot's taps miss in the high-score run (slot `04`); the tablet boot timeout follows right after a failed phone run.
+- **Fix:** rerun the failed device with `--only` split up: `--only 01,02,03,05`, then `--only 04` alone (passed). Rerun the tablet separately.
+
+## Exporting the studio zip from the in-app browser
+
+The studio's Export downloads a blob in the browser pane, which doesn't land on disk. Run a tiny local `node` receiver (CORS on, POST body saved to a file), patch `HTMLAnchorElement.prototype.click` in the page to POST any `blob:` href to it, then click Export. Export of all devices takes about 6 minutes (48 images) and the hidden pane is slow but finishes.

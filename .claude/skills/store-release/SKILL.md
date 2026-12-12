@@ -155,7 +155,7 @@ more than once to combine exports (e.g. an iOS zip and an Android zip).
 Ask the user which file to use; it's usually the newest
 `<app>-…zip` in `~/Downloads`.
 
-**App preview videos** (App Store only) aren't made by the tool. The user
+**App preview videos** (App Store only) aren't made by the tool, and the 6.9" iPhone slot rejects 1080x1920 with `SPEC_MISMATCH`: it needs 886x1920 (Tapd: `build_video.py --width 886`). In a flat export folder, name the video `iphone_1320x2868_en_01-preview.mp4`. The user
 drops them (`.mp4`/`.mov`/`.m4v`, sorted by name) into the matching
 device/size/locale folder of an extracted export, e.g.
 `ios/iphone/1320x2868/en/preview-1.mp4` → the 6.9" iPhone preview slot.

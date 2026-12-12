@@ -45,6 +45,8 @@ queue) and **on-screen captions** (burned into the video).
 Never print, paste or commit token values. Setup commands prompt for
 secrets with hidden input, so the user runs them in their own terminal.
 
+**Only Anglers' Log is set up** (`scripts/apps.json`, as of 2026-12-12). Tapd has no YouTube channel or token here, so a Tapd upload (e.g. its Play listing video) needs `setup-youtube` for Tapd first; don't post to Anglers' Log's channel instead.
+
 ## Platforms (as of 2026-12-07)
 
 - **Instagram** — Reels, uploaded straight from the Mac (resumable upload;

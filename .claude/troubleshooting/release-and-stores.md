@@ -83,3 +83,10 @@ holds the incidents and quirks behind them.
 - **`store_release.py prepare`:** hits the same 400 when committing the draft; it now retries
   the commit with `changesNotSentForReview=true` automatically (worked for tapd 3.1.0, 2026-12-10).
   The draft then waits in Console for the user to send.
+
+### App Store Connect: `SPEC_MISMATCH` on an app preview video
+
+- **Symptom:** `App Store Connect rejected <file>.mp4: SPEC_MISMATCH` (screenshots in the same run upload fine).
+- **Seen:** tapd, 2026-12-11.
+- **Cause:** the 6.9" iPhone preview slot needs 886x1920 (or 1320x2868 etc.), not the 1080x1920 the Tapd promo is built at.
+- **Fix:** `python3 build_video.py --device iphone --max-clip 4.5 --fps 30 --width 886 --out tapd-app-preview-886x1920.mp4` (Tapd), then name it `iphone_1320x2868_en_01-preview.mp4` in the `--media` folder and rerun `store_release.py media`.
