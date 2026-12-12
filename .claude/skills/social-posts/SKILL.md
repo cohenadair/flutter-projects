@@ -158,6 +158,13 @@ social use; on Pixabay, avoid tracks labeled Content ID.
 7. Record the take, `--line` and music settings in `voiceover-<slug>.md`, and
    send the user the final video.
 
+**Still image (no recording needed, the user is OK with these):** the script
+can't post images, so put a headline and a store screenshot
+(`<app>/screenshots/assets/screenshots/`) on a 1080x1920 canvas, loop it into
+an 8 s video (`ffmpeg -loop 1 -t 8`), then `add-music`. Draw the text with
+Python's Pillow: Homebrew's ImageMagick can't render fonts here (it fails on
+a missing `gs`).
+
 ### Queue and approve
 
 1. Add the item to `queue.json`: `id` (`YYYY-MM-DD-<slug>`), `status:
