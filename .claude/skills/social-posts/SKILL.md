@@ -60,7 +60,8 @@ secrets with hidden input, so the user runs them in their own terminal.
   2026-12-07) hadn't been confirmed. The script reads the real privacy
   status and adds a note if an upload is ever private (then the user makes
   it public in YouTube Studio).
-- **TikTok** (`tt`, built 2026-12-12, not yet set up or run against the real
+- **TikTok** (`tt`): **skipped for now (user, 2026-12-12); don't set it up or
+  plan posts for it unless asked.** Code built but never run against the real
   API) — uploads to the account's **TikTok inbox**; the user opens the
   notification, pastes the caption and taps Post. Direct posting stays private
   until TikTok audits the app, and its guidelines rule out tools for your own
