@@ -223,7 +223,7 @@ carry no semicolons. YouTube titles: under 70 chars, ending `#shorts`.
 
 Nothing posts by itself: a session has to run `run-due`. The scheduled task
 `social-posts-run-due` (daily at about 12:05 local, set up 2026-12-09) runs it
-for Anglers' Log, so the Mac must be awake and the app open (a missed run goes
+for Anglers' Log and Tapd, so the Mac must be awake and the app open (a missed run goes
 out on the next launch). It never approves or retries; see its prompt in
 `~/.claude/scheduled-tasks/social-posts-run-due/SKILL.md`.
 
