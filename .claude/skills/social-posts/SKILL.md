@@ -46,7 +46,7 @@ queue) and **on-screen captions** (burned into the video).
 Never print, paste or commit token values. Setup commands prompt for
 secrets with hidden input, so the user runs them in their own terminal.
 
-**Set up:** Anglers' Log (Instagram, Facebook, YouTube) and Tapd (YouTube only, as of 2026-12-12). Tapd reuses Anglers' Log's Google OAuth client, so Google's consent screen says "Anglers' Log"; the saved token is for the Tapd channel.
+**Set up:** Anglers' Log (Instagram, Facebook, YouTube) and Tapd (Instagram, Facebook, YouTube; Meta added 2026-12-13, reusing Anglers' Log's Meta developer app, so its secret is the one `setup-meta` asks for). Tapd reuses Anglers' Log's Google OAuth client, so Google's consent screen says "Anglers' Log"; the saved token is for the Tapd channel.
 
 ## Platforms (as of 2026-12-07)
 
