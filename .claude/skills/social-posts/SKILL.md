@@ -229,8 +229,8 @@ out on the next launch). It never approves or retries; see its prompt in
 
 Planning runs from the scheduled task `social-posts-weekly-plan` (Thursdays
 about 8:10, set up 2026-12-12): 3 posts for the next Mon/Wed/Fri at noon,
-approved by the user in that session. Anglers' Log only for now; Tapd is
-next, then Activity Log. Add an app by updating the task's prompt (and
+approved by the user in that session. Covers Anglers' Log and Tapd; Activity
+Log may be next. Add an app by updating the task's prompt (and
 `social-posts-run-due`'s) when the user asks.
 
 ### Analyse
