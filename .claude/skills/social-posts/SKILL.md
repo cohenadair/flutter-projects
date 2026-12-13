@@ -202,7 +202,7 @@ a missing `gs`).
 Post text: a hook line that names a problem anglers have, one or two
 sentences on how the app solves it, "link in bio" (Instagram/Facebook) or a
 direct link (YouTube), then 3-5 hashtags. Plain words, no hype, US spelling.
-Say "free to start", not "free". Link line: "Get it here:" (not "Download
+Say "free to start" (Tapd: "free to play", in the YouTube description too), not "free". Link line: "Get it here:" (not "Download
 free"). Always include `#anglerslogapp`, the app's own tag. On-screen captions
 carry no semicolons. YouTube titles: under 70 chars, ending `#shorts`.
 
