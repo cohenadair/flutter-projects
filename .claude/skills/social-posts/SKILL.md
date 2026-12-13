@@ -104,7 +104,12 @@ Then run `check` — every platform should print OK.
    - The app's media library (Anglers' Log: `~/Downloads/anglers-log-videos`;
      vertical masters are `Universal/*_9x16.mp4`, Spanish in `ES Videos/`).
      These are silent.
-   - Simulator recordings: not built yet.
+   - Tapd: cut single target-set segments (with their game audio) from iCloud
+     `projects/tapd/marketing/store-videos/tapd-promo.mp4`, draw a new headline
+     over its top caption (top 285 px) and append the end card (29.6-31.2 s).
+     Check the last frames of each cut for the next set bleeding in. Silent raw
+     gameplay is in `store-videos/raw/`.
+   - New simulator recordings for posts: not built yet.
 3. Agree with the user: voiceover or music only. For a voiceover, write the
    script in `voiceover-<slug>.md` (about 3 words a second) and get approval
    before they record.
