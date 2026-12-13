@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Posts videos to Instagram, Facebook Pages and YouTube, and pulls per-post
-metrics. Standard library only (runs on macOS's Python 3.9).
+"""Posts videos to Instagram, Facebook Pages, YouTube and TikTok, and pulls
+per-post metrics. Standard library only (runs on macOS's Python 3.9).
 
 Commands. All take --app (e.g. --app anglers-log) except the three that only
 edit video: add-music, voiceover and captions.
   setup-meta     One-time: turns a short-lived user token into a Page token.
   setup-youtube  One-time: OAuth in the browser, saves a refresh token.
+  setup-tiktok   One-time: OAuth in the browser, saves a refresh token.
   check          Confirms every platform's login still works.
   add-music      Puts a music track under a silent video.
   voiceover      Times a voiceover to a video, with music underneath.
@@ -50,6 +51,19 @@ YT_SCOPES = [
     "https://www.googleapis.com/auth/youtube.readonly",
     "https://www.googleapis.com/auth/yt-analytics.readonly",
 ]
+
+TT_API = "https://open.tiktokapis.com/v2"
+TT_AUTH_URL = "https://www.tiktok.com/v2/auth/authorize/"
+# Uploads go to the creator's TikTok inbox (video.upload): TikTok only lets an
+# unaudited app post directly as private.
+TT_SCOPES = ["user.info.basic", "video.upload", "video.list"]
+TT_REDIRECT_PORT = 3455
+TT_REDIRECT = "http://localhost:%d/callback/" % TT_REDIRECT_PORT
+TT_MAX_WHOLE_BYTES = 64 * 1000 * 1000
+TT_CHUNK_BYTES = 10 * 1000 * 1000
+TT_MAX_SECONDS = 10 * 60
+TT_INBOX_NOTE = ("Sent to your TikTok inbox, not published yet: open the notification "
+                 "in TikTok, paste the caption and tap Post.")
 
 SCRIPTS = Path(__file__).resolve().parent
 REPO = SCRIPTS.parents[3]
@@ -115,6 +129,8 @@ def key_path(kind, app):
         "meta": "meta-page-token-%s-social-posts-skill.json",
         "google-client": "google-oauth-client-%s-social-posts-skill.json",
         "google-token": "google-oauth-token-%s-social-posts-skill.json",
+        "tiktok-client": "tiktok-client-%s-social-posts-skill.json",
+        "tiktok-token": "tiktok-token-%s-social-posts-skill.json",
     }
     return KEYS / (names[kind] % app)
 
@@ -413,6 +429,171 @@ def post_youtube_short(cfg, app, video, title, description):
     return result
 
 
+# ---------------------------------------------------------------- TikTok
+
+
+def tiktok_client(app):
+    path = key_path("tiktok-client", app)
+    if not path.exists():
+        raise ApiError("No TikTok client at %s. Run setup-tiktok first." % path)
+    return load_json(path, {})
+
+
+def tiktok_token_request(client, fields):
+    fields.update({"client_key": client["client_key"], "client_secret": client["client_secret"]})
+    body, _ = request("POST", TT_API + "/oauth/token/", data=fields, headers={
+        "Content-Type": "application/x-www-form-urlencoded"})
+    if "access_token" not in body:
+        raise ApiError("TikTok login failed: %s %s" % (
+            body.get("error"), body.get("error_description")))
+    return body
+
+
+def save_tiktok_token(app, body):
+    save_json(key_path("tiktok-token", app), {
+        "refresh_token": body["refresh_token"],
+        "open_id": body.get("open_id"),
+        "scope": body.get("scope"),
+        "updated": iso(now_utc()),
+    })
+
+
+def tiktok_access_token(app):
+    client = tiktok_client(app)
+    path = key_path("tiktok-token", app)
+    if not path.exists():
+        raise ApiError("No TikTok token at %s. Run setup-tiktok first." % path)
+    body = tiktok_token_request(client, {
+        "grant_type": "refresh_token",
+        "refresh_token": load_json(path, {})["refresh_token"],
+    })
+    # TikTok replaces the refresh token on use; the old one stops working.
+    save_tiktok_token(app, body)
+    return body["access_token"]
+
+
+def tiktok_call(method, path, access, payload=None, params=None):
+    body, _ = request(method, TT_API + path, params=params,
+                      data=None if payload is None else json.dumps(payload).encode(),
+                      headers={"Authorization": "Bearer " + access,
+                               "Content-Type": "application/json; charset=UTF-8"})
+    error = body.get("error", {})
+    if error.get("code", "ok") != "ok":
+        raise ApiError("TikTok %s: %s %s" % (path, error.get("code"), error.get("message")))
+    return body.get("data", {})
+
+
+def tiktok_chunks(size):
+    """(start, end) byte offsets of each upload; the last takes the remainder."""
+    if size <= TT_MAX_WHOLE_BYTES:
+        return size, [(0, size)]
+    count = size // TT_CHUNK_BYTES
+    spans = [(n * TT_CHUNK_BYTES, (n + 1) * TT_CHUNK_BYTES) for n in range(count)]
+    spans[-1] = (spans[-1][0], size)
+    return TT_CHUNK_BYTES, spans
+
+
+def post_tiktok_inbox(app, video):
+    access = tiktok_access_token(app)
+    size = video.stat().st_size
+    chunk_size, spans = tiktok_chunks(size)
+    data = tiktok_call("POST", "/post/publish/inbox/video/init/", access, {"source_info": {
+        "source": "FILE_UPLOAD", "video_size": size,
+        "chunk_size": chunk_size, "total_chunk_count": len(spans)}})
+    with open(video, "rb") as f:
+        for start, end in spans:
+            f.seek(start)
+            request("PUT", data["upload_url"], data=f.read(end - start), raw=True, headers={
+                "Content-Type": "video/mp4",
+                "Content-Length": str(end - start),
+                "Content-Range": "bytes %d-%d/%d" % (start, end - 1, size)})
+
+    # The upload is in; only a reported failure may fail the post from here, or
+    # a retry would send it twice.
+    result = {"publish_id": data["publish_id"], "url": None, "note": TT_INBOX_NOTE}
+    deadline = time.time() + POLL_TIMEOUT_SECONDS
+    while time.time() < deadline:
+        try:
+            status = tiktok_call("POST", "/post/publish/status/fetch/", access,
+                                 {"publish_id": data["publish_id"]})
+        except ApiError:
+            status = {}
+        if status.get("status") == "FAILED":
+            raise ApiError("TikTok processing failed: %s" % status.get("fail_reason"))
+        if status.get("status") in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE"):
+            return result
+        time.sleep(POLL_SECONDS)
+    result["note"] = "TikTok is still processing it; check your TikTok inbox."
+    return result
+
+
+def setup_tiktok(args):
+    app_config(args.app)
+    print("From developers.tiktok.com > your app (or its sandbox). Not echoed or logged.")
+    client = {"client_key": getpass.getpass("Client key: ").strip(),
+              "client_secret": getpass.getpass("Client secret: ").strip()}
+    verifier = secrets.token_urlsafe(48)
+    state = secrets.token_urlsafe(16)
+    result = {}
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            query = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(self.path).query))
+            if query.get("state") == state:
+                result.update(query)
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain")
+            self.end_headers()
+            self.wfile.write(b"Done. You can close this tab.")
+
+        def log_message(self, *a):
+            pass
+
+    server = http.server.HTTPServer(("localhost", TT_REDIRECT_PORT), Handler)
+    url = TT_AUTH_URL + "?" + urllib.parse.urlencode({
+        "client_key": client["client_key"],
+        "redirect_uri": TT_REDIRECT,
+        "response_type": "code",
+        "scope": ",".join(TT_SCOPES),
+        "state": state,
+        # TikTok wants the hex digest here, not the usual base64url.
+        "code_challenge": hashlib.sha256(verifier.encode()).hexdigest(),
+        "code_challenge_method": "S256",
+    })
+    thread = threading.Thread(target=server.handle_request)
+    thread.start()
+    print("Opening the browser. Sign in with the app's TikTok account.")
+    webbrowser.open(url)
+    thread.join(timeout=300)
+    server.server_close()
+    if "code" not in result:
+        raise ApiError("No authorization code received: %s" % result.get("error", "timed out"))
+
+    body = tiktok_token_request(client, {
+        "grant_type": "authorization_code",
+        "code": result["code"],
+        "code_verifier": verifier,
+        "redirect_uri": TT_REDIRECT,
+    })
+    save_json(key_path("tiktok-client", args.app), client)
+    save_tiktok_token(args.app, body)
+    print("Saved TikTok login (scopes: %s). Add \"tt\" to %s's platforms in apps.json."
+          % (body.get("scope"), args.app))
+
+
+def tiktok_metrics(access, publish_id):
+    """Empty until the video is posted publicly from the inbox."""
+    status = tiktok_call("POST", "/post/publish/status/fetch/", access,
+                         {"publish_id": publish_id})
+    # "publicaly" is TikTok's spelling.
+    ids = [str(i) for i in status.get("publicaly_available_post_id") or []]
+    if not ids:
+        return {}
+    data = tiktok_call("POST", "/video/query/", access, {"filters": {"video_ids": ids}}, {
+        "fields": "id,share_url,view_count,like_count,comment_count,share_count"})
+    return (data.get("videos") or [{}])[0]
+
+
 # ---------------------------------------------------------------- posting
 
 
@@ -442,6 +623,8 @@ def validate(cfg, platforms, video, caption, yt_title, yt_description=None):
             problems.append("YouTube title must be at most %d chars with no < or >." % YT_TITLE_MAX)
         if len(yt_description or caption) > YT_DESCRIPTION_MAX:
             problems.append("YouTube description is over %d chars." % YT_DESCRIPTION_MAX)
+    if "tt" in platforms and info and info[2] > TT_MAX_SECONDS:
+        problems.append("Video is %.0fs; TikTok uploads must be 10 min or less." % info[2])
     unknown = set(platforms) - set(cfg["platforms"])
     if unknown:
         problems.append("Platforms not set up for this app: %s" % ", ".join(sorted(unknown)))
@@ -464,7 +647,10 @@ def publish(app, cfg, platforms, video, caption, yt_title, source=None, yt_descr
             elif platform == "yt":
                 results["yt"] = post_youtube_short(cfg, app, video, yt_title,
                                                    yt_description or caption)
-            print("  done: %s" % results[platform].get("url"))
+            elif platform == "tt":
+                results["tt"] = post_tiktok_inbox(app, video)
+                print("  %s\n  Caption: %s" % (results["tt"]["note"], caption))
+            print("  done: %s" % (results[platform].get("url") or platform))
         except Exception as e:  # Anything lost here could cause a double post.
             errors[platform] = str(e)
             print("  FAILED: %s" % e)
@@ -560,21 +746,35 @@ def cmd_run_due(args):
 def cmd_check(args):
     cfg = app_config(args.app)
     ok = True
-    try:
-        keys = meta_keys(args.app)
-        page = graph("GET", "/" + cfg["fb_page_id"], keys["page_token"], fields="name")
-        print("fb: OK, Page '%s'" % page.get("name"))
-        ig = graph("GET", "/" + cfg["ig_user_id"], keys["page_token"], fields="username")
-        print("ig: OK, @%s" % ig.get("username"))
-    except ApiError as e:
-        ok = False
-        print("meta: FAILED: %s" % e)
-    try:
-        channel = youtube_channel(youtube_access_token(args.app))
-        print("yt: OK, channel '%s'" % channel.get("title"))
-    except ApiError as e:
-        ok = False
-        print("yt: FAILED: %s" % e)
+    platforms = set(cfg["platforms"])
+    # Lets a new login be checked before apps.json lists the platform.
+    if key_path("tiktok-token", args.app).exists():
+        platforms.add("tt")
+    if platforms & {"ig", "fb"}:
+        try:
+            keys = meta_keys(args.app)
+            page = graph("GET", "/" + cfg["fb_page_id"], keys["page_token"], fields="name")
+            print("fb: OK, Page '%s'" % page.get("name"))
+            ig = graph("GET", "/" + cfg["ig_user_id"], keys["page_token"], fields="username")
+            print("ig: OK, @%s" % ig.get("username"))
+        except ApiError as e:
+            ok = False
+            print("meta: FAILED: %s" % e)
+    if "yt" in platforms:
+        try:
+            channel = youtube_channel(youtube_access_token(args.app))
+            print("yt: OK, channel '%s'" % channel.get("title"))
+        except ApiError as e:
+            ok = False
+            print("yt: FAILED: %s" % e)
+    if "tt" in platforms:
+        try:
+            data = tiktok_call("GET", "/user/info/", tiktok_access_token(args.app),
+                               params={"fields": "display_name"})
+            print("tt: OK, account '%s'" % data.get("user", {}).get("display_name"))
+        except ApiError as e:
+            ok = False
+            print("tt: FAILED: %s" % e)
     return 0 if ok else 1
 
 
@@ -641,7 +841,7 @@ def cmd_metrics(args):
     posts_path = data_dir(args.app) / "posts.json"
     posts = load_json(posts_path, {"posts": []})
     cutoff = now_utc() - datetime.timedelta(days=args.days)
-    keys, access = None, None
+    keys, access, tt_access = None, None, None
     rows = []
     for post in posts["posts"]:
         if datetime.datetime.fromisoformat(post["posted"]) < cutoff:
@@ -658,6 +858,9 @@ def cmd_metrics(args):
             if "yt" in res:
                 access = access or youtube_access_token(args.app)
                 snapshot["yt"] = yt_metrics(access, res["yt"]["video_id"], post["posted"])
+            if "tt" in res:
+                tt_access = tt_access or tiktok_access_token(args.app)
+                snapshot["tt"] = tiktok_metrics(tt_access, res["tt"]["publish_id"])
         except ApiError as e:
             snapshot["error"] = str(e)
         post["metrics"].append(snapshot)
@@ -672,12 +875,15 @@ def cmd_metrics(args):
                                               "comments", "shares"))
     totals = {}
     for post, snap in rows:
-        for platform in ("ig", "fb", "yt"):
+        for platform in ("ig", "fb", "yt", "tt"):
             m = snap.get(platform)
             if m is None:
                 continue
             if platform == "yt":
                 vals = (m.get("viewCount"), None, m.get("likeCount"), m.get("commentCount"), None)
+            elif platform == "tt":
+                vals = (m.get("view_count"), None, m.get("like_count"), m.get("comment_count"),
+                        m.get("share_count"))
             elif platform == "fb":
                 vals = (m.get("blue_reels_play_count") or m.get("fb_reels_total_plays"),
                         m.get("post_impressions_unique"), m.get("post_video_likes_by_reaction_type"),
@@ -911,6 +1117,7 @@ def main():
 
     add("setup-meta", lambda a: setup_meta(a) or 0, "Save a Facebook Page token.")
     add("setup-youtube", lambda a: setup_youtube(a) or 0, "Save a YouTube refresh token.")
+    add("setup-tiktok", lambda a: setup_tiktok(a) or 0, "Save a TikTok refresh token.")
     add("check", cmd_check, "Check every platform's login.")
     for name, func in (("validate", cmd_validate), ("post", cmd_post)):
         p = add(name, func, "%s one video." % name.capitalize())

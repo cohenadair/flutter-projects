@@ -41,11 +41,12 @@ queue) and **on-screen captions** (burned into the video).
 | iCloud `projects/keys/meta-page-token-<app>-social-posts-skill.json` | Facebook Page token (also used for Instagram). Never in the repo. |
 | iCloud `projects/keys/google-oauth-client-<app>-social-posts-skill.json` | Google OAuth Desktop client. |
 | iCloud `projects/keys/google-oauth-token-<app>-social-posts-skill.json` | YouTube refresh token. |
+| iCloud `projects/keys/tiktok-{client,token}-<app>-social-posts-skill.json` | TikTok client key and secret; refresh token (rotates on each use). |
 
 Never print, paste or commit token values. Setup commands prompt for
 secrets with hidden input, so the user runs them in their own terminal.
 
-**Set up:** Anglers' Log (Instagram, Facebook, YouTube) and Tapd (YouTube only, as of 2026-12-12). Tapd reuses Anglers' Log's Google OAuth client, so Google's consent screen says "Anglers' Log"; the saved token is for the Tapd channel. `check --app tapd` also reports a Meta failure (it checks Meta regardless of `platforms`); ignore it.
+**Set up:** Anglers' Log (Instagram, Facebook, YouTube) and Tapd (YouTube only, as of 2026-12-12). Tapd reuses Anglers' Log's Google OAuth client, so Google's consent screen says "Anglers' Log"; the saved token is for the Tapd channel.
 
 ## Platforms (as of 2026-12-07)
 
@@ -59,10 +60,13 @@ secrets with hidden input, so the user runs them in their own terminal.
   2026-12-07) hadn't been confirmed. The script reads the real privacy
   status and adds a note if an upload is ever private (then the user makes
   it public in YouTube Studio).
-- **TikTok** — not set up: sign-up needs a phone number, and the user's is
-  on Tapd's TikTok account. Revisit after the first month (second number
-  needed). TikTok has a posting API, but its approval rules haven't been
-  checked.
+- **TikTok** (`tt`, built 2026-12-12, not yet set up or run against the real
+  API) — uploads to the account's **TikTok inbox**; the user opens the
+  notification, pastes the caption and taps Post. Direct posting stays private
+  until TikTok audits the app, and its guidelines rule out tools for your own
+  accounts. At most 5 unposted inbox uploads per 24 hours. `metrics` fills in
+  only after the video is posted publicly. Anglers' Log has no TikTok yet
+  (sign-up needs a phone number; the user's is on Tapd's account).
 
 ## Setup (once per app)
 
@@ -91,6 +95,19 @@ secrets with hidden input, so the user runs them in their own terminal.
 3. Create an OAuth client of type **Desktop app**, download its JSON, and
    save it as the `google-oauth-client-…` file above.
 4. The user runs `setup-youtube`; it opens the browser for consent.
+
+### TikTok
+
+1. At developers.tiktok.com, create an app and a **Sandbox** for it, and add
+   the app's TikTok account as a target user.
+2. Add **Login Kit** (Desktop, redirect URI `http://localhost:3455/callback/`)
+   and **Content Posting API**, with scopes `user.info.basic`, `video.upload`
+   and `video.list`.
+3. The user runs `setup-tiktok` and pastes the client key and secret. Then add
+   `"tt"` to the app's `platforms` in `apps.json`.
+
+TikTok's docs don't say whether inbox upload works in a sandbox; if it
+refuses, the app needs TikTok's review.
 
 Then run `check` — every platform should print OK.
 
@@ -263,6 +280,10 @@ provider token, also in `apps.json`); desktops and bots see the site. Use
 YouTube description (already set in the queue). Read the counts in App Store
 Connect (Analytics > Campaigns) and the Play Console (UTM-tagged traffic).
 The bios use these links (iPhone, Android and desktop confirmed 2026-12-09).
+Tapd's bio link is `tapd.ca/?src=<where>`; plain `tapd.ca` doesn't redirect,
+so phones keep the playable demo. Both sites use
+`adair-flutter-lib/site/store-redirect.js`; each site's `firebase deploy`
+copies it into `public/`, so commit the copy with any change.
 
 ## Troubleshooting
 
