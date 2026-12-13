@@ -243,7 +243,10 @@ python3 .../store_release.py media <project> --version X.Y.Z --media <zip-or-fol
   (e.g. one in "Prepare for Submission"). No build is needed, and it
   attaches none, leaves What's New, the release type, and phased release
   as they are, and creates no review submission. If the version doesn't
-  exist, it stops; run `prepare` first. Banners already in the asset
+  exist, it stops; run `prepare` first. `prepare` needs an uploaded build, so for
+  media ahead of the next build, create the empty version with the script's
+  `api()` (`POST /v1/appStoreVersions`, no build), then run `media`. A live
+  version's previews can't be changed (done for tapd 3.1.1, 2026-12-12). Banners already in the asset
   library under the same reference name (same file, e.g. the `en` banner
   placed on another locale) are reused, not uploaded again.
 - **Google Play**: replaces the main store listing's images (every listing
