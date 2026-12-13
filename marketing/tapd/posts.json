@@ -25,6 +25,21 @@
           }
         }
       ]
+    },
+    {
+      "id": "20261213-022922",
+      "posted": "2026-12-13T02:29:22+00:00",
+      "video": "/Users/cohen/Library/Mobile Documents/com~apple~CloudDocs/projects/tapd/marketing/store-videos/tapd-promo.mp4",
+      "caption": "Tap faster than you can think. Match the target and beat your best score. #tapd #mobilegame #arcadegame",
+      "yt_title": "Tapd: tap faster than you can think #shorts",
+      "results": {
+        "yt": {
+          "video_id": "i7hNBKDcwdA",
+          "url": "https://youtube.com/shorts/i7hNBKDcwdA",
+          "privacy": "public"
+        }
+      },
+      "metrics": []
     }
   ]
 }
