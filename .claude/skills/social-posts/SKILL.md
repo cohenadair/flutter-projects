@@ -124,7 +124,8 @@ Then run `check` — every platform should print OK.
      These are silent.
    - Tapd: cut single target-set segments (with their game audio) from iCloud
      `projects/tapd/marketing/store-videos/tapd-promo.mp4`, draw a new headline
-     over its top caption (top 285 px) and append the end card (29.6-31.2 s).
+     over its top caption (top 285 px) and cross-fade (0.5 s, picture and sound)
+     into the end card (29.6-31.2 s), as every post does into its last card.
      Check the last frames of each cut for the next set bleeding in. Silent raw
      gameplay is in `store-videos/raw/`.
    - New simulator recordings for posts: not built yet.
