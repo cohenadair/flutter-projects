@@ -62,7 +62,7 @@ secrets with hidden input, so the user runs them in their own terminal.
   it public in YouTube Studio).
 - **TikTok** (`tt`): **skipped for now (user, 2026-12-12); don't set it up or
   plan posts for it unless asked.** Code built but never run against the real
-  API) — uploads to the account's **TikTok inbox**; the user opens the
+  API. It uploads to the account's **TikTok inbox**; the user opens the
   notification, pastes the caption and taps Post. Direct posting stays private
   until TikTok audits the app, and its guidelines rule out tools for your own
   accounts. At most 5 unposted inbox uploads per 24 hours. `metrics` fills in
