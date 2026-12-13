@@ -13,7 +13,18 @@
           "privacy": "public"
         }
       },
-      "metrics": []
+      "metrics": [
+        {
+          "at": "2026-12-13T01:23:42+00:00",
+          "yt": {
+            "viewCount": 1,
+            "likeCount": 0,
+            "dislikeCount": 0,
+            "favoriteCount": 0,
+            "commentCount": 0
+          }
+        }
+      ]
     }
   ]
 }
