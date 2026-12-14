@@ -120,6 +120,9 @@ with, omit `--notes-file` too. Otherwise, in order of preference:
 1. Text already produced in this conversation (e.g. by
    `public-release-notes`).
 2. Text the user pastes.
+   If the app's in-app change log already has an entry for this version, use
+   its `changeLog_<XYZ>_<n>` ARB strings (collapse the doubled `''`) and show
+   them in the Step 5 plan.
 3. Otherwise ask — offer to run `public-release-notes`. Never invent notes
    and never reuse a previous version's.
 

@@ -23,6 +23,12 @@ sources the project's `release_credentials.sh`, defaults the platforms to
 the exception: its multi-tenant driver sets up each tenant's credentials and
 flavor, then calls the root script itself.
 
+**"Release <app> to the stores" after testing** may need no build. If
+`store-release`'s `status` shows the `pubspec.yaml` version and build on
+both stores, and that build is newer than the last commit in the app and
+`adair-flutter-lib`, submit it with `store-release` and don't rebuild (a
+rebuild ships a build nobody tested).
+
 ## Step 1 — Identify the project (ask if not given)
 
 One of:
