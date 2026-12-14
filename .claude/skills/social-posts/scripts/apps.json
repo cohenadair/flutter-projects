@@ -1,6 +1,7 @@
 {
   "anglers-log": {
     "name": "Anglers' Log",
+    "inbox_handled_before": "2026-12-13",
     "meta_app_id": "1100097140947439",
     "fb_page_id": "1596128913937921",
     "ig_user_id": "17841401891198301",
@@ -16,7 +17,8 @@
   },
   "tapd": {
     "name": "Tapd",
-    "meta_app_id": "1100097140947439",
+    "inbox_handled_before": "2026-12-13",
+    "meta_app_id": "906547471192431",
     "fb_page_id": "476507835549225",
     "ig_user_id": "17841470313603150",
     "yt_category_id": "20",

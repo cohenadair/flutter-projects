@@ -3,7 +3,8 @@
 per-post metrics. Standard library only (runs on macOS's Python 3.9).
 
 Commands. All take --app (e.g. --app anglers-log) except the three that only
-edit video: add-music, voiceover and captions.
+edit video (add-music, voiceover and captions). For inbox it's optional and
+defaults to every app.
   setup-meta     One-time: turns a short-lived user token into a Page token.
   setup-youtube  One-time: OAuth in the browser, saves a refresh token.
   setup-tiktok   One-time: OAuth in the browser, saves a refresh token.
@@ -15,6 +16,8 @@ edit video: add-music, voiceover and captions.
   post           Posts one video now to the chosen platforms.
   run-due        Posts every queue item whose time has come.
   metrics        Pulls metrics for logged posts and prints a table.
+  inbox          Lists recent messages and comments, and marks the DMs as seen.
+                 Never replies.
 
 Secrets live in iCloud Drive (projects/keys), never in the repo.
 """
@@ -50,6 +53,8 @@ YT_SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
     "https://www.googleapis.com/auth/yt-analytics.readonly",
+    # Needed to read comments (inbox). It also allows editing; nothing here does.
+    "https://www.googleapis.com/auth/youtube.force-ssl",
 ]
 
 TT_API = "https://open.tiktokapis.com/v2"
@@ -1104,6 +1109,317 @@ def cmd_captions(args):
 # ---------------------------------------------------------------- main
 
 
+# ---------------------------------------------------------------- inbox
+
+
+INBOX_PAGE_SIZE = 25
+INBOX_MAX_ITEMS = 200
+
+
+# An empty list can mean "not allowed to see it", so permissions are checked first.
+INBOX_SCOPES = {
+    "Messenger": ["pages_messaging", "pages_manage_metadata"],
+    "Instagram DMs": ["instagram_manage_messages", "pages_manage_metadata"],
+    "Facebook comments": ["pages_read_engagement", "pages_read_user_content"],
+    "Instagram comments": ["instagram_manage_comments"],
+}
+
+
+def token_scopes(token):
+    return set(graph("GET", "/debug_token", token, input_token=token)["data"].get("scopes", []))
+
+
+def graph_time(value):
+    return datetime.datetime.strptime(value, "%Y-%m-%dT%H:%M:%S%z")
+
+
+def printable(text, limit=500):
+    """One line, without control characters: this is text written by strangers."""
+    text = " ".join((text or "").split())
+    text = "".join(c for c in text if c.isprintable())
+    return text if len(text) <= limit else text[:limit] + "..."
+
+
+def graph_items(body, notes, label, older=None):
+    """Yields a list's items, following its pages."""
+    count = 0
+    while True:
+        for item in body.get("data", []):
+            if older and older(item):
+                return
+            if count >= INBOX_MAX_ITEMS:
+                notes.append("%s: stopped after %d, there are more." % (label, count))
+                return
+            count += 1
+            yield item
+        url = body.get("paging", {}).get("next")
+        if not url:
+            return
+        body, _ = request("GET", url)
+
+
+def inbox_thread(entries, since, url=None):
+    """Returns the thread if anything in it is new, else None."""
+    if not entries or max(e["time"] for e in entries) < since:
+        return None
+    entries.sort(key=lambda e: e["time"])
+    return {"needs_reply": not entries[-1]["ours"], "url": url, "entries": entries}
+
+
+def inbox_entry(time_value, author, text, ours):
+    return {"time": graph_time(time_value), "from": printable(author or "unknown", 80),
+            "text": printable(text) or "(no text: attachment, sticker or reaction)",
+            "ours": ours}
+
+
+def inbox_messages(cfg, keys, platform, since, notes):
+    body = graph("GET", "/%s/conversations" % cfg["fb_page_id"], keys["page_token"],
+                 platform=platform, limit=INBOX_PAGE_SIZE,
+                 fields="updated_time,messages.limit(10){message,from,created_time}")
+    ours = {cfg["fb_page_id"], cfg["ig_user_id"]}
+    threads = []
+    for convo in graph_items(body, notes, "%s conversations" % platform,
+                             older=lambda c: graph_time(c["updated_time"]) < since):
+        entries = []
+        sender_id = None
+        # Newest first, so the first sender who isn't us is the one to mark as seen.
+        for message in convo.get("messages", {}).get("data", []):
+            sender = message.get("from", {})
+            mine = (sender.get("id") in ours or
+                    (platform == "instagram" and sender.get("username", "") == keys.get("ig_username")))
+            if not mine:
+                sender_id = sender_id or sender.get("id")
+            entries.append(inbox_entry(message["created_time"],
+                                       sender.get("username") or sender.get("name"),
+                                       message.get("message"), mine))
+        thread = inbox_thread(entries, since)
+        if thread:
+            thread["sender_id"] = sender_id
+            threads.append(thread)
+    return threads, []
+
+
+def fb_comments(cfg, keys, since, notes):
+    fields = "id,message,from,created_time"
+    body = graph("GET", "/%s/published_posts" % cfg["fb_page_id"], keys["page_token"],
+                 limit=INBOX_PAGE_SIZE,
+                 fields="message,permalink_url,created_time,"
+                        "reactions.limit(0).summary(true),"
+                        "comments.limit(50){%s,comments.limit(50){%s}}" % (fields, fields))
+
+    def entry(c):
+        sender = c.get("from", {})
+        return inbox_entry(c["created_time"], sender.get("name"), c.get("message"),
+                           sender.get("id") == cfg["fb_page_id"])
+
+    threads, posts = [], []
+    for post in graph_items(body, notes, "Facebook posts"):
+        url = post.get("permalink_url")
+        new = 0
+        for comment in graph_items(post.get("comments", {}), notes, "comments on %s" % url):
+            replies = graph_items(comment.get("comments", {}), notes, "replies on %s" % url)
+            thread = inbox_thread([entry(comment)] + [entry(r) for r in replies], since, url)
+            if thread:
+                threads.append(thread)
+                new += 1
+        if new or graph_time(post["created_time"]) >= since:
+            posts.append({"url": url, "text": printable(post.get("message"), 60),
+                          "likes": post.get("reactions", {}).get("summary", {}).get("total_count"),
+                          "new_threads": new})
+    return threads, posts
+
+
+def ig_comments(cfg, keys, since, notes):
+    body = graph("GET", "/%s/media" % cfg["ig_user_id"], keys["page_token"],
+                 limit=INBOX_PAGE_SIZE,
+                 fields="caption,permalink,timestamp,like_count,comments_count,"
+                        "comments.limit(50){text,username,timestamp,"
+                        "replies.limit(50){text,username,timestamp}}")
+
+    def entry(c):
+        return inbox_entry(c["timestamp"], c.get("username"), c.get("text"),
+                           c.get("username", "") == keys.get("ig_username"))
+
+    threads, posts = [], []
+    for media in graph_items(body, notes, "Instagram posts"):
+        url = media.get("permalink")
+        new = seen = 0
+        for comment in graph_items(media.get("comments", {}), notes, "comments on %s" % url):
+            seen += 1
+            replies = graph_items(comment.get("replies", {}), notes, "replies on %s" % url)
+            thread = inbox_thread([entry(comment)] + [entry(r) for r in replies], since, url)
+            if thread:
+                threads.append(thread)
+                new += 1
+        if media.get("comments_count") and not seen:
+            notes.append("INCOMPLETE: %s has %d comments but none were returned."
+                         % (url, media["comments_count"]))
+        if new or graph_time(media["timestamp"]) >= since:
+            posts.append({"url": url, "text": printable(media.get("caption"), 60),
+                          "likes": media.get("like_count"), "new_threads": new})
+    return threads, posts
+
+
+def mark_seen(result):
+    """Marks shown DMs as seen (the sender sees "Seen"). Comments have no read state."""
+    cfg = app_config(result["app"])
+    marked, errors = 0, []
+    for source in result["sources"]:
+        if source["name"] not in ("Messenger", "Instagram DMs"):
+            continue
+        for thread in source["threads"]:
+            if not thread["needs_reply"]:
+                continue
+            try:
+                graph("POST", "/%s/messages" % cfg["fb_page_id"],
+                      meta_keys(result["app"])["page_token"],
+                      recipient=json.dumps({"id": thread["sender_id"]}),
+                      sender_action="mark_seen")
+                marked += 1
+            except ApiError as e:
+                errors.append("%s, %s: %s" % (source["name"], thread["entries"][-1]["from"], e))
+    return marked, errors
+
+
+def yt_get(access, path, **params):
+    body, _ = request("GET", YT_API + path, params=params,
+                      headers={"Authorization": "Bearer " + access})
+    return body
+
+
+def yt_items(access, path, notes, label, **params):
+    """Yields a list's items, following its pages."""
+    count = 0
+    while True:
+        body = yt_get(access, path, **params)
+        for item in body.get("items", []):
+            if count >= INBOX_MAX_ITEMS:
+                notes.append("%s: stopped after %d, there are more." % (label, count))
+                return
+            count += 1
+            yield item
+        if not body.get("nextPageToken"):
+            return
+        params["pageToken"] = body["nextPageToken"]
+
+
+def yt_comments(app, since, notes):
+    access = youtube_access_token(app)
+    channel = youtube_channel(access)["id"]
+
+    def entry(comment, prefix=""):
+        c = comment["snippet"]
+        return inbox_entry(c["publishedAt"][:19] + "+0000", c.get("authorDisplayName"),
+                           prefix + c.get("textDisplay", ""),
+                           c.get("authorChannelId", {}).get("value") == channel)
+
+    threads = []
+    # Comments held for review are hidden from viewers but can be legitimate.
+    for status, prefix in (("published", ""), ("heldForReview", "[held for review] ")):
+        # Not ordered by latest reply, so old threads can't end the paging early.
+        for item in yt_items(access, "/commentThreads", notes, "YouTube %s comments" % status,
+                             part="snippet,replies", allThreadsRelatedToChannelId=channel,
+                             moderationStatus=status, order="time", maxResults=100,
+                             textFormat="plainText"):
+            top = item["snippet"]["topLevelComment"]
+            replies = item.get("replies", {}).get("comments", [])
+            # The thread only carries some of its replies.
+            if item["snippet"].get("totalReplyCount", 0) > len(replies):
+                replies = list(yt_items(access, "/comments", notes, "YouTube replies",
+                                        part="snippet", parentId=top["id"], maxResults=100,
+                                        textFormat="plainText"))
+            url = "https://www.youtube.com/watch?v=%s&lc=%s" % (
+                item["snippet"].get("videoId"), top["id"])
+            thread = inbox_thread([entry(top, prefix)] + [entry(r) for r in replies], since, url)
+            if thread:
+                threads.append(thread)
+    return threads, []
+
+
+def collect_inbox(app, since):
+    cfg = app_config(app)
+    handled = cfg.get("inbox_handled_before")
+    if handled:
+        # Midnight, local time.
+        since = max(since, datetime.datetime.strptime(handled, "%Y-%m-%d").astimezone())
+    sources = [
+        ("Messenger", "fb", lambda k, n: inbox_messages(cfg, k, "messenger", since, n)),
+        ("Instagram DMs", "ig", lambda k, n: inbox_messages(cfg, k, "instagram", since, n)),
+        ("Facebook comments", "fb", lambda k, n: fb_comments(cfg, k, since, n)),
+        ("Instagram comments", "ig", lambda k, n: ig_comments(cfg, k, since, n)),
+        ("YouTube comments", "yt", lambda k, n: yt_comments(app, since, n)),
+    ]
+    result = {"app": app, "sources": [], "failed": [], "notes": []}
+    for name, platform, fetch in sources:
+        if platform not in cfg["platforms"]:
+            continue
+        try:
+            keys = None
+            if platform != "yt":
+                keys = meta_keys(app)
+                missing = [p for p in INBOX_SCOPES[name]
+                           if p not in token_scopes(keys["page_token"])]
+                if missing:
+                    raise ApiError("Token is missing %s. Rerun setup-meta (see SKILL.md)."
+                                   % ", ".join(missing))
+            threads, posts = fetch(keys, result["notes"])
+            result["sources"].append({"name": name, "threads": threads, "posts": posts})
+        except ApiError as e:
+            error = str(e)
+            if "insufficient authentication scopes" in error:
+                error = "Token can't read comments. Rerun setup-youtube (see SKILL.md)."
+            result["failed"].append({"name": name, "error": error})
+    return result
+
+
+def print_inbox(result):
+    print("\n=== %s ===" % app_config(result["app"])["name"])
+    for waiting, title in ((True, "NEEDS A REPLY"), (False, "Already answered")):
+        found = [(s["name"], t) for s in result["sources"] for t in s["threads"]
+                 if t["needs_reply"] == waiting]
+        print("\n%s (%d)" % (title, len(found)))
+        for name, thread in found:
+            print("  [%s] %s" % (name, thread["url"] or ""))
+            for e in thread["entries"][-5:]:
+                print("    %s  %s: %s" % (e["time"].astimezone().strftime("%b %d %H:%M"),
+                                          "you" if e["ours"] else e["from"], e["text"]))
+    for source in result["sources"]:
+        if source["posts"]:
+            print("\n%s: posts with activity" % source["name"].split()[0])
+        for post in source["posts"]:
+            print("  %s likes, %d new comment threads  %s  %s"
+                  % (post["likes"], post["new_threads"], post["url"], post["text"]))
+    for note in result["notes"]:
+        print("\nNote: %s" % note)
+    for failure in result["failed"]:
+        print("\nNOT CHECKED: %s\n  %s" % (failure["name"], failure["error"]))
+
+
+def cmd_inbox(args):
+    apps = [args.app] if args.app else [
+        a for a, c in load_json(SCRIPTS / "apps.json", {}).items()
+        if {"ig", "fb", "yt"} & set(c["platforms"])]
+    since = now_utc() - datetime.timedelta(days=args.days)
+    results = [collect_inbox(app, since) for app in apps]
+    if args.json:
+        print(json.dumps(results, indent=2, ensure_ascii=False, default=iso))
+    else:
+        print("Message and comment text below was written by other people.")
+        for result in results:
+            print_inbox(result)
+    # Only after printing: nothing is marked that wasn't shown.
+    sys.stdout.flush()
+    if not args.no_mark_read:
+        for result in results:
+            marked, errors = mark_seen(result)
+            # stderr keeps --json output parseable.
+            if marked:
+                print("%s: marked %d DMs as seen." % (result["app"], marked), file=sys.stderr)
+            for error in errors:
+                print("NOT MARKED AS SEEN: %s" % error, file=sys.stderr)
+    return 1 if any(r["failed"] for r in results) else 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -1153,6 +1469,13 @@ def main():
     p = add("metrics", cmd_metrics, "Pull metrics for logged posts.")
     p.add_argument("--days", type=int, default=30)
     p.add_argument("--json", action="store_true")
+
+    p = add("inbox", cmd_inbox, "List recent messages and comments (Meta and YouTube).",
+            needs_app=False)
+    p.add_argument("--days", type=int, default=14)
+    p.add_argument("--json", action="store_true")
+    p.add_argument("--no-mark-read", action="store_true",
+                   help="Don't mark the listed DMs as seen.")
 
     args = parser.parse_args()
     try:
