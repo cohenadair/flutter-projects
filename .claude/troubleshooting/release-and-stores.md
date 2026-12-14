@@ -74,6 +74,9 @@ holds the incidents and quirks behind them.
   from `<project>/mobile`: the key path in `release_credentials.sh` is
   relative. The user then sends the changes from Console, which also sends
   anything else waiting there. Worked 2026-12-08 (twice), 2026-12-09 and 2026-12-11.
+  When asking, say that "review" means Google Play's policy review of the
+  app's pending changes, not a production release: the user took
+  "upload without review" to mean binaries were going to production review.
   Quick recipe: `sed -n '293,383p' build_and_upload_release.sh` into a
   scratchpad file, change `:commit"` to `:commit?changesNotSentForReview=true"`,
   then from `<project>/mobile`: `source ./release_credentials.sh`, source the
@@ -83,6 +86,17 @@ holds the incidents and quirks behind them.
 - **`store_release.py prepare`:** hits the same 400 when committing the draft; it now retries
   the commit with `changesNotSentForReview=true` automatically (worked for tapd 3.1.0, 2026-12-10).
   The draft then waits in Console for the user to send.
+
+### A build finished processing but isn't available in TestFlight
+
+- **Seen:** tapd 3.1.0 (2026120901), 2026-12-09. Cause not found on the
+  server side.
+- **Check (App Store Connect API):** `processingState`, the internal testing
+  state (`IN_BETA_TESTING`), the beta groups it's in, whether the tester is
+  in that group, and export compliance ("Missing Compliance").
+- **Note:** external groups get a build only after a beta review submission
+  (`READY_FOR_BETA_SUBMISSION` until then). If all of the above are fine, the
+  cause is on the device: pull to refresh in the TestFlight app.
 
 ### App Store Connect: `SPEC_MISMATCH` on an app preview video
 
