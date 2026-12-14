@@ -25,7 +25,12 @@ config the apps need, so prepare it before building:
    `flutter pub get` in the worktree's app root. App dependencies on
    `adair-flutter-lib` are relative paths, and a sibling worktree resolves
    them to the main checkout's lib.
-4. If the build fails on missing generated files, run the project's
+4. anglers-log also depends on `../../screenshots/capture`, so a worktree
+   outside the main folder needs a `screenshots` symlink beside it. For
+   PR mode with a lib PR, put each side in its own folder with its own
+   `anglers-log` and `adair-flutter-lib` worktrees, so "before" doesn't
+   build against the lib branch checked out in the main folder.
+5. If the build fails on missing generated files, run the project's
    generators (`flutter gen-l10n`, `gen_tenants.sh` / `gen_proto.sh` in
    pro-iq, `dart run build_runner build`) rather than copying generated
    output.
