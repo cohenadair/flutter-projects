@@ -66,9 +66,11 @@ holds the incidents and quirks behind them.
 - **Cause:** Play won't auto-send this app's changes for review. Usually a
   rejected or blocked submission is waiting in Console (not confirmed here).
   The edit isn't committed, so nothing changed on Play.
-- **Fix:** not auto-fixable. Ask the user to check Console's Publishing
-  overview. `build_and_upload_release.sh` has no flag for
-  `changesNotSentForReview`. With the user's OK, upload the built AAB once
+- **Fix:** ask the user to check Console's Publishing overview.
+  `build_and_upload_release.sh` has no flag for
+  `changesNotSentForReview`. For an RC build on the internal track this is
+  pre-approved (`build-and-upload-release` → Step 9); otherwise get the
+  user's OK. Then upload the built AAB once
   with a scratchpad copy of its `play_api_curl` and `google_play_upload`,
   adding `?changesNotSentForReview=true` to `:commit` (no rebuild). Run it
   from `<project>/mobile`: the key path in `release_credentials.sh` is

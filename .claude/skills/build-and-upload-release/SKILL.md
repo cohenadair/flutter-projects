@@ -347,9 +347,18 @@ cd /Users/cohen/Documents/flutter-projects && \
   by Google's JSON response, so quote that response when you ask. curl exit
   22 is an HTTP error from Google; other codes are network errors (e.g. 28
   is a timeout), which go under **Transient network failure**. An edit
-  that's never committed leaves nothing on Play. For `Changes cannot be
-  sent for review automatically`, see
-  `.claude/troubleshooting/release-and-stores.md` for the workaround to offer.
+  that's never committed leaves nothing on Play. The one exception is the
+  next section.
+
+### Pre-approved: Play won't send changes for review (RC builds)
+
+For an RC build whose Play commit fails with `Changes cannot be sent for
+review automatically`, run the `changesNotSentForReview=true` upload from
+`.claude/troubleshooting/release-and-stores.md` without asking (user,
+2026-12-14). It covers the internal track only; ask first for any other
+release or track. In the final report, say that you used it, and that the
+user still has to send the changes from Play Console's Publishing overview,
+which also sends anything else waiting there.
 
 - Code-signing / provisioning profile errors ("no signing certificate
   matches", "no profiles for X were found") — these are Apple Developer
