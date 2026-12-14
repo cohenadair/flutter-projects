@@ -127,7 +127,8 @@ Catches what Retro missed, and sessions that weren't skill runs at all.
 4. Apply and commit per the Policy, grouped by skill or troubleshooting
    file.
 5. Update the checkpoint: write
-   `{"lastSweep": "<YYYY-MM-DDTHH:MM>"}` (the time the sweep started) to
+   `{"lastSweep": "<YYYY-MM-DDTHH:MM>"}` (the time the sweep started, in local time: `date +%Y-%m-%dT%H:%M`;
+   the digest's session times are UTC) to
    `.claude/skills/skill-maintenance/state.json`. It's gitignored.
 6. Report: sessions read, changes made per file, and candidates rejected
    (one line each, with why).
