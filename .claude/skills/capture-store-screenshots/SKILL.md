@@ -99,3 +99,8 @@ names (in the app's `build/screenshots-capture/logs/`).
 Tell the user which files were updated per device and locale, and anything
 you couldn't fix. Remind them to open the studio (`screenshots/studio`),
 where the new captures already appear. Don't commit unless asked.
+
+When the user wants to review "the screenshots", show the studio's exports
+(the framed, captioned images that get uploaded), not the raw captures, so
+export them first (`app-store-screenshots`). For Tapd's videos, show the
+finished `build_video.py` outputs, not just the raw clips.
