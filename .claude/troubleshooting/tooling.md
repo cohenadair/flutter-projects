@@ -97,6 +97,12 @@
 - **Fix:** use an array (`S=(); S+=(...); "${S[@]}"`) or a literal list
   (`for repo in a/b c/d; do`).
 
+### `sed -i` fails with `undefined label` or `invalid command code`
+
+- **Cause:** macOS (BSD) `sed -i` takes the next argument as the backup
+  suffix, so the script is read as the suffix and the file name as the script.
+- **Fix:** `sed -i '' '<script>' <file>`, or use the Edit tool.
+
 ## ImageMagick
 
 ### `magick: delegate library support not built-in 'none' (Freetype)` / `sh: gs: command not found`
@@ -135,6 +141,15 @@
   the report. Otherwise write the file inside the project folder, or serve
   it through a `.claude/launch.json` static-server entry and `preview_start
   {name}` (never a Bash-started server).
+
+### A mockup sent as an HTML file shows only its headings
+
+- **Symptom:** the user opens a `SendUserFile` mockup page and sees only the
+  headings ("This is all I see").
+- **Seen:** tapd HUD mockups, 2026-12-10.
+- **Cause:** the viewer blocks JavaScript, so script-drawn content is empty.
+- **Fix:** write static HTML and CSS, and send a rendered PNG that you have
+  looked at.
 
 ### Generated HTML shows `â€”` instead of em dashes
 
@@ -188,4 +203,4 @@ edge (a target is missed only once it's fully off screen).
 
 ## Exporting the studio zip from the in-app browser
 
-The studio's Export downloads a blob in the browser pane, which doesn't land on disk. Run a tiny local `node` receiver (CORS on, POST body saved to a file), patch `HTMLAnchorElement.prototype.click` in the page to POST any `blob:` href to it, then click Export. Export of all devices takes about 6 minutes (48 images) and the hidden pane is slow but finishes.
+The studio's Export downloads a blob in the browser pane, which doesn't land on disk. Run a tiny local `node` receiver (CORS on, POST body saved to a file), patch `HTMLAnchorElement.prototype.click` in the page to POST any `blob:` href to it, then click Export. Export of all devices takes about 6 minutes (48 images) and the hidden pane is slow but finishes. Don't wait for it inside one `javascript_tool` call, which times out after 45s; start it, then poll with short calls.
