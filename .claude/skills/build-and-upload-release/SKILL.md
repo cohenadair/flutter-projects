@@ -110,8 +110,10 @@ Run steps 1–3 for each repo.
    treat it the same way.
 2. **Pull without touching local changes:**
    ```bash
-   git -C <repo> pull --ff-only
+   git -C <repo> pull --no-rebase --ff-only
    ```
+   `--no-rebase` matters: with `pull.rebase=true` (anglers-log), a plain pull
+   refuses any uncommitted change, even when nothing is incoming.
    `--ff-only` works with uncommitted changes as long as the incoming
    commits don't touch those files. **Never stash, unstage or reset** to
    make a pull work.
