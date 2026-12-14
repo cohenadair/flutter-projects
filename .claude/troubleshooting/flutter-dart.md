@@ -296,3 +296,22 @@
 - **Fix:** set the spacing by what's visible (4 before the arrow, against 8
   after an 18px leading icon), and measure the gaps in a device screenshot's
   pixels.
+
+### `IconButton.filled` renders as a plain icon button
+
+- **Symptom:** `IconButton.filled` (or a `style:` background) shows no fill in
+  an app, although widget tests pass.
+- **Seen:** anglers-log, 2026-12-14.
+- **Cause:** adair-flutter-lib's theme sets `useMaterial3: false`, and
+  Material 2 ignores the filled variant.
+- **Fix:** use an `ElevatedButton` (the app theme colours it), and check the
+  look on a device.
+
+### iOS shows the full keyboard for a signed number field
+
+- **Symptom:** `TextInputType.numberWithOptions(signed: true)` opens the
+  numbers and punctuation keyboard on iOS.
+- **Seen:** anglers-log, 2026-12-14.
+- **Cause:** the iOS number pad and decimal pad have no minus key.
+- **Fix:** `TextInput.number` asks for the unsigned pad and adds a `±` button
+  when `signed` is true. Use it rather than a signed keyboard type.
