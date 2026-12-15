@@ -30,5 +30,20 @@
     "app_store_id": "1019522139",
     "app_store_provider_token": "117133518",
     "play_package": "com.cohenadair.colortap"
+  },
+  "activity-log": {
+    "name": "Activity Log",
+    "meta_app_id": "1423092639929446",
+    "fb_page_id": "2225402084240548",
+    "ig_user_id": "17841414881325774",
+    "yt_category_id": "28",
+    "platforms": [
+      "ig",
+      "fb",
+      "yt"
+    ],
+    "app_store_id": "1458926666",
+    "app_store_provider_token": "117133518",
+    "play_package": "com.cohenadair.activitylog"
   }
 }

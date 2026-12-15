@@ -47,10 +47,12 @@ queue) and **on-screen captions** (burned into the video).
 Never print, paste or commit token values. Setup commands prompt for
 secrets with hidden input, so the user runs them in their own terminal.
 
-**Set up:** Anglers' Log and Tapd (Instagram, Facebook, YouTube). The apps
+**Set up:** Anglers' Log, Tapd and Activity Log (Instagram, Facebook,
+YouTube). The apps
 share no developer apps or credentials (user, 2026-12-13): each uses its own
 Meta developer app (ID in `apps.json`) and its own Google Cloud project
-(Anglers' Log: `anglers-log`; Tapd: `tapd-game`).
+(Anglers' Log: `anglers-log`; Tapd: `tapd-game`; Activity Log: its Firebase project,
+`activity-log-ed0d0`).
 
 ## Platforms (as of 2026-12-07)
 
@@ -235,14 +237,13 @@ carry no semicolons. YouTube titles: under 70 chars, ending `#shorts`.
 
 Nothing posts by itself: a session has to run `run-due`. The scheduled task
 `social-posts-run-due` (daily at about 12:05 local, set up 2026-12-09) runs it
-for Anglers' Log and Tapd, so the Mac must be awake and the app open (a missed run goes
+for every set-up app, so the Mac must be awake and the app open (a missed run goes
 out on the next launch). It never approves or retries; see its prompt in
 `~/.claude/scheduled-tasks/social-posts-run-due/SKILL.md`.
 
 Planning runs from the scheduled task `social-posts-weekly-plan` (Thursdays
 about 8:10, set up 2026-12-12): 3 posts for the next Mon/Wed/Fri at noon,
-approved by the user in that session. Covers Anglers' Log and Tapd; Activity
-Log may be next. Add an app by updating the task's prompt (and
+approved by the user in that session. Covers all three apps. Add an app by updating the task's prompt (and
 `social-posts-run-due`'s) when the user asks.
 
 ### Inbox
@@ -329,7 +330,8 @@ YouTube description (already set in the queue). Read the counts in App Store
 Connect (Analytics > Campaigns) and the Play Console (UTM-tagged traffic).
 The bios use these links (iPhone, Android and desktop confirmed 2026-12-09).
 Tapd's bio link is `tapd.ca/?src=<where>`; plain `tapd.ca` doesn't redirect,
-so phones keep the playable demo. Both sites use
+so phones keep the playable demo. Activity Log's is
+`activitylog.ca/?src=<where>` (plain links don't redirect). All three sites use
 `adair-flutter-lib/site/store-redirect.js`; each site's `firebase deploy`
 copies it into `public/`, so commit the copy with any change.
 
