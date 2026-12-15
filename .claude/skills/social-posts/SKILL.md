@@ -203,6 +203,10 @@ social use; on Pixabay, avoid tracks labeled Content ID.
 7. Record the take, `--line` and music settings in `voiceover-<slug>.md`, and
    send the user the final video.
 
+**Store badges on an end card:** render the App Store SVG sharply with
+`magick -background none -density 1500 app-store.svg -resize 1600x out.png`
+(`sips` rasterizes it small, so it looks blurry once scaled up).
+
 **Still image (no recording needed, the user is OK with these):** the script
 can't post images, so put a headline and a store screenshot
 (`<app>/screenshots/assets/screenshots/`) on a 1080x1920 canvas, loop it into
