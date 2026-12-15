@@ -295,6 +295,10 @@ replies. The `daily-social-inbox-check` scheduled task runs it at 3am.
 
 ### Analyse
 
+Every update shows the total views across all posts and platforms, up front
+(user, 2026-12-14): the `TOTAL views` line of `metrics --days 3650`. If no
+app is named, run every set-up app and add their totals together.
+
 1. `metrics --days 30` pulls fresh numbers for every post in the window,
    prints a table, and appends a snapshot to `posts.json` (`--json` for the
    raw values).
