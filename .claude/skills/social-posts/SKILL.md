@@ -301,31 +301,9 @@ replies. The `daily-social-inbox-check` scheduled task runs it at 3am.
 2. Compare posts by views and reach per platform, then saves and shares on
    Instagram (strongest signals of content people value). Give 1–3 concrete
    changes for the next batch.
-3. **Free vs paid:** compare the organic total with what Meta Ads delivered
-   for the same app (the user wants a feel for how many views come free vs
-   what they paid for; views are not installs).
-   - Organic: `metrics --days 3650` (all posts) ends with a `TOTAL views` line
-     per platform: Instagram `views`, Facebook reel plays, YouTube
-     `viewCount`. It uses the newest snapshot per post, so don't add up
-     `posts.json` snapshots yourself (they're cumulative).
-   - Paid: load the Meta Ads tools (`ToolSearch` `+ads get_ad_entities`) and
-     follow the `meta-ads` skill (default account `14363318`).
-     `ads_get_ad_entities`, `level: "campaign"`, lifetime, fields `name`,
-     `amount_spent`, `impressions`, `reach`, `cpm`. Keep campaigns whose name
-     starts with the app's display name (for Anglers' Log that includes the
-     legacy "(OG)" campaign), sum their impressions and spend, and list which
-     campaigns you counted. All ads were paused 2026-12-08, so the paid side
-     is a fixed lifetime total.
-   - Report: organic views per platform and total; paid impressions and
-     spend; organic views as a % of paid impressions; and, as a rough "what
-     it would have cost", organic views / 1000 x the paid CPM (spend /
-     impressions x 1000, in the account's currency, CAD).
-   - Caveats to state each time: an impression is an ad shown, while a view
-     is a play (Instagram counts repeat plays, Facebook counts 3 s plays,
-     YouTube counts engaged views), so the two are similar but not equal;
-     both measure attention, not installs; and the organic number is small
-     while there are few posts, so repeat the comparison as posts add up.
-4. Commit `posts.json` so the history survives. (The scheduled posting task
+   Don't compare organic posts with Meta Ads (user, 2026-12-14: the ads are
+   no longer running).
+3. Commit `posts.json` so the history survives. (The scheduled posting task
    and `metrics` both change it and neither commits.)
 
 Metric names: Instagram `views`, `reach`, `likes`, `comments`, `saved`,

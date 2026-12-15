@@ -958,7 +958,6 @@ def cmd_metrics(args):
         if "error" in snap:
             print("  error: %s" % snap["error"])
     if totals:
-        # Compare with Meta Ads impressions (see SKILL.md, Analyse).
         print("%-22s %-11s %8d" % ("TOTAL views", "all", sum(totals.values())) + "   (" + ", ".join(
             "%s %d" % (k, v) for k, v in sorted(totals.items())) + ")")
     return 0
