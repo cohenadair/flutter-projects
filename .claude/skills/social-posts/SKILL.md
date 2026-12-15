@@ -136,6 +136,11 @@ Then run `check` — every platform should print OK.
    - The app's media library (Anglers' Log: `~/Downloads/anglers-log-videos`;
      vertical masters are `Universal/*_9x16.mp4`, Spanish in `ES Videos/`).
      These are silent.
+   - Activity Log: `~/Downloads/activity-log-videos/01 Creatives` (finished
+     ad videos and images; `02 Copy and briefs` has copy). Check that any claim
+     they make matches what's free vs Pro (lock screen timer and Excel export
+     are Pro). Still cards show screenshots inside a phone frame (user,
+     2026-12-14).
    - Tapd: cut single target-set segments (with their game audio) from iCloud
      `projects/tapd/marketing/store-videos/tapd-promo.mp4`, draw a new headline
      over its top caption (top 285 px) and cross-fade (0.5 s, picture and sound)

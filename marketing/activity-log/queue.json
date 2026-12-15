@@ -1,0 +1,47 @@
+{
+  "posts": [
+    {
+      "id": "2026-12-14-day",
+      "status": "posted",
+      "due": "2026-12-14T20:00:00-05:00",
+      "platforms": [
+        "ig",
+        "fb",
+        "yt"
+      ],
+      "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/activity-log/marketing/2026-12-14/day-final.mp4",
+      "caption": "Where did your day go? Activity Log times your work, study and hobbies, then shows where the hours went.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
+      "yt_title": "Where did your day go? #shorts",
+      "yt_description": "Where did your day go? Activity Log times your work, study and hobbies, then shows where the hours went.\n\nFree to start. Get it here: https://activitylog.ca/?src=yt_2026-12-14-day\n\n#activitylogapp #timetracking #productivity #habits",
+      "posted": "2026-12-15T01:23:20+00:00"
+    },
+    {
+      "id": "2026-12-16-timer",
+      "status": "pending",
+      "due": "2026-12-16T12:00:00-05:00",
+      "platforms": [
+        "ig",
+        "fb",
+        "yt"
+      ],
+      "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/activity-log/marketing/2026-12-16/timer-final.mp4",
+      "caption": "Forget to track your time? Tap once to start and once to stop. With Pro, your running timer stays on your iPhone lock screen.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
+      "yt_title": "One tap to start tracking your time #shorts",
+      "yt_description": "Forget to track your time? Tap once to start and once to stop. With Pro, your running timer stays on your iPhone lock screen.\n\nFree to start. Get it here: https://activitylog.ca/?src=yt_2026-12-16-timer\n\n#activitylogapp #timetracking #productivity #habits"
+    },
+    {
+      "id": "2026-12-18-export",
+      "status": "pending",
+      "due": "2026-12-18T12:00:00-05:00",
+      "platforms": [
+        "ig",
+        "fb",
+        "yt"
+      ],
+      "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/activity-log/marketing/2026-12-18/export-final.mp4",
+      "caption": "Need your hours in a spreadsheet? Activity Log records every session, and Pro exports them to Excel.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
+      "yt_title": "Export your tracked hours to Excel #shorts",
+      "yt_description": "Need your hours in a spreadsheet? Activity Log records every session, and Pro exports them to Excel.\n\nFree to start. Get it here: https://activitylog.ca/?src=yt_2026-12-18-export\n\n#activitylogapp #timetracking #productivity #habits"
+    }
+  ]
+}
