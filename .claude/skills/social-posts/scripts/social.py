@@ -57,6 +57,8 @@ YT_SCOPES = [
     "https://www.googleapis.com/auth/youtube.force-ssl",
 ]
 
+YT_LIKE_SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl"
+
 TT_API = "https://open.tiktokapis.com/v2"
 TT_AUTH_URL = "https://www.tiktok.com/v2/auth/authorize/"
 # Uploads go to the creator's TikTok inbox (video.upload): TikTok only lets an
@@ -134,6 +136,8 @@ def key_path(kind, app):
         "meta": "meta-page-token-%s-social-posts-skill.json",
         "google-client": "google-oauth-client-%s-social-posts-skill.json",
         "google-token": "google-oauth-token-%s-social-posts-skill.json",
+        # The user's personal Google account, only used to like the app's Shorts.
+        "google-like-token": "google-oauth-token-%s-social-posts-skill-personal-like.json",
         "tiktok-client": "tiktok-client-%s-social-posts-skill.json",
         "tiktok-token": "tiktok-token-%s-social-posts-skill.json",
     }
@@ -316,9 +320,9 @@ def google_client(app):
     return data.get("installed") or data.get("web") or data
 
 
-def youtube_access_token(app):
+def youtube_access_token(app, kind="google-token"):
     client = google_client(app)
-    token_path = key_path("google-token", app)
+    token_path = key_path(kind, app)
     if not token_path.exists():
         raise ApiError("No YouTube token at %s. Run setup-youtube first." % token_path)
     saved = load_json(token_path, {})
@@ -358,7 +362,7 @@ def setup_youtube(args):
         "client_id": client["client_id"],
         "redirect_uri": redirect,
         "response_type": "code",
-        "scope": " ".join(YT_SCOPES),
+        "scope": YT_LIKE_SCOPE if args.personal else " ".join(YT_SCOPES),
         "access_type": "offline",
         # select_account always shows the account and channel picker, so a
         # browser that's signed in to another Google account can't skip it.
@@ -369,7 +373,8 @@ def setup_youtube(args):
     })
     thread = threading.Thread(target=server.handle_request)
     thread.start()
-    print("Opening the browser. Sign in with the Google account that owns the channel.")
+    print("Opening the browser. Sign in with your PERSONAL account." if args.personal
+          else "Opening the browser. Sign in with the Google account that owns the channel.")
     webbrowser.open(url)
     thread.join(timeout=300)
     server.server_close()
@@ -387,14 +392,21 @@ def setup_youtube(args):
     if "refresh_token" not in body:
         raise ApiError("Google returned no refresh token.")
     channel = youtube_channel(body["access_token"])
-    save_json(key_path("google-token", args.app), {
+    kind = "google-token"
+    if args.personal:
+        kind = "google-like-token"
+        app_channel = load_json(key_path("google-token", args.app), {}).get("channel_id")
+        if app_channel and channel.get("id") == app_channel:
+            raise ApiError("That's the app's own channel. Run this again and pick your "
+                           "personal account.")
+    save_json(key_path(kind, args.app), {
         "refresh_token": body["refresh_token"],
         "channel_id": channel.get("id"),
         "channel_title": channel.get("title"),
         "created": iso(now_utc()),
     })
     print("Saved YouTube token for channel '%s' to %s" % (
-        channel.get("title"), key_path("google-token", args.app)))
+        channel.get("title"), key_path(kind, args.app)))
 
 
 def youtube_channel(access):
@@ -402,6 +414,36 @@ def youtube_channel(access):
                       headers={"Authorization": "Bearer " + access})
     items = body.get("items") or [{}]
     return {"id": items[0].get("id"), "title": items[0].get("snippet", {}).get("title")}
+
+
+def like_youtube(app, video_id):
+    """Likes a video as the user's personal account."""
+    access = youtube_access_token(app, "google-like-token")
+    request("POST", YT_API + "/videos/rate", params={"id": video_id, "rating": "like"},
+            data=b"", raw=True, headers={"Authorization": "Bearer " + access})
+
+
+def cmd_like(args):
+    app_config(args.app)
+    since = now_utc() - datetime.timedelta(days=args.days)
+    failed = 0
+    for post in load_json(data_dir(args.app) / "posts.json", {"posts": []})["posts"]:
+        video_id = post.get("results", {}).get("yt", {}).get("video_id")
+        if not video_id or datetime.datetime.fromisoformat(post["posted"]) < since:
+            continue
+        try:
+            like_youtube(args.app, video_id)
+            print("Liked %s" % post["results"]["yt"].get("url", video_id))
+        except ApiError as e:
+            failed += 1
+            print("FAILED to like %s: %s" % (video_id, e))
+    return 1 if failed else 0
+
+
+def print_share_links(posted):
+    links = [r[p]["url"] for r in posted for p in ("ig", "fb") if r.get(p, {}).get("url")]
+    if links:
+        print("Share from your personal account:\n" + "\n".join("  " + u for u in links))
 
 
 def post_youtube_short(cfg, app, video, title, description):
@@ -660,6 +702,14 @@ def publish(app, cfg, platforms, video, caption, yt_title, source=None, yt_descr
             errors[platform] = str(e)
             print("  FAILED: %s" % e)
 
+    # Only a warning if it fails: an error here would mark a good post partial.
+    if "yt" in results and key_path("google-like-token", app).exists():
+        try:
+            like_youtube(app, results["yt"]["video_id"])
+            print("  liked on YouTube from your personal account")
+        except Exception as e:
+            print("  WARNING: couldn't like on YouTube: %s" % e)
+
     posts_path = data_dir(app) / "posts.json"
     posts = load_json(posts_path, {"posts": []})
     entry = {
@@ -698,8 +748,9 @@ def cmd_post(args):
     if problems:
         print("Not posting:\n- " + "\n- ".join(problems))
         return 1
-    _, errors = publish(args.app, cfg, platforms, video, args.caption, args.yt_title,
-                        yt_description=args.yt_description)
+    results, errors = publish(args.app, cfg, platforms, video, args.caption, args.yt_title,
+                              yt_description=args.yt_description)
+    print_share_links([results])
     return 1 if errors else 0
 
 
@@ -713,6 +764,7 @@ def cmd_run_due(args):
         print("Nothing due.")
         return 0
     failed = 0
+    posted = []
     for item in due:
         print("== %s" % item["id"])
         platforms = item.get("platforms") or cfg["platforms"]
@@ -739,12 +791,14 @@ def cmd_run_due(args):
             results, errors = publish(args.app, cfg, platforms, video, item["caption"],
                                       item.get("yt_title"), source=item["id"],
                                       yt_description=item.get("yt_description"))
+            posted.append(results)
             item["status"] = "posted" if not errors else ("partial" if results else "failed")
             item["posted"] = iso(now_utc())
             if errors:
                 item["errors"] = errors
                 failed += 1
         save_json(queue_path, queue)
+    print_share_links(posted)
     return 1 if failed else 0
 
 
@@ -1432,7 +1486,11 @@ def main():
         return p
 
     add("setup-meta", lambda a: setup_meta(a) or 0, "Save a Facebook Page token.")
-    add("setup-youtube", lambda a: setup_youtube(a) or 0, "Save a YouTube refresh token.")
+    p = add("setup-youtube", lambda a: setup_youtube(a) or 0, "Save a YouTube refresh token.")
+    p.add_argument("--personal", action="store_true",
+                   help="Log in your personal account, used only to like the app's Shorts.")
+    p = add("like", cmd_like, "Like recent Shorts from your personal account.")
+    p.add_argument("--days", type=int, default=7)
     add("setup-tiktok", lambda a: setup_tiktok(a) or 0, "Save a TikTok refresh token.")
     add("check", cmd_check, "Check every platform's login.")
     for name, func in (("validate", cmd_validate), ("post", cmd_post)):

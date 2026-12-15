@@ -241,6 +241,14 @@ carry no semicolons. YouTube titles: under 70 chars, ending `#shorts`.
 - One platform failing doesn't stop the others. Errors are saved on the queue
   item; `posts.json` records a post only if at least one platform worked.
 
+**The user's personal account** (2026-12-14): the script likes each new
+Short once `setup-youtube --app <app> --personal` has been run (one login per
+app, with that app's own Google client; `like --app <app> --days N` likes
+older ones). Meta has no API to like, repost or share as a personal account,
+and the user doesn't want to be an Instagram collaborator, so `run-due` and
+`post` end with a "Share from your personal account" list of Instagram and
+Facebook links for the user to tap. Don't automate those taps in a browser.
+
 Nothing posts by itself: a session has to run `run-due`. The scheduled task
 `social-posts-run-due` (daily at about 12:05 local, set up 2026-12-09) runs it
 for every set-up app, so the Mac must be awake and the app open (a missed run goes
