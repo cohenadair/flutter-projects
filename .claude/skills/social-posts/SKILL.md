@@ -137,7 +137,8 @@ Then run `check` — every platform should print OK.
      vertical masters are `Universal/*_9x16.mp4`, Spanish in `ES Videos/`).
      These are silent.
    - Activity Log: `~/Downloads/activity-log-videos/01 Creatives` (finished
-     ad videos and images; `02 Copy and briefs` has copy). Check that any claim
+     ad videos and images; `02 Copy and briefs` has copy) and `Content from
+     Cohen` (the user's own `.mov` reels). Check that any claim
      they make matches what's free vs Pro (lock screen timer and Excel export
      are Pro). Still cards show screenshots inside a phone frame (user,
      2026-12-14).
