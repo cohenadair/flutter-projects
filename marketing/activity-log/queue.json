@@ -16,7 +16,7 @@
       "posted": "2026-12-15T01:23:20+00:00"
     },
     {
-      "id": "2026-12-16-timer",
+      "id": "2026-12-16-time",
       "status": "pending",
       "due": "2026-12-16T12:00:00-05:00",
       "platforms": [
@@ -24,24 +24,24 @@
         "fb",
         "yt"
       ],
-      "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/activity-log/marketing/2026-12-16/timer-final.mp4",
-      "caption": "Forget to track your time? Tap once to start and once to stop. With Pro, your running timer stays on your iPhone lock screen.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
-      "yt_title": "One tap to start tracking your time #shorts",
-      "yt_description": "Forget to track your time? Tap once to start and once to stop. With Pro, your running timer stays on your iPhone lock screen.\n\nFree to start. Get it here: https://activitylog.ca/?src=yt_2026-12-16-timer\n\n#activitylogapp #timetracking #productivity #habits"
+      "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/activity-log/marketing/2026-12-16/time-final.mp4",
+      "caption": "Where did your day go? Tap once to start, tap again to stop, then see your hours in charts. With Pro, add a calendar and keep the timer running outside the app.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
+      "yt_title": "Where did your day go? #shorts",
+      "yt_description": "Where did your day go? Tap once to start, tap again to stop, then see your hours in charts. With Pro, add a calendar and keep the timer running outside the app.\n\nFree to start. Get it here: https://activitylog.ca/?src=yt_2026-12-16-time\n\n#activitylogapp #timetracking #productivity #habits"
     },
     {
-      "id": "2026-12-18-export",
-      "status": "pending",
+      "id": "2026-12-18-workout",
+      "status": "draft",
       "due": "2026-12-18T12:00:00-05:00",
       "platforms": [
         "ig",
         "fb",
         "yt"
       ],
-      "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/activity-log/marketing/2026-12-18/export-final.mp4",
-      "caption": "Need your hours in a spreadsheet? Activity Log records every session, and Pro exports them to Excel.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
-      "yt_title": "Export your tracked hours to Excel #shorts",
-      "yt_description": "Need your hours in a spreadsheet? Activity Log records every session, and Pro exports them to Excel.\n\nFree to start. Get it here: https://activitylog.ca/?src=yt_2026-12-18-export\n\n#activitylogapp #timetracking #productivity #habits"
+      "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/activity-log/marketing/2026-12-18/workout-final.mp4",
+      "caption": "Tracking a workout takes one tap. See your totals in the app. With Pro, the running timer shows on your lock screen.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
+      "yt_title": "Track a workout with one tap #shorts",
+      "yt_description": "Tracking a workout takes one tap. See your totals in the app. With Pro, the running timer shows on your lock screen.\n\nFree to start. Get it here: https://activitylog.ca/?src=yt_2026-12-18-workout\n\n#activitylogapp #timetracking #productivity #habits"
     }
   ]
 }
