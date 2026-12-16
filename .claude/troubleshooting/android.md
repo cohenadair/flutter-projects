@@ -86,3 +86,13 @@
 - **Fix:** for repros and verification, build debug APKs
   (`flutter build apk --debug`). Never copy release keystores into a
   worktree.
+
+### Store capture: `no response from the app for 10m`, then `Timed out waiting for Pixel_9_Pro to boot`
+
+- **Symptom:** `capture.py`/`bin/capture.dart` fails on android-phone with an empty
+  app log, then android-tablet never boots.
+- **Seen:** tapd, 2026-12-16, first run after wiping the AVD.
+- **Cause:** probably the tool loading a stale quick-boot snapshot (not confirmed).
+- **Fix:** boot it first with `emulator -avd Pixel_9_Pro -no-snapshot -cores 6
+  -memory 4096`, wait for `sys.boot_completed`, then run the capture, which
+  reuses the running emulator.
