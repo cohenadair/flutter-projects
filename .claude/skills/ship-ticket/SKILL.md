@@ -278,20 +278,5 @@ everything below for that PR only.
    squash merge doesn't show as merged). If it points anywhere else, leave
    it and say so. Remove any leftover worktree for the branch (Step 8).
    Don't update the monorepo root's submodule pointer.
-5. **Check off the item in the "Priority Order" doc, if one exists.** It's
-   a Markdown note in the user's Obsidian vault on iCloud Drive, e.g.
-   `Notes/Dev/Anglers' Log/Claude Code/PR Priority Checklist/Priority
-   Order.md`. Find every copy under the vault's `Dev` folder:
-   ```bash
-   find "$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes/Dev" \
-     -name "Priority Order.md"
-   ```
-   Look for the PR's URL in each one. If none has it, skip this step and
-   say so in one line. If the PR's line is a `- [ ]` task, change it to
-   `- [x]` and add sub-bullets in the note's existing style: `✅
-   **Verified <date>**` (where, the result in a sentence or two, and a
-   link to the report comment), then `✅ **Merged <date>** (<repo>
-   \`<short sha>\`)`. Skip the Verified line if one is already there.
-   Change nothing else in the note. If several lines match, ask which one.
-6. **Report:** the merge commit, the branch deleted, each repo pulled (or
-   why not), and whether the doc item was ticked.
+5. **Report:** the merge commit, the branch deleted, each repo pulled (or
+   why not).
