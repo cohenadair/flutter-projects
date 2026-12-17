@@ -227,6 +227,16 @@ When a wrapper or manager that exists in a downstream project (`pro-iq`,
   constants (`insetsDefault`, `paddingSmall`, `insetsHorizontalDefault`, etc.).
 - Default to `insetsDefault` when no specific size is required.
 - Never use raw `EdgeInsets.all(16)` or inline numeric spacing literals.
+- **Reuse the existing `insets*` constants before building an `EdgeInsets`.**
+  `dimen.dart` already has most combinations (`insetsHorizontalDefault`,
+  `insetsVerticalDefault`, `insetsHorizontalDefaultBottomDefault`,
+  `insetsLeftDefault`, `insetsTopSmall`, `insetsBottomTiny`, and so on).
+  Check the list there first. When no single constant fits, add constants
+  together (`insetsLeftDefault + insetsVerticalDefault`) instead of writing
+  `EdgeInsets.only(left: paddingDefault, ...)` or `EdgeInsets.symmetric(...)`.
+  Raw `paddingX` values are for non-inset uses (`SizedBox` gaps, `Positioned`
+  offsets, size math). Only add a new constant to `dimen.dart` when the same
+  combination is needed in several places.
 
 ## Typography & styling
 

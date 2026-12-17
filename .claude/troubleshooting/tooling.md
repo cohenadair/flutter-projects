@@ -66,8 +66,10 @@
 
 - **Symptom:** `protoc ... --dart_out` (e.g. `anglers-log/mobile/protobuf/gen.sh`)
   prints `Error: Error when reading '../../../../../.pub-cache/hosted/pub.dev/meta-<ver>/lib/meta.dart': No such file`
-  and `Plugin failed with status code 254`.
-- **Seen:** anglers-log #774, 2026-12-17.
+  and `Plugin failed with status code 254`. Same cause and fix when the
+  plugin instead fails with `The method 'DartFormatter' isn't defined` or
+  similar (stale plugin vs. current `dart_style`).
+- **Seen:** anglers-log #774, #205, 2026-12-17.
 - **Cause:** the `protoc_plugin` checkout in `~/Documents/sdks/protobuf.dart`
   has a stale `.dart_tool/package_config.json` pointing at pub-cache versions
   that are gone. Its pubspec uses `resolution: workspace`, so `dart pub get`
