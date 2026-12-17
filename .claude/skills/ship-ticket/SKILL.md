@@ -76,7 +76,18 @@ dependency_overrides:
     path: <relative path to ../adair-flutter-lib-issue-<n>>
 ```
 
+A `pubspec_overrides.yaml` replaces the app's own `dependency_overrides`
+instead of adding to them, so copy those entries into it too (anglers-log
+pins `timezone` and `watcher`); otherwise `flutter pub get` fails with a
+version-solving error. `pub get` also rewrites `pubspec.lock` to the
+override path. Restore it with `git checkout -- pubspec.lock` before Step 8.
+
 Never commit that file. Delete it before committing the app (Step 7).
+
+If the fix lands **only** in the lib, the app has no change and no app PR.
+Open the lib PR alone, title it `#<n>: ...`, and close the app's issue with
+`Closes <owner>/<repo>#<n>` in its body. Publish evidence to the lib repo's
+`pr-media` branch, since that's where the PR lives.
 
 ## Step 3 — Understand before changing
 
