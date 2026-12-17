@@ -17,17 +17,16 @@
     },
     {
       "id": "2026-12-16-time",
-      "status": "pending",
+      "status": "posted",
       "due": "2026-12-16T12:00:00-05:00",
       "platforms": [
-        "ig",
-        "fb",
-        "yt"
+        "ig"
       ],
       "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/activity-log/marketing/2026-12-16/time-final.mp4",
       "caption": "Where did your day go? Tap once to start, tap again to stop, then see your hours in charts. With Pro, add a calendar and keep the timer running outside the app.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
       "yt_title": "Where did your day go? #shorts",
-      "yt_description": "Where did your day go? Tap once to start, tap again to stop, then see your hours in charts. With Pro, add a calendar and keep the timer running outside the app.\n\nFree to start. Get it here: https://activitylog.ca/?src=yt_2026-12-16-time\n\n#activitylogapp #timetracking #productivity #habits"
+      "yt_description": "Where did your day go? Tap once to start, tap again to stop, then see your hours in charts. With Pro, add a calendar and keep the timer running outside the app.\n\nFree to start. Get it here: https://activitylog.ca/?src=yt_2026-12-16-time\n\n#activitylogapp #timetracking #productivity #habits",
+      "posted": "2026-12-16T18:16:42+00:00"
     },
     {
       "id": "2026-12-18-workout",
@@ -42,6 +41,48 @@
       "caption": "Tracking a workout takes one tap. See your totals in the app. With Pro, the running timer shows on your lock screen.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
       "yt_title": "Track a workout with one tap #shorts",
       "yt_description": "Tracking a workout takes one tap. See your totals in the app. With Pro, the running timer shows on your lock screen.\n\nFree to start. Get it here: https://activitylog.ca/?src=yt_2026-12-18-workout\n\n#activitylogapp #timetracking #productivity #habits"
+    },
+    {
+      "id": "2026-12-21-stats",
+      "status": "pending",
+      "due": "2026-12-21T12:00:00-05:00",
+      "platforms": [
+        "ig",
+        "fb",
+        "yt"
+      ],
+      "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/activity-log/marketing/2026-12-21/stats-final.mp4",
+      "caption": "How much time did you really spend on it? ⏱️\n\nActivity Log charts your sessions over time, with totals and averages for every activity.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
+      "yt_title": "How much time did you really spend? #shorts",
+      "yt_description": "Activity Log charts your sessions over time, with totals and averages for every activity.\n\nGet it here: https://activitylog.ca/?src=yt_2026-12-21-stats\n\n#activitylogapp #timetracking #productivity #habits"
+    },
+    {
+      "id": "2026-12-23-fullscreen",
+      "status": "pending",
+      "due": "2026-12-23T12:00:00-05:00",
+      "platforms": [
+        "ig",
+        "fb",
+        "yt"
+      ],
+      "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/activity-log/marketing/2026-12-23/fullscreen-final.mp4",
+      "caption": "One big timer, nothing else. ⏱️\n\nTap the full-screen icon on any activity to see only the running time.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
+      "yt_title": "One big timer, no distractions #shorts",
+      "yt_description": "Tap the full-screen icon on any activity to see only the running time.\n\nGet it here: https://activitylog.ca/?src=yt_2026-12-23-fullscreen\n\n#activitylogapp #timetracking #productivity #habits"
+    },
+    {
+      "id": "2026-12-25-export",
+      "status": "pending",
+      "due": "2026-12-25T12:00:00-05:00",
+      "platforms": [
+        "ig",
+        "fb",
+        "yt"
+      ],
+      "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/activity-log/marketing/2026-12-25/export-final.mp4",
+      "caption": "Want your sessions in a spreadsheet? 📊\n\nWith Pro, export your activity log to Excel and keep your data.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
+      "yt_title": "Take your sessions to Excel #shorts",
+      "yt_description": "With Pro, export your activity log to Excel and keep your data.\n\nGet it here: https://activitylog.ca/?src=yt_2026-12-25-export\n\n#activitylogapp #timetracking #productivity #habits"
     }
   ]
 }

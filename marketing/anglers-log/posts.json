@@ -276,6 +276,63 @@
             "analytics_averageViewDuration": 0,
             "analytics_averageViewPercentage": 0
           }
+        },
+        {
+          "at": "2026-12-17T13:09:55+00:00",
+          "ig": {
+            "views": 190,
+            "reach": 134,
+            "likes": 1,
+            "comments": 0,
+            "saved": 0,
+            "shares": 2,
+            "total_interactions": 3,
+            "ig_reels_avg_watch_time": 5335
+          },
+          "fb": {
+            "post_video_likes_by_reaction_type": {},
+            "post_video_avg_time_watched": 5672,
+            "post_video_social_actions": {},
+            "post_video_view_time": 28364,
+            "blue_reels_play_count": 5,
+            "fb_reels_total_plays": 5,
+            "fb_reels_replay_count": 0,
+            "post_video_retention_graph": {
+              "0": 1,
+              "1": 1,
+              "2": 1,
+              "3": 1,
+              "4": 1,
+              "5": 0.6667,
+              "6": 0.3333,
+              "7": 0.3333,
+              "8": 0.3333,
+              "9": 0.3333,
+              "10": 0.3333,
+              "11": 0.3333,
+              "12": 0.3333,
+              "13": 0.3333,
+              "14": 0.3333,
+              "15": 0.3333,
+              "16": 0.3333,
+              "17": 0.3333,
+              "18": 0.3333,
+              "19": 0.3333,
+              "20": 0
+            },
+            "post_video_followers": 0
+          },
+          "yt": {
+            "viewCount": 5,
+            "likeCount": 1,
+            "dislikeCount": 0,
+            "favoriteCount": 0,
+            "commentCount": 0,
+            "analytics_views": 5,
+            "analytics_estimatedMinutesWatched": 0,
+            "analytics_averageViewDuration": 20,
+            "analytics_averageViewPercentage": 113.89
+          }
         }
       ]
     },
@@ -397,6 +454,41 @@
             "analytics_averageViewDuration": 14,
             "analytics_averageViewPercentage": 76.72
           }
+        },
+        {
+          "at": "2026-12-17T13:09:58+00:00",
+          "ig": {
+            "views": 106,
+            "reach": 101,
+            "likes": 1,
+            "comments": 0,
+            "saved": 0,
+            "shares": 0,
+            "total_interactions": 3,
+            "ig_reels_avg_watch_time": 3166
+          },
+          "fb": {
+            "post_video_likes_by_reaction_type": {},
+            "post_video_avg_time_watched": 1065,
+            "post_video_social_actions": {},
+            "post_video_view_time": 3196,
+            "blue_reels_play_count": 3,
+            "fb_reels_total_plays": 3,
+            "fb_reels_replay_count": 0,
+            "post_video_retention_graph": {},
+            "post_video_followers": 0
+          },
+          "yt": {
+            "viewCount": 79,
+            "likeCount": 1,
+            "dislikeCount": 0,
+            "favoriteCount": 0,
+            "commentCount": 0,
+            "analytics_views": 79,
+            "analytics_estimatedMinutesWatched": 2,
+            "analytics_averageViewDuration": 13,
+            "analytics_averageViewPercentage": 70.49
+          }
         }
       ]
     },
@@ -447,6 +539,120 @@
           },
           "yt": {
             "viewCount": 57,
+            "likeCount": 0,
+            "dislikeCount": 0,
+            "favoriteCount": 0,
+            "commentCount": 0
+          }
+        },
+        {
+          "at": "2026-12-17T13:09:59+00:00",
+          "ig": {
+            "views": 94,
+            "reach": 63,
+            "likes": 1,
+            "comments": 0,
+            "saved": 0,
+            "shares": 0,
+            "total_interactions": 2,
+            "ig_reels_avg_watch_time": 4580
+          },
+          "fb": {
+            "post_video_likes_by_reaction_type": {
+              "REACTION_LIKE": 1
+            },
+            "post_video_avg_time_watched": 2679,
+            "post_video_social_actions": {},
+            "post_video_view_time": 26795,
+            "blue_reels_play_count": 10,
+            "fb_reels_total_plays": 11,
+            "fb_reels_replay_count": 1,
+            "post_video_retention_graph": {
+              "0": 1,
+              "1": 1,
+              "2": 1,
+              "3": 1,
+              "4": 1,
+              "5": 1,
+              "6": 0.5,
+              "7": 0.5,
+              "8": 0.5
+            },
+            "post_video_followers": 0
+          },
+          "yt": {
+            "viewCount": 75,
+            "likeCount": 0,
+            "dislikeCount": 0,
+            "favoriteCount": 0,
+            "commentCount": 0,
+            "analytics_views": 58,
+            "analytics_estimatedMinutesWatched": 1,
+            "analytics_averageViewDuration": 6,
+            "analytics_averageViewPercentage": 73.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-species-counter",
+      "posted": "2026-12-16T17:12:47+00:00",
+      "video": "/Users/cohen/Library/Mobile Documents/com~apple~CloudDocs/projects/anglers-log/marketing/2026-12-16/species-counter-final.mp4",
+      "caption": "How many did you catch today? Easy to lose count. 🐟\n\nThe species counter in Anglers' Log keeps a running tally with one tap per fish.\n\nFree to start on iPhone & Android → link in bio\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp",
+      "yt_title": "Stop losing count of your catches 🐟 #shorts",
+      "results": {
+        "ig": {
+          "media_id": "17898912156434482",
+          "url": "https://www.instagram.com/reel/DhBHEjgoVbJ/"
+        },
+        "fb": {
+          "video_id": "2143575710366512",
+          "url": "https://www.facebook.com/reel/2143575710366512/"
+        },
+        "yt": {
+          "video_id": "GwhVL8NI72o",
+          "url": "https://youtube.com/shorts/GwhVL8NI72o",
+          "privacy": "public"
+        }
+      },
+      "metrics": [
+        {
+          "at": "2026-12-17T13:10:01+00:00",
+          "ig": {
+            "views": 241,
+            "reach": 192,
+            "likes": 3,
+            "comments": 0,
+            "saved": 0,
+            "shares": 0,
+            "total_interactions": 4,
+            "ig_reels_avg_watch_time": 3043
+          },
+          "fb": {
+            "post_video_likes_by_reaction_type": {
+              "REACTION_LIKE": 1
+            },
+            "post_video_avg_time_watched": 5111,
+            "post_video_social_actions": {},
+            "post_video_view_time": 25556,
+            "blue_reels_play_count": 5,
+            "fb_reels_total_plays": 8,
+            "fb_reels_replay_count": 3,
+            "post_video_retention_graph": {
+              "0": 1,
+              "1": 1,
+              "2": 1,
+              "3": 1,
+              "4": 1,
+              "5": 1,
+              "6": 1,
+              "7": 1,
+              "8": 1
+            },
+            "post_video_followers": 0
+          },
+          "yt": {
+            "viewCount": 39,
             "likeCount": 0,
             "dislikeCount": 0,
             "favoriteCount": 0,

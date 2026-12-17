@@ -47,7 +47,7 @@
     },
     {
       "id": "2026-12-16-species-counter",
-      "status": "pending",
+      "status": "posted",
       "due": "2026-12-16T12:00:00-05:00",
       "platforms": [
         "ig",
@@ -57,7 +57,8 @@
       "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/anglers-log/marketing/2026-12-16/species-counter-final.mp4",
       "caption": "How many did you catch today? Easy to lose count. 🐟\n\nThe species counter in Anglers' Log keeps a running tally with one tap per fish.\n\nFree to start on iPhone & Android → link in bio\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp",
       "yt_title": "Stop losing count of your catches 🐟 #shorts",
-      "yt_description": "The species counter in Anglers' Log keeps a running tally with one tap per fish. Free to start on iPhone and Android.\n\nGet it here: https://anglerslog.ca/?src=yt_2026-12-16-species-counter\n\n#fishing #fishingtips #anglerslog #anglerslogapp"
+      "yt_description": "The species counter in Anglers' Log keeps a running tally with one tap per fish. Free to start on iPhone and Android.\n\nGet it here: https://anglerslog.ca/?src=yt_2026-12-16-species-counter\n\n#fishing #fishingtips #anglerslog #anglerslogapp",
+      "posted": "2026-12-16T17:12:47+00:00"
     },
     {
       "id": "2026-12-18-gps-trails",
@@ -72,6 +73,48 @@
       "caption": "Great day on the water, but which way did you go? 🗺️\n\nGPS trails in Anglers' Log record your route on the map, with your catches along it.\n\nFree to start on iPhone & Android → link in bio\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp",
       "yt_title": "Remember the path you fished 🗺️ #shorts",
       "yt_description": "GPS trails in Anglers' Log record your route on the map, with your catches along it. Free to start on iPhone and Android.\n\nGet it here: https://anglerslog.ca/?src=yt_2026-12-18-gps-trails\n\n#fishing #fishingtips #anglerslog #anglerslogapp"
+    },
+    {
+      "id": "2026-12-21-lure",
+      "status": "pending",
+      "due": "2026-12-21T12:00:00-05:00",
+      "platforms": [
+        "ig",
+        "fb",
+        "yt"
+      ],
+      "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/anglers-log/marketing/2026-12-21/lure-final.mp4",
+      "caption": "Remember which lure caught it? 🎣\n\nEvery catch in Anglers' Log saves the bait, the spot and the photo, so you can find what worked.\n\nFree to start on iPhone & Android → link in bio\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp",
+      "yt_title": "Remember which lure caught it 🎣 #shorts",
+      "yt_description": "Every catch in Anglers' Log saves the bait, the spot and the photo, so you can find what worked. Free to start on iPhone and Android.\n\nGet it here: https://anglerslog.ca/?src=yt_2026-12-21-lure\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp"
+    },
+    {
+      "id": "2026-12-23-calendar",
+      "status": "pending",
+      "due": "2026-12-23T12:00:00-05:00",
+      "platforms": [
+        "ig",
+        "fb",
+        "yt"
+      ],
+      "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/anglers-log/marketing/2026-12-23/calendar-final.mp4",
+      "caption": "Which days did you fish this month? 📅\n\nThe calendar in Anglers' Log shows every day you were out and what you caught.\n\nFree to start on iPhone & Android → link in bio\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp",
+      "yt_title": "See every day you fished 📅 #shorts",
+      "yt_description": "The calendar in Anglers' Log shows every day you were out and what you caught. Free to start on iPhone and Android.\n\nGet it here: https://anglerslog.ca/?src=yt_2026-12-23-calendar\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp"
+    },
+    {
+      "id": "2026-12-25-summary",
+      "status": "pending",
+      "due": "2026-12-25T12:00:00-05:00",
+      "platforms": [
+        "ig",
+        "fb",
+        "yt"
+      ],
+      "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/anglers-log/marketing/2026-12-25/summary-final.mp4",
+      "caption": "How many fish did you catch this season? 🐟\n\nThe catch summary in Anglers' Log adds it all up, with your best hours and months.\n\nFree to start on iPhone & Android → link in bio\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp",
+      "yt_title": "Know your catch totals 🐟 #shorts",
+      "yt_description": "The catch summary in Anglers' Log adds up your catches and shows your best hours and months. Free to start on iPhone and Android.\n\nGet it here: https://anglerslog.ca/?src=yt_2026-12-25-summary\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp"
     }
   ]
 }
