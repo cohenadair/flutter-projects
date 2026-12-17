@@ -155,6 +155,19 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
 
 ## Simulator
 
+### A system permission alert stays on screen and relaunching the app doesn't clear it
+
+- **Symptom:** after tapping something that requests location or photos,
+  the "Allow ... to use ..." alert stays up, even after `simctl privacy
+  <udid> grant ...` and `simctl terminate` / `launch`.
+- **Seen:** anglers-log, iOS 27.2 simulator, 2026-12-17.
+- **Cause:** the alert belongs to SpringBoard, not the app process.
+- **Fix:** grant the permission with `simctl privacy`, then
+  `xcrun simctl shutdown <udid>` and `boot` the same simulator (re-set
+  `simctl location` afterwards), and relaunch the app. The alert is gone and
+  the app keeps its data. Grant `location` and `photos` up front, after the
+  first install, to avoid it. A `flutter run` session is lost by the reboot.
+
 ### Simulator tool: a tap is reported as sent but nothing happens
 
 - **Symptom:** `Tapped at (x, y)` is returned, and the screenshot shows the

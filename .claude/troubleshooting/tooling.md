@@ -62,6 +62,24 @@
   commits not on `main`: `git rev-list --count main..<branch>`), use
   `git worktree remove --force <path>`, then `git worktree prune`.
 
+### `protoc-gen-dart` fails: `Error when reading '.../.pub-cache/.../meta-1.18.1/...'`
+
+- **Symptom:** `protoc ... --dart_out` (e.g. `anglers-log/mobile/protobuf/gen.sh`)
+  prints `Error: Error when reading '../../../../../.pub-cache/hosted/pub.dev/meta-<ver>/lib/meta.dart': No such file`
+  and `Plugin failed with status code 254`.
+- **Seen:** anglers-log #774, 2026-12-17.
+- **Cause:** the `protoc_plugin` checkout in `~/Documents/sdks/protobuf.dart`
+  has a stale `.dart_tool/package_config.json` pointing at pub-cache versions
+  that are gone. Its pubspec uses `resolution: workspace`, so `dart pub get`
+  fails inside it alone.
+- **Fix:** without touching the sdks checkout: copy `protobuf/` and
+  `protoc_plugin/` into the scratchpad, add a root `pubspec.yaml` (`name:
+  workspace`, `publish_to: none`, `environment: sdk: ^3.7.0`, `workspace:
+  [protobuf, protoc_plugin]`), `dart pub get`, then `dart compile exe
+  protoc_plugin/bin/protoc_plugin.dart -o protoc-gen-dart` and put that
+  directory first on `PATH` when running the `gen.sh` commands (run only the
+  `anglers_log.proto` line, then its `mv` and `sed`).
+
 ## Shell (zsh)
 
 ### `(eval):1: = not found` / `===== not found`
