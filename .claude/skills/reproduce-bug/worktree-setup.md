@@ -22,7 +22,9 @@ config the apps need, so prepare it before building:
    repro with debug builds (anglers-log and activity-log release builds
    fail without it).
 3. For Cloud Functions work, `npm ci` in the worktree's `functions/`.
-   `flutter pub get` in the worktree's app root. App dependencies on
+   `flutter pub get` in the worktree's app root. anglers-log and activity-log keep the app in `mobile/`, so run
+   it there (at the worktree root it fails with "Expected to find project
+   root"), and run `flutter test` there too. App dependencies on
    `adair-flutter-lib` are relative paths, and a sibling worktree resolves
    them to the main checkout's lib.
 4. anglers-log also depends on `../../screenshots/capture`, so a worktree
