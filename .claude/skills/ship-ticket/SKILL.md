@@ -82,6 +82,10 @@ pins `timezone` and `watcher`); otherwise `flutter pub get` fails with a
 version-solving error. `pub get` also rewrites `pubspec.lock` to the
 override path. Restore it with `git checkout -- pubspec.lock` before Step 8.
 
+A lib worktree needs its own `flutter pub get` before `dart format`. Without
+it the formatter uses a different style and rewrites ~30 unrelated files.
+Run `git status` after formatting, and discard changes you didn't make.
+
 Never commit that file. Delete it before committing the app (Step 7).
 
 If the fix lands **only** in the lib, the app has no change and no app PR.
