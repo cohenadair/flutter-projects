@@ -315,3 +315,16 @@
 - **Cause:** the iOS number pad and decimal pad have no minus key.
 - **Fix:** `TextInput.number` asks for the unsigned pad and adds a `±` button
   when `signed` is true. Use it rather than a signed keyboard type.
+
+### Temporary `verify_main.dart` fails with duplicate-library errors
+
+- **Symptom:** `flutter run -t verify_main.dart` fails with "Error when reading
+  'utils/string_utils.dart'" or "X is from 'package:mobile/...' vs 'lib/...'".
+- **Seen:** anglers-log, 2026-12-17.
+- **Cause:** the entry point was at the app root (`mobile/`) and imported
+  `lib/main.dart` or `package:mobile/main.dart`, so the app's libraries were
+  loaded under two different URIs.
+- **Fix:** put it in `mobile/lib/` and use `import 'main.dart' as app;`, clear
+  `.dart_tool/flutter_build`, and run with `-t lib/verify_main.dart`. On macOS,
+  `sed -i` needs `-i ''`; without it the edit silently fails.
+
