@@ -149,6 +149,29 @@
           }
         }
       ]
+    },
+    {
+      "id": "2026-12-18-workout",
+      "posted": "2026-12-18T17:13:38+00:00",
+      "video": "/Users/cohen/Library/Mobile Documents/com~apple~CloudDocs/projects/activity-log/marketing/2026-12-18/workout-final.mp4",
+      "caption": "Tracking a workout takes one tap. See your totals in the app. With Pro, the running timer shows on your lock screen.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
+      "yt_title": "Track a workout with one tap #shorts",
+      "results": {
+        "ig": {
+          "media_id": "18121666442020784",
+          "url": "https://www.instagram.com/reel/DhGQxSQBhcV/"
+        },
+        "fb": {
+          "video_id": "1429695292364423",
+          "url": "https://www.facebook.com/reel/1429695292364423/"
+        },
+        "yt": {
+          "video_id": "H-DLtcDJD3Y",
+          "url": "https://youtube.com/shorts/H-DLtcDJD3Y",
+          "privacy": "public"
+        }
+      },
+      "metrics": []
     }
   ]
 }

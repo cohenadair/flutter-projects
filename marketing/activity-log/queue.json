@@ -30,7 +30,7 @@
     },
     {
       "id": "2026-12-18-workout",
-      "status": "pending",
+      "status": "posted",
       "due": "2026-12-18T12:00:00-05:00",
       "platforms": [
         "ig",
@@ -40,7 +40,8 @@
       "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/activity-log/marketing/2026-12-18/workout-final.mp4",
       "caption": "Tracking a workout takes one tap. See your totals in the app. With Pro, the running timer shows on your lock screen.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
       "yt_title": "Track a workout with one tap #shorts",
-      "yt_description": "Tracking a workout takes one tap. See your totals in the app. With Pro, the running timer shows on your lock screen.\n\nFree to start. Get it here: https://activitylog.ca/?src=yt_2026-12-18-workout\n\n#activitylogapp #timetracking #productivity #habits"
+      "yt_description": "Tracking a workout takes one tap. See your totals in the app. With Pro, the running timer shows on your lock screen.\n\nFree to start. Get it here: https://activitylog.ca/?src=yt_2026-12-18-workout\n\n#activitylogapp #timetracking #productivity #habits",
+      "posted": "2026-12-18T17:13:38+00:00"
     },
     {
       "id": "2026-12-21-stats",
