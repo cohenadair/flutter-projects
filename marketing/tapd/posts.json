@@ -23,6 +23,18 @@
             "favoriteCount": 0,
             "commentCount": 0
           }
+        },
+        {
+          "at": "2026-12-17T13:10:02+00:00",
+          "yt": {}
+        },
+        {
+          "at": "2026-12-19T13:31:17+00:00",
+          "yt": {}
+        },
+        {
+          "at": "2026-12-20T18:10:03+00:00",
+          "yt": {}
         }
       ]
     },
@@ -39,7 +51,50 @@
           "privacy": "public"
         }
       },
-      "metrics": []
+      "metrics": [
+        {
+          "at": "2026-12-17T13:10:03+00:00",
+          "yt": {
+            "viewCount": 3,
+            "likeCount": 0,
+            "dislikeCount": 0,
+            "favoriteCount": 0,
+            "commentCount": 0,
+            "analytics_views": 1,
+            "analytics_estimatedMinutesWatched": 0,
+            "analytics_averageViewDuration": 4,
+            "analytics_averageViewPercentage": 14.400000000000002
+          }
+        },
+        {
+          "at": "2026-12-19T13:31:18+00:00",
+          "yt": {
+            "viewCount": 3,
+            "likeCount": 0,
+            "dislikeCount": 0,
+            "favoriteCount": 0,
+            "commentCount": 0,
+            "analytics_views": 1,
+            "analytics_estimatedMinutesWatched": 0,
+            "analytics_averageViewDuration": 4,
+            "analytics_averageViewPercentage": 14.400000000000002
+          }
+        },
+        {
+          "at": "2026-12-20T18:10:04+00:00",
+          "yt": {
+            "viewCount": 3,
+            "likeCount": 0,
+            "dislikeCount": 0,
+            "favoriteCount": 0,
+            "commentCount": 0,
+            "analytics_views": 1,
+            "analytics_estimatedMinutesWatched": 0,
+            "analytics_averageViewDuration": 4,
+            "analytics_averageViewPercentage": 14.400000000000002
+          }
+        }
+      ]
     }
   ]
 }
