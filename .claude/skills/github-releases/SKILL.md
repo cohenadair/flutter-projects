@@ -123,7 +123,10 @@ git -C <lib dir> log {project-slug}-v{prev-version}..HEAD --oneline --reverse
 ### Step 4 — Get the Flutter version
 
 ```bash
-flutter --version | head -1
+# Don't pipe into `head`: when Flutter prints its update banner, the closed
+# pipe crashes it with "Broken pipe, errno = 32".
+flutter --version > <scratchpad>/flutter-version.txt 2>&1
+grep -m1 '^Flutter ' <scratchpad>/flutter-version.txt
 # e.g. Flutter 3.41.6 • channel stable • ...
 ```
 
