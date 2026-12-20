@@ -346,6 +346,31 @@ so phones keep the playable demo. Activity Log's is
 `adair-flutter-lib/site/store-redirect.js`; each site's `firebase deploy`
 copies it into `public/`, so commit the copy with any change.
 
+## Layout (every post)
+
+The user's choices (2026-12-20) for **all** new social videos and images, for
+every app, not only release posts:
+
+- The space above the headline equals the space below the bottom text and is
+  generous (230 px of 1920): platforms crop the top and bottom.
+- A screenshot sits in a phone nearly the full width (900 of 1080) that runs
+  off the bottom with a long, gentle fade. Only the main content needs to show.
+- Screenshots come from the simulator in US English, with made-up data.
+  Anything resembling a real document says SAMPLE. Remove unrelated badges.
+- Every video ends on an end card with the App Store and Google Play badges,
+  decorations well clear of them.
+
+`scripts/release_video.py` has these measurements (`PAD`, `FADE`, the phone
+size). Videos already queued or approved stay as they are.
+
+**End cards** (2026-12-20):
+
+| App | State |
+|---|---|
+| Anglers' Log | Done and approved: iCloud `projects/anglers-log/marketing/end-card.png`. |
+| Activity Log | **May need regenerating:** check it with the user before the next post. |
+| Tapd | **Needs one.** Until then posts use the promo's last frame plus badges (Plan, step 2). |
+
 ## Release posts
 
 The formula for announcing a new version of any app (user's choices for
@@ -364,15 +389,9 @@ docstring has the format; keep the spec with the post's media):
    to show), and a label: "Available to Pro users" or "Available to all
    users". Present only what is new in this version, never an older feature
    (e.g. auto-fetch). Check in the code what's free vs Pro.
-3. **End card:** App Store and Google Play badges, with decorations well clear
-   of the badges. Anglers' Log and Activity Log have theirs in iCloud / their
-   past posts; make one for an app that has none.
+3. **End card:** see **Layout** below.
 
-- The space above the headline equals the space below the label and is
-  generous (230 px): platforms crop the top and bottom.
-- Screenshots come from the simulator in US English, with made-up data.
-  Anything resembling a real document says SAMPLE. Remove unrelated badges.
-- Show the user the silent video first and adjust, then record.
+Show the user the silent video first and adjust, then record.
 
 **Voiceover:** the user records it. Propose a script of this shape, for their
 approval: "Here's what's new in <App> version X.Y. Pro users can now <thing>,
