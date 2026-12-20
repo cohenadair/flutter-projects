@@ -13,6 +13,7 @@ their own voice (2026-12-20). Wait for it.
 | 1 | 2.8 – 5.3 s | Left your fishing license in your other jacket? |
 | 2 | 5.6 – 8.6 s | Anglers' Log Pro keeps photos of the front and back. |
 | 3 | 9.0 – 11.5 s | And your trips now have tide details. |
+| 4 | 13.3 – 14.8 s | Get started for free. |
 
 ## Build
 
