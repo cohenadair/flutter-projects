@@ -29,6 +29,7 @@ submitted for review. Everything goes through `store_release.py`
 | **Prepare** — "create the release but don't submit it" | `prepare` | App Store version in "Prepare for Submission"; Google Play **draft** production release. Nobody sees it. |
 | **Submit** — "submit the release" (default) | `submit` | Both sent for review. |
 | **Media** — "upload the new screenshots" | `media` | Media only (see Step 4 → Media mode). Nothing attached, nothing sent for review. |
+| **Promo** — "change the promotional text" | `promo` | App Store promotional text only, on any version, including one in review or live. No review needed; on a live version customers see it right away, so show the text and get a yes first. |
 
 `prepare` followed later by `submit` is a normal flow: `submit` picks up
 the prepared release and, without `--notes-file`, reuses its What's New.
@@ -41,7 +42,7 @@ so an explicit request to prepare is the go-ahead — show the plan and run
 it.
 
 ```bash
-python3 /Users/cohen/Documents/flutter-projects/.claude/skills/store-release/store_release.py <status|prepare|submit|media> <project> [flags]
+python3 /Users/cohen/Documents/flutter-projects/.claude/skills/store-release/store_release.py <status|prepare|submit|media|promo> <project> [flags]
 ```
 
 | Flag | Meaning |
@@ -49,6 +50,7 @@ python3 /Users/cohen/Documents/flutter-projects/.claude/skills/store-release/sto
 | `--platform ios\|android` | Repeatable. Default: both. |
 | `--version X.Y.Z` / `--build N` | Default: `pubspec.yaml`'s `X.Y.Z+N`. |
 | `--notes-file <path>` | What's New JSON (Step 3). Omit to keep the release's current text; `submit` then fails if any locale's text is empty. |
+| `--promo-file <path>` | App Store promotional text JSON (Step 3). Omit to keep the version's current text; `submit` then fails if any locale's is empty. |
 | `--media <zip-or-folder>` | Repeatable. Screenshots/previews to upload (Step 4). |
 | `--play-video-url <url>` | Google Play promo video (YouTube) for every listing locale (Step 4). |
 | `--play-send-for-review` | `media` only: commit the Play listing changes normally, sending them for review (Step 4 → Media mode). Only with the user's explicit OK. |
@@ -109,7 +111,7 @@ Check before going further:
 
 If the user only asked about a release's state, report this and stop.
 
-## Step 3 — Get the "What's New" text
+## Step 3 — Get the "What's New" and promotional text
 
 Both stores need it for every locale the listing has (`locales` in the
 status output). In Prepare mode it's optional — if the user doesn't have
@@ -143,6 +145,17 @@ English, so every language in `locales` needs real text — translate
 properly, as `public-release-notes` does. Limits: 4000 characters on the
 App Store, **500 on Google Play**; if the text is over 500, ask the user
 how to shorten it instead of trimming it yourself.
+
+### Promotional text (App Store)
+
+**Every App Store release sets it (user, 2026-12-20).** Always write it for
+`prepare` and `submit` and pass `--promo-file`, without waiting to be asked;
+new versions can start with it empty. It's the short paragraph above the
+description, at most **170 characters** per locale, in the same JSON shape
+as What's New (`{"en": …, "en-CA": …, "es": …}`). Say what's new in this
+version and what it does for the user, say when a feature needs Pro, and
+use no hype or claims the app can't back up. Show it with What's New in the
+Step 5 plan. Google Play has no equivalent.
 
 ## Step 4 — Media (only when asked)
 
@@ -287,7 +300,7 @@ happen, and the release settings that will apply:
   releases go live automatically unless managed publishing is on in the
   Play Console; the API can't see that setting, so mention it.
 
-Then the What's New text per locale (or "kept as is"), then, if media is
+Then the What's New and promotional text per locale (or "kept as is"), then, if media is
 being uploaded, which slots per store will be replaced (from
 `media_found` in a first run's output, or by listing the export's
 folders), what's ignored, and that Google Play media waits for `submit`.
@@ -298,14 +311,15 @@ go-ahead. For `prepare`, go straight on.
 ## Step 6 — Prepare or submit
 
 ```bash
-python3 .../store_release.py <prepare|submit> <project> [--notes-file <path>] [--media <zip>] [flags]
+python3 .../store_release.py <prepare|submit> <project> [--notes-file <path>] [--promo-file <path>] [--media <zip>] [flags]
 ```
 
 What it does, per target:
 
 - **App Store** — creates version `X.Y.Z` (or renames the one unreleased
   version if a different number is sitting in "Prepare for Submission"),
-  attaches the build, sets What's New on every locale, uploads media,
+  attaches the build, sets What's New and promotional text on every
+  locale, uploads media,
   applies release type / phased release, then (`submit` only) creates a
   review submission and submits it.
 - **Google Play** — puts the version code on the `production` track with
@@ -354,6 +368,8 @@ locales, shortened notes) without asking.
   placement is left in place.
 - `<slot> <locale>: N screenshots; … limit is M` → the export has too many
   files for that slot; nothing was uploaded. Ask the user which to drop.
+- `No --promo-file, and promotional text is empty for: …` → write it
+  (Step 3) and re-run.
 - `No --notes-file, and What's New is empty for: …` / `no prepared release
   notes to reuse` → `submit` needs text; go back to Step 3.
 - Google Play `changesNotSentForReview` → the app has changes that must be
@@ -370,7 +386,7 @@ A final table with every target's result, plus what happens next for each
 manually", "20% rollout"; for `prepare`, "ready — run submit when you
 are"). Mention any target that was skipped and why, the media slots
 replaced, and any ignored files or stale slots left alone. Then delete
-the notes temp file.
+the notes and promo temp files.
 
 ## Setup
 

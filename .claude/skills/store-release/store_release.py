@@ -75,6 +75,7 @@ PLAY_UPLOAD_API = (
 ASC_TOKEN_TTL_SECONDS = 19 * 60
 
 WHATS_NEW_LIMITS = {"app_store": 4000, "google_play": 500}
+PROMO_TEXT_LIMIT = 170  # App Store only.
 
 PROJECTS = {
     "anglers-log": {
@@ -393,7 +394,7 @@ def locale_lookup(mapping, locale):
     return value
 
 
-def notes_for_locales(notes, locales, store):
+def notes_for_locales(notes, locales, limit, label="What's New"):
     """Map each store locale to its text: exact, then language, then default."""
     resolved = {}
     missing = []
@@ -404,14 +405,14 @@ def notes_for_locales(notes, locales, store):
         if text is None:
             missing.append(locale)
             continue
-        if len(text) > WHATS_NEW_LIMITS[store]:
-            raise Stop("What's New for {} is {} characters; limit is {}".format(
-                locale, len(text), WHATS_NEW_LIMITS[store]))
+        if len(text) > limit:
+            raise Stop("{} for {} is {} characters; limit is {}".format(
+                label, locale, len(text), limit))
         resolved[locale] = text
     if missing:
         raise Stop(
-            "No What's New text for store locale(s): {}. Add them (or a "
-            "\"default\") to the notes file.".format(", ".join(missing))
+            "No {} text for store locale(s): {}. Add them (or a "
+            "\"default\") to the file.".format(label, ", ".join(missing))
         )
     return resolved
 
@@ -698,9 +699,48 @@ def asc_localizations(version_id, token):
         "/v1/appStoreVersions/{}/appStoreVersionLocalizations".format(
             version_id),
         token,
-        {"fields[appStoreVersionLocalizations]": "locale,whatsNew",
+        {"fields[appStoreVersionLocalizations]":
+             "locale,whatsNew,promotionalText",
          "limit": 200},
     )["data"]
+
+
+def asc_set_promo(localizations, promo, token):
+    """Set each localization's promotional text. Returns the locales."""
+    texts = notes_for_locales(
+        promo, [loc["attributes"]["locale"] for loc in localizations],
+        PROMO_TEXT_LIMIT, "Promotional text",
+    )
+    for loc in localizations:
+        api("PATCH",
+            ASC_API + "/v1/appStoreVersionLocalizations/" + loc["id"],
+            token, {
+                "data": {
+                    "type": "appStoreVersionLocalizations",
+                    "id": loc["id"],
+                    "attributes": {
+                        "promotionalText": texts[loc["attributes"]["locale"]],
+                    },
+                },
+            })
+    return sorted(texts)
+
+
+def asc_promo(target, token, promo):
+    """Set only the promotional text. Apple allows this in any state,
+    including in review and live, without a new submission."""
+    loaded = asc_load(target, token)
+    version = next(
+        (v for v in loaded["versions"] if v["version"] == target["version"]),
+        None,
+    )
+    if version is None:
+        raise Stop("Version {} isn't on App Store Connect".format(
+            target["version"]))
+    locales = asc_set_promo(
+        asc_localizations(version["id"], token), promo, token)
+    return {"result": "promo_updated", "state": version["state"],
+            "actions": ["set promotional text for " + ", ".join(locales)]}
 
 
 def asc_phased_release(version_id, token):
@@ -1161,7 +1201,7 @@ def asc_media(target, token, media):
             "media": media_report}
 
 
-def asc_submit(target, token, notes, media, args):
+def asc_submit(target, token, notes, promo, media, args):
     loaded = asc_load(target, token)
     app_id = loaded["app"]["id"]
     platform = loaded["asc_platform"]
@@ -1262,7 +1302,7 @@ def asc_submit(target, token, notes, media, args):
     if notes is not None:
         texts = notes_for_locales(
             notes, [loc["attributes"]["locale"] for loc in localizations],
-            "app_store",
+            WHATS_NEW_LIMITS["app_store"],
         )
         for loc in localizations:
             api("PATCH",
@@ -1287,6 +1327,22 @@ def asc_submit(target, token, notes, media, args):
                        ", ".join(missing))
         actions.append(
             "What's New left as is" + (
+                " (empty for {})".format(", ".join(missing))
+                if missing else ""))
+
+    if promo is not None:
+        actions.append("set promotional text for " + ", ".join(
+            asc_set_promo(localizations, promo, token)))
+    else:
+        missing = sorted(
+            loc["attributes"]["locale"] for loc in localizations
+            if not (loc["attributes"].get("promotionalText") or "").strip()
+        )
+        if missing and args.command == "submit":
+            raise Stop("No --promo-file, and promotional text is empty for: " +
+                       ", ".join(missing))
+        actions.append(
+            "promotional text left as is" + (
                 " (empty for {})".format(", ".join(missing))
                 if missing else ""))
 
@@ -1614,7 +1670,7 @@ def play_submit(target, token, notes, media, args):
         if notes is not None:
             texts = notes_for_locales(
                 notes, sorted(listing["language"] for listing in listings),
-                "google_play")
+                WHATS_NEW_LIMITS["google_play"])
             release["releaseNotes"] = [
                 {"language": locale, "text": text}
                 for locale, text in sorted(texts.items())
@@ -1683,8 +1739,11 @@ def play_submit(target, token, notes, media, args):
 
 # ── Entry point ──────────────────────────────────────────────────────────────
 
-def run_target(target, args, notes, media, config):
+def run_target(target, args, notes, promo, media, config):
     if target["platform"] == "android":
+        if args.command == "promo":
+            return {"result": "skipped",
+                    "actions": ["Google Play has no promotional text"]}
         key_path = target["credentials"]["google_play_json_key"]
         if not key_path or key_path == "TODO":
             raise Stop("GOOGLE_PLAY_JSON_KEY isn't set in "
@@ -1709,13 +1768,16 @@ def run_target(target, args, notes, media, config):
         if media is None:
             return {"result": "skipped", "actions": ["no --media"]}
         return asc_media(target, token, media)
-    return asc_submit(target, token, notes, media, args)
+    if args.command == "promo":
+        return asc_promo(target, token, promo)
+    return asc_submit(target, token, notes, promo, media, args)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument(
-        "command", choices=["status", "prepare", "submit", "media"])
+        "command",
+        choices=["status", "prepare", "submit", "media", "promo"])
     parser.add_argument("project", choices=sorted(PROJECTS))
     parser.add_argument(
         "--platform", action="append", default=[],
@@ -1730,6 +1792,12 @@ def main():
         "--notes-file",
         help="JSON object of locale → What's New text. If omitted, the "
              "release's current text is kept (submit fails if it's empty).",
+    )
+    parser.add_argument(
+        "--promo-file",
+        help="App Store: JSON object of locale → promotional text. If "
+             "omitted, the version's current text is kept (submit fails if "
+             "it's empty).",
     )
     parser.add_argument(
         "--media", action="append", default=[],
@@ -1771,12 +1839,17 @@ def main():
     if not 0 < args.rollout_fraction <= 1:
         parser.error("--rollout-fraction must be in (0, 1]")
     if args.command == "status" and (
-            args.notes_file or args.media or args.play_video_url):
-        parser.error("status doesn't take --notes-file, --media, or "
-                     "--play-video-url")
+            args.notes_file or args.promo_file or args.media
+            or args.play_video_url):
+        parser.error("status doesn't take --notes-file, --promo-file, "
+                     "--media, or --play-video-url")
+    if args.command == "promo" and (
+            not args.promo_file or args.notes_file or args.media
+            or args.play_video_url):
+        parser.error("promo takes --promo-file and no notes or media")
     if args.command == "media":
-        if args.notes_file:
-            parser.error("media doesn't take --notes-file")
+        if args.notes_file or args.promo_file:
+            parser.error("media doesn't take --notes-file or --promo-file")
         if not args.media and not args.play_video_url:
             parser.error("media needs --media and/or --play-video-url")
     elif args.play_send_for_review:
@@ -1791,6 +1864,7 @@ def run(args, scratch):
               "targets": [], "error": None}
     try:
         notes = load_notes(args.notes_file)
+        promo = load_notes(args.promo_file)
         media = load_media(args.media, scratch) if args.media else None
         result["media_found"] = media_summary(media)
         targets, pubspec = resolve_targets(args)
@@ -1820,7 +1894,7 @@ def run(args, scratch):
             "error": None,
         }
         try:
-            entry.update(run_target(target, args, notes, media, config))
+            entry.update(run_target(target, args, notes, promo, media, config))
         except (Stop, ApiError, OSError, ValueError, KeyError,
                 subprocess.CalledProcessError) as e:
             entry["error"] = str(e) or type(e).__name__
