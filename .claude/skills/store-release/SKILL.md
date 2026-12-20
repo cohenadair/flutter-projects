@@ -85,11 +85,13 @@ Read-only (on Google Play it opens an edit and discards it). Per target:
 - **App Store** — `build` (`null` = not uploaded; `processingState` must be
   `VALID`), `versions` (newest first, with state and attached build),
   `live_version`, `live_release_type`, `live_was_phased`,
-  `open_review_submissions`, `locales`, and `media` (screenshot/preview
+  `open_review_submissions`, `locales`, `listing` (description, keywords,
+  and promotional text per locale), and `media` (screenshot/preview
   counts per locale and display type, plus each placed banner's file
   name, for `media.of_version`).
 - **Google Play** — `build_found_in` (track → release status for this
-  version code), `tracks`, `locales`, and `media` (image counts per locale
+  version code), `tracks`, `locales`, `listing` (title, short and full
+  description per locale), and `media` (image counts per locale
   and image type, plus the promo `video` URL). A production release shows
   `completed` as soon as it's committed: the API can't tell "in review"
   from "live", so when reporting say the Play Console's Publishing
@@ -110,6 +112,41 @@ Check before going further:
   flag it and ask before continuing.
 
 If the user only asked about a release's state, report this and stop.
+
+## Step 2b — Review the store assets (`prepare` and `submit`)
+
+**Every release gets this (user, 2026-12-20):** before anything is created
+or submitted, say whether the new features make any store asset stale or
+incomplete, so the user can fix it first.
+
+1. **What's new.** Read the changes since the live version:
+   `git -C <project> log v<live_version>..HEAD --oneline`, plus the same
+   range in `adair-flutter-lib` for user-visible changes. If the tag is
+   missing, ask what's in the release. Ignore anything users can't see.
+2. **What's in the stores now.**
+   - Text: `listing` from `status`, both stores. App name and App Store
+     subtitle aren't in it; read them with the script's `api()`
+     (`appInfos` → `appInfoLocalizations`) if a change could affect them.
+   - Screenshots and banners: the captions and slide order in
+     `<project>/screenshots/assets/app-store-screenshots.json`, and look at
+     the raw captures in `assets/screenshots/`. Compare them with the
+     changes: a shown screen that looks different now is stale. The counts
+     in `media` show what's uploaded, not what it looks like, so say so if
+     the repo's captures may be newer than the stores'.
+   - Videos: App Store previews (`media`) and the Play `video` URL. Ask
+     what they show if you can't tell.
+3. **Report** one table: asset, store, change (**update**, **add**, or
+   **remove**), the feature behind it, and suggested text or screen. Cover
+   description, keywords, subtitle, screenshots, captions, previews/video,
+   banners, and the feature graphic. Recommend only what a customer would
+   miss or be misled by; most bug-fix releases need nothing, and "No store
+   asset changes needed" in one line is then the whole report.
+4. **Wait** for the user's answer if anything is listed, before Step 6,
+   including for `prepare`. They can update first or release as is. Don't
+   edit, capture, or upload anything here: screenshots go through
+   `capture-store-screenshots` and `app-store-screenshots`, uploads through
+   Step 4, and description or keyword changes are made by the user in the
+   consoles (this script can't write them).
 
 ## Step 3 — Get the "What's New" and promotional text
 
@@ -305,8 +342,11 @@ being uploaded, which slots per store will be replaced (from
 `media_found` in a first run's output, or by listing the export's
 folders), what's ignored, and that Google Play media waits for `submit`.
 
+Include the Step 2b result, even when it's "no changes needed".
+
 For `submit`, ask for confirmation. Don't run it on an earlier or general
-go-ahead. For `prepare`, go straight on.
+go-ahead. For `prepare`, go straight on unless Step 2b listed changes the
+user hasn't answered.
 
 ## Step 6 — Prepare or submit
 

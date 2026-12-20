@@ -700,7 +700,7 @@ def asc_localizations(version_id, token):
             version_id),
         token,
         {"fields[appStoreVersionLocalizations]":
-             "locale,whatsNew,promotionalText",
+             "locale,whatsNew,promotionalText,description,keywords",
          "limit": 200},
     )["data"]
 
@@ -1144,12 +1144,19 @@ def asc_status(target, token):
         live or (loaded["versions"][0] if loaded["versions"] else None),
     )
     locales = []
+    listing = None
     media = None
     if locales_from is not None:
+        localizations = asc_localizations(locales_from["id"], token)
         locales = sorted(
-            loc["attributes"]["locale"]
-            for loc in asc_localizations(locales_from["id"], token)
-        )
+            loc["attributes"]["locale"] for loc in localizations)
+        listing = {
+            loc["attributes"]["locale"]: {
+                key: loc["attributes"].get(key)
+                for key in ("description", "keywords", "promotionalText")
+            }
+            for loc in localizations
+        }
         media = {
             "of_version": locales_from["version"],
             "by_locale": asc_media_overview(locales_from["id"], token),
@@ -1164,6 +1171,7 @@ def asc_status(target, token):
         else asc_phased_release(live["id"], token) is not None,
         "open_review_submissions": loaded["open_submissions"],
         "locales": locales,
+        "listing": listing,
         "media": media,
     }
 
@@ -1548,6 +1556,14 @@ def play_status(target, token):
             "build_found_in": play_find(tracks, target["build"]),
             "tracks": play_tracks_summary(tracks),
             "locales": sorted(listing["language"] for listing in listings),
+            "listing": {
+                listing["language"]: {
+                    key: listing.get(key)
+                    for key in ("title", "shortDescription",
+                                "fullDescription")
+                }
+                for listing in listings
+            },
             "media": {
                 listing["language"]: dict(
                     {
