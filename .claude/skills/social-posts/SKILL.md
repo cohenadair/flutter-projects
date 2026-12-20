@@ -24,6 +24,8 @@ python3 .claude/skills/social-posts/scripts/social.py <command> --app anglers-lo
 `add-music`, `voiceover` and `captions` only edit video and need no `--app`.
 `inbox` takes it optionally (default: every app).
 
+Announcing a new app version? Follow **Release posts**.
+
 A post goes: **plan** it, **make** the video, **queue** it as a draft, get
 the user's **approval**, **post**, then **analyse**.
 
@@ -38,6 +40,7 @@ queue) and **on-screen captions** (burned into the video).
 | `marketing/<app>/voiceover-<slug>.md` | A video's script and build settings. Committed. |
 | `marketing/<app>/captions-<slug>.json` | Its on-screen captions. Committed. |
 | iCloud `projects/<app>/marketing/yyyy-mm-dd/` | The post's media, by due date. Never in the repo. |
+| [`scripts/release_video.py`](scripts/release_video.py) | Intro, feature slides and end card for a release post. |
 | [`scripts/transcribe.swift`](scripts/transcribe.swift), [`scripts/captions.swift`](scripts/captions.swift) | Word timings; caption images. |
 | iCloud `projects/keys/meta-page-token-<app>-social-posts-skill.json` | Facebook Page token (also used for Instagram). Never in the repo. |
 | iCloud `projects/keys/google-oauth-client-<app>-social-posts-skill.json` | Google OAuth Desktop client. |
@@ -170,11 +173,8 @@ social use; on Pixabay, avoid tracks labeled Content ID.
 
 **Voiceover** (use this instead of `add-music`, not after it):
 
-The user's cloned voice is the default (2026-12-20): generate it with the
-`voiceover` skill, one file per script line, trim the silence, transcribe each
-line to catch stray words, join them with 0.5 s gaps, and lengthen slides to
-fit rather than speeding up the voice. Then continue from step 5. The
-recording steps 1-4 are only for when the user records themselves.
+The user records their own voice (steps below). The cloned voice from the
+`voiceover` skill was rejected for a post (2026-12-20); use it only if asked.
 
 1. The user records 2-3 takes in Voice Memos (`raw.m4a`) on the iPhone's own
    mic with Control Center > Mic Mode > Voice Isolation (AirPods recordings
@@ -345,6 +345,53 @@ so phones keep the playable demo. Activity Log's is
 `activitylog.ca/?src=<where>` (plain links don't redirect). All three sites use
 `adair-flutter-lib/site/store-redirect.js`; each site's `firebase deploy`
 copies it into `public/`, so commit the copy with any change.
+
+## Release posts
+
+The formula for announcing a new version of any app (user's choices for
+Anglers' Log 2.9.0, 2026-12-20). Follow it without re-asking; only the content
+changes per release. A request to change one post doesn't change the formula
+unless the user says so.
+
+**Video**, 1080x1920, about 13 s, built by
+[`scripts/release_video.py`](scripts/release_video.py) from a JSON spec (its
+docstring has the format; keep the spec with the post's media):
+
+1. **Intro card:** app icon, app name, a small muted "New in", then `vX.Y.Z`
+   very large (lowercase v, no space). No feature list; the slides show them.
+2. **One slide per new feature:** a two-line headline, a phone nearly the full
+   width that fades out gently before the bottom (only the main content needs
+   to show), and a label: "Available to Pro users" or "Available to all
+   users". Present only what is new in this version, never an older feature
+   (e.g. auto-fetch). Check in the code what's free vs Pro.
+3. **End card:** App Store and Google Play badges, with decorations well clear
+   of the badges. Anglers' Log and Activity Log have theirs in iCloud / their
+   past posts; make one for an app that has none.
+
+- The space above the headline equals the space below the label and is
+  generous (230 px): platforms crop the top and bottom.
+- Screenshots come from the simulator in US English, with made-up data.
+  Anything resembling a real document says SAMPLE. Remove unrelated badges.
+- Show the user the silent video first and adjust, then record.
+
+**Voiceover:** the user records it. Propose a script of this shape, for their
+approval: "Here's what's new in <App> version X.Y. Pro users can now <thing>,
+and all users can <thing>. Get started for free." Give it as plain text to
+read. Use the cleanest take (transcribe all of them), and fit the slide
+`seconds` to their pace rather than speeding up the voice. Then music and
+on-screen captions (US spelling), with `CAPTION_CENTER` set to 0.815 (the
+default covers the app content):
+
+```bash
+python3 -c "import sys; sys.path.insert(0,'.claude/skills/social-posts/scripts'); import social; social.CAPTION_CENTER=0.815; sys.argv[0]='social.py'; sys.exit(social.main())" captions --video <in> --captions <json> --out <slug>-final.mp4
+```
+
+**Post text:** a question hook naming the problem, what the main feature does
+and who gets it ("Anglers' Log Pro now ..."), then "Also new in this update
+for all users: <thing>.", the free-to-start link line and hashtags.
+
+**Timing:** queue for the day the user picks (noon) as a `draft`. Ask for
+approval only once **both** stores have approved the version.
 
 ## Troubleshooting
 
