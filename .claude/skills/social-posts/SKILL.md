@@ -203,6 +203,11 @@ social use; on Pixabay, avoid tracks labeled Content ID.
 7. Record the take, `--line` and music settings in `voiceover-<slug>.md`, and
    send the user the final video.
 
+**Anglers' Log end card** (user, 2026-12-20): use iCloud
+`projects/anglers-log/marketing/end-card.png` (1080x1920, with both store
+badges like Activity Log's). Cross-fade into it (0.5 s). Don't reuse the
+older card in the ad videos, which only names the stores in text.
+
 **Store badges on an end card:** render the App Store SVG sharply with
 `magick -background none -density 1500 app-store.svg -resize 1600x out.png`
 (`sips` rasterizes it small, so it looks blurry once scaled up).
