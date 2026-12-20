@@ -141,7 +141,16 @@ incomplete, so the user can fix it first.
    banners, and the feature graphic. Recommend only what a customer would
    miss or be misled by; most bug-fix releases need nothing, and "No store
    asset changes needed" in one line is then the whole report.
-4. **Wait** for the user's answer if anything is listed, before Step 6,
+4. **Outside the stores** (checklist from anglers-log#731):
+   - **Website** (`<project>/web`, Firebase Hosting): features or screenshots
+     that need updating.
+   - **Privacy policy** (`<project>/web/public/privacy/`): new data collected
+     or shared, and a new feature that needs a network connection goes in the
+     policy's list of them.
+   - **New app language:** the store listings and in-app purchase /
+     subscription names need it in both App Store Connect and Play Console.
+     The user adds these in the consoles.
+5. **Wait** for the user's answer if anything is listed, before Step 6,
    including for `prepare`. They can update first or release as is. Don't
    edit, capture, or upload anything here: screenshots go through
    `capture-store-screenshots` and `app-store-screenshots`, uploads through
@@ -424,7 +433,11 @@ locales, shortened notes) without asking.
 A final table with every target's result, plus what happens next for each
 (e.g. "releases automatically once approved", "waits for you to release
 manually", "20% rollout"; for `prepare`, "ready — run submit when you
-are"). Mention any target that was skipped and why, the media slots
+are"). After a `submit`, list what's left once the release is live: publish
+website changes, social post (`social-posts` → Release posts), poll update
+(anglers-log), GitHub release (`github-releases`), and, for a new language,
+check that the store listings and subscriptions display in it on both
+stores. Mention any target that was skipped and why, the media slots
 replaced, and any ignored files or stale slots left alone. Then delete
 the notes and promo temp files.
 
