@@ -136,15 +136,11 @@ Then run `check` — every platform should print OK.
 1. Read `queue.json` and `posts.json` so nothing repeats too soon, and run
    Analyse mode to favor what worked.
 2. Pick the source video:
-   - The app's media library (Anglers' Log: `~/Downloads/anglers-log-videos`;
-     vertical masters are `Universal/*_9x16.mp4`, Spanish in `ES Videos/`).
-     These are silent.
-   - Activity Log: `~/Downloads/activity-log-videos/01 Creatives` (finished
-     ad videos and images; `02 Copy and briefs` has copy) and `Content from
-     Cohen` (the user's own `.mov` reels). Check that any claim
-     they make matches what's free vs Pro (lock screen timer and Excel export
-     are Pro). Still cards show screenshots inside a phone frame (user,
-     2026-12-14).
+   - Anglers' Log and Activity Log: the store screenshots in
+     `<app>/screenshots/assets/screenshots/`, or new simulator captures. Check
+     that any claim matches what's free vs Pro (Activity Log: lock screen
+     timer, calendar and Excel export are Pro). Still cards show screenshots
+     inside a phone frame (user, 2026-12-14).
    - Tapd: cut single target-set segments (with their game audio) from iCloud
      `projects/tapd/marketing/store-videos/tapd-promo.mp4`, draw a new headline
      over its top caption (top 285 px) and cross-fade (0.5 s, picture and sound)
@@ -211,8 +207,7 @@ The user records their own voice (steps below). The cloned voice from the
 
 **Anglers' Log end card** (user, 2026-12-20): use iCloud
 `projects/anglers-log/marketing/end-card.png` (1080x1920, with both store
-badges like Activity Log's). Cross-fade into it (0.5 s). Don't reuse the
-older card in the ad videos, which only names the stores in text.
+badges like Activity Log's). Cross-fade into it (0.5 s).
 
 **Store badges on an end card:** render the App Store SVG sharply with
 `magick -background none -density 1500 app-store.svg -resize 1600x out.png`
@@ -368,7 +363,7 @@ size). Videos already queued or approved stay as they are.
 | App | State |
 |---|---|
 | Anglers' Log | Done and approved: iCloud `projects/anglers-log/marketing/end-card.png`. |
-| Activity Log | **May need regenerating:** check it with the user before the next post. |
+| Activity Log | iCloud `projects/activity-log/marketing/end-card.png`, content centered vertically (user, 2026-12-20). |
 | Tapd | **Needs one.** Until then posts use the promo's last frame plus badges (Plan, step 2). |
 
 ## Release posts
@@ -424,3 +419,9 @@ Add entries here (or in `.claude/troubleshooting/`) as they come up.
   "Choose an account or brand account" step: pick the app there, not the
   personal name. Then remove the wrong grant at
   myaccount.google.com/permissions.
+- **Instagram upload fails with HTTP 400 `ProcessingFailedError`** (twice in a
+  row, 2026-12-16): re-encoding the video fixed it (`libx264 -profile:v high
+  -level:v 4.0 -crf 18`, bt709 tags, `-movflags +faststart`, AAC 128k). Which
+  setting mattered is unknown. Ask the user before replacing an approved video.
+  After an Instagram-only retry, `posts.json` gets a second entry with the same
+  `id`: merge its `ig` result into the first and drop the `errors`.
