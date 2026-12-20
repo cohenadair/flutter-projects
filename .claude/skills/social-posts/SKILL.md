@@ -170,6 +170,12 @@ social use; on Pixabay, avoid tracks labeled Content ID.
 
 **Voiceover** (use this instead of `add-music`, not after it):
 
+The user's cloned voice is the default (2026-12-20): generate it with the
+`voiceover` skill, one file per script line, trim the silence, transcribe each
+line to catch stray words, join them with 0.5 s gaps, and lengthen slides to
+fit rather than speeding up the voice. Then continue from step 5. The
+recording steps 1-4 are only for when the user records themselves.
+
 1. The user records 2-3 takes in Voice Memos (`raw.m4a`) on the iPhone's own
    mic with Control Center > Mic Mode > Voice Isolation (AirPods recordings
    were noisy). That is clean enough to skip enhancing: convert it with
