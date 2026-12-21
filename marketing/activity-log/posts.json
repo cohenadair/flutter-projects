@@ -495,6 +495,29 @@
           }
         }
       ]
+    },
+    {
+      "id": "2026-12-21-stats",
+      "posted": "2026-12-21T17:14:17+00:00",
+      "video": "/Users/cohen/Library/Mobile Documents/com~apple~CloudDocs/projects/activity-log/marketing/2026-12-21/stats-final.mp4",
+      "caption": "How much time did you really spend on it? ⏱️\n\nActivity Log charts your sessions over time, with totals and averages for every activity.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
+      "yt_title": "How much time did you really spend? #shorts",
+      "results": {
+        "fb": {
+          "video_id": "1166519269429206",
+          "url": "https://www.facebook.com/reel/1166519269429206/"
+        },
+        "yt": {
+          "video_id": "rv4p1ZMciqw",
+          "url": "https://youtube.com/shorts/rv4p1ZMciqw",
+          "privacy": "public"
+        },
+        "ig": {
+          "media_id": "18079803791769187",
+          "url": "https://www.instagram.com/reel/DhOSM-bpC8E/"
+        }
+      },
+      "metrics": []
     }
   ]
 }

@@ -86,6 +86,7 @@ REEL_MAX_SECONDS = 15 * 60
 SHORT_MAX_SECONDS = 3 * 60
 
 POLL_SECONDS = 5
+IG_UPLOAD_RETRY_WAITS = (30, 60, 120)  # seconds
 POLL_TIMEOUT_SECONDS = 15 * 60
 
 
@@ -222,14 +223,31 @@ def rupload(url, token, video):
     return body
 
 
+def upload_instagram_reel(ig, token, video, caption):
+    """Creates a container and uploads the video into it. Returns its ID.
+
+    Meta's upload server sometimes refuses a good video (ProcessingFailedError),
+    so that error is retried with a new container. Nothing is published yet, so
+    a retry can't post twice.
+    """
+    for wait in IG_UPLOAD_RETRY_WAITS + (None,):
+        container = graph("POST", "/%s/media" % ig, token,
+                          media_type="REELS", upload_type="resumable",
+                          caption=caption, share_to_feed="true")
+        try:
+            rupload(container["uri"], token, video)
+            return container["id"]
+        except ApiError as e:
+            if wait is None or "ProcessingFailedError" not in str(e):
+                raise
+            print("  upload refused, retrying in %ss" % wait, flush=True)
+            time.sleep(wait)
+
+
 def post_instagram_reel(cfg, keys, video, caption):
     token = keys["page_token"]
     ig = cfg["ig_user_id"]
-    container = graph("POST", "/%s/media" % ig, token,
-                      media_type="REELS", upload_type="resumable",
-                      caption=caption, share_to_feed="true")
-    container_id = container["id"]
-    rupload(container["uri"], token, video)
+    container_id = upload_instagram_reel(ig, token, video, caption)
 
     deadline = time.time() + POLL_TIMEOUT_SECONDS
     while True:

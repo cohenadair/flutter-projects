@@ -248,6 +248,9 @@ carry no semicolons. YouTube titles: under 70 chars, ending `#shorts`.
   then set it back to `pending` with the user's OK. Otherwise it double posts.
 - `post --video … --caption … --yt-title …` posts one video now, outside the
   queue. Only on the user's explicit request.
+- Give `run-due` a long timeout (10 minutes) or run it in the background:
+  Instagram upload retries can add 3.5 minutes per post, and a killed run
+  leaves the item `posting`.
 - One platform failing doesn't stop the others. Errors are saved on the queue
   item; `posts.json` records a post only if at least one platform worked.
 
@@ -419,9 +422,12 @@ Add entries here (or in `.claude/troubleshooting/`) as they come up.
   "Choose an account or brand account" step: pick the app there, not the
   personal name. Then remove the wrong grant at
   myaccount.google.com/permissions.
-- **Instagram upload fails with HTTP 400 `ProcessingFailedError`** (twice in a
-  row, 2026-12-16): re-encoding the video fixed it (`libx264 -profile:v high
-  -level:v 4.0 -crf 18`, bt709 tags, `-movflags +faststart`, AAC 128k). Which
-  setting mattered is unknown. Ask the user before replacing an approved video.
-  After an Instagram-only retry, `posts.json` gets a second entry with the same
-  `id`: merge its `ig` result into the first and drop the `errors`.
+- **Instagram upload fails with HTTP 400 `ProcessingFailedError`**: it is
+  intermittent, not the video (2026-12-21: the same request failed, then
+  succeeded minutes later, after 6 failed posts). The script retries the
+  upload itself after 30, 60 and 120 s (user, 2026-12-21). If it still fails,
+  retry later (the user's OK) with `platforms` set to `ig` only; a failure here publishes nothing. Don't
+  re-encode. To test without publishing, create a resumable container, upload,
+  and skip `media_publish`. After an Instagram-only retry, `posts.json` gets a
+  second entry with the same `id`: merge its `ig` result into the first and
+  drop the `errors`.
