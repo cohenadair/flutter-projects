@@ -32,7 +32,7 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
 - **Fix:** make sure nothing else is building the project, then
   `rm -rf <flutter dir>/build/ios/SourcePackages` (or `build/macos/...`)
   and rebuild. Don't clear a healthy cache pre-emptively.
-- **Related:** `build-and-upload-release` Step 7 and Step 9.
+- **Related:** `build-and-upload-release` Step 8 and Step 10.
 
 ### `/FirebaseCrashlytics/upload-symbols: No such file` after removing CocoaPods
 

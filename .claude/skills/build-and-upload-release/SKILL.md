@@ -82,13 +82,13 @@ Narrow the scope only when:
   pass those platform tokens (`ios`/`macos`/`android`) through.
 - The user names specific pro-iq tenants ("just pro-iq, not
   hill-method-coaching") → pass `--tenant=<id>` (repeatable).
-- **This is a retry of a previous failed run** — see Step 9. Scope to
+- **This is a retry of a previous failed run** — see Step 10. Scope to
   exactly the tenant/platform combinations that failed; don't rebuild ones
   that already succeeded.
 
 ## Step 4 — Pull the latest default branch
 
-**Skip this on retries** (Step 9). A retry must build the same code as the
+**Skip this on retries** (Step 10). A retry must build the same code as the
 original run's other platforms, which share its build number.
 
 The build compiles whatever is checked out locally. Merged PRs that haven't
@@ -126,7 +126,7 @@ Run steps 1–3 for each repo.
 3. **If the pull fails, stop and ask.** It fails when local commits haven't
    been pushed (the branches diverged), or when incoming commits touch a
    file with uncommitted changes. Report which case it is.
-4. Note in the final report (Step 10) which commits each pull brought in,
+4. Note in the final report (Step 11) which commits each pull brought in,
    from `git log --oneline <old HEAD>..HEAD`.
 
 ## Step 5 — Pre-build check: hardcoded Pro override
@@ -175,12 +175,12 @@ bool get isPro => _state == SubscriptionState.pro;
    `grep -n 'bool get isPro' lib/managers/subscription_manager.dart` must
    print `bool get isPro => _state == SubscriptionState.pro;`. If it
    doesn't, stop and ask.
-5. In the final report (Step 10), say that the override was reverted and give
+5. In the final report (Step 11), say that the override was reverted and give
    the patch path.
 
 ## Step 6 — Pre-build check: in-app change log
 
-**Skip this on retries** (Step 9). They reuse the build number from the
+**Skip this on retries** (Step 10). They reuse the build number from the
 original run, and the check already passed then.
 
 The change log page is compiled into the app. A release without an entry
@@ -213,9 +213,59 @@ for its version would need a new build and upload to fix it.
    Build only once the approved entry exists, or if the user explicitly
    says to release without it.
 5. If the entry exists but is uncommitted, say so in the final report
-   (Step 10). The build includes it, but the user needs to commit it.
+   (Step 11). The build includes it, but the user needs to commit it.
 
-## Step 7 — Run it
+## Step 7 — Pre-build check: in-app poll
+
+**Skip this on retries** (Step 10), like Step 6.
+
+Some apps ask users to vote on the next feature. The poll is data in
+Firebase Realtime Database, not compiled into the app, so a stale poll
+won't fail the build. It still goes stale: for example, the winning option
+ships in this release but the poll still lists it as "coming soon".
+**Only the user can say whether it needs updating.** Never decide that
+yourself.
+
+1. **Does the project have an in-app poll?** Currently only anglers-log
+   does (`PollManager`, `anglers-log/mobile/lib/poll_manager.dart`; its
+   skill is `anglers-log-polls`). If the project isn't anglers-log, check
+   with `grep -rIl -e PollManager -e polls-localized <project> --include='*.dart'`.
+   No hits means skip this step. If a project turns out to have one, add
+   it to this step.
+2. **Show the user the live poll.** Run the read-only
+   `dart run tools/polls_builder.dart fetch` from `anglers-log/mobile`
+   (no `--save`). If it can't run (for example `sensitive.properties` is
+   missing), say so and carry on with the code-based hints below. Show each
+   poll's options, votes and "coming soon" text, and when each poll was last
+   updated. Also point out any of these that you find:
+   - An option or "coming soon" text that matches a feature in the commits
+     since the last tag (`git log <last tag>..HEAD --oneline` in the app
+     repo and `adair-flutter-lib`).
+   - A poll that has been live for a long time with no recent change.
+3. **Ask the user:** *"Does the in-app poll need updating for this
+   release?"* **Stop and wait for the answer.** Don't build until they've
+   answered. Silence, or a yes to something else, doesn't count. If the user
+   already answered this for the same version, don't ask again.
+4. **If no**, continue to Step 8.
+5. **If yes, plan the update as part of this release.** Run the
+   `anglers-log-polls` skill's **Update mode** up to its dry run
+   (saving and verifying the current results, gathering the new options,
+   translating, and the dry run). Don't upload yet, because the upload goes
+   live for every user at once, on every app version. Then settle with the
+   user *when* it goes live, and record it:
+   - **Before the build** if the new poll doesn't depend on this release.
+     Upload it with that skill's own sign-off, then continue.
+   - **After the release is live in the stores** if the poll refers to
+     something in this release, such as a feature that is no longer "coming
+     soon". Continue with the build, and carry the pending upload into the
+     final report (Step 11) as an open item.
+   - If the update also needs **app code** (for example, a new poll field
+     or UI), say that it has to land before the build. Stop and ask how to
+     proceed.
+   - Every poll upload still needs the user's explicit "yes" to that
+     specific upload, as the `anglers-log-polls` skill requires.
+
+## Step 8 — Run it
 
 ### Before every run: no other builds
 
@@ -272,7 +322,7 @@ step-by-step output lives in log files under `build/release_logs/`, printed
 in the table). Use a generous timeout; if using a background invocation,
 check back rather than assuming it's done from silence.
 
-## Step 8 — Read the report
+## Step 9 — Read the report
 
 Every run ends with a table listing each platform (pro-iq: each
 tenant/platform pair) as `uploaded`/`built`/`FAILED - <reason>`, plus the
@@ -283,7 +333,7 @@ actual compiler/signing/upload error.
 
 Report the table to the user first, in full, before doing any auto-fix work.
 
-## Step 9 — Auto-fix and retry failures
+## Step 10 — Auto-fix and retry failures
 
 For each failed platform, in order:
 
@@ -302,7 +352,7 @@ For each failed platform, in order:
    excerpts — don't loop indefinitely on the same platform.
 
 **Always retry with `--skip-version-bump`.** The version/build number was
-already bumped once during Step 7's run; other platforms in that same run
+already bumped once during Step 8's run; other platforms in that same run
 may have already uploaded successfully under that exact build number.
 Re-bumping on retry would give the retried platform a *different* build
 number than its siblings from the same release. Pass `--skip-version-bump`
@@ -331,7 +381,7 @@ cd /Users/cohen/Documents/flutter-projects && \
   missing `.zip` under `SourcePackages/artifacts`, or an archive that
   "does not contain a binary artifact"): usually a corrupted SPM cache,
   often from a concurrent build. Only now clear the cache, since a healthy
-  one saves a full re-download on every build. Re-run the Step 7 pre-run
+  one saves a full re-download on every build. Re-run the Step 8 pre-run
   checks first so nothing else is building, then clear the cache for that
   platform and retry:
   ```bash
@@ -386,10 +436,14 @@ which also sends anything else waiting there.
   a real bug, not a release-pipeline issue. Report it; fixing app code is
   outside this skill's scope unless the user explicitly asks you to.
 
-## Step 10 — Final report
+## Step 11 — Final report
 
 After all retries (successful or exhausted), give one final table covering
 every platform from the original run — including ones fixed on retry (note
 they were retried) and any left failing with a one-line reason. Don't lose
 track of platforms that succeeded on the very first pass; the point is one
 complete picture of the release, not just what changed during retries.
+
+If Step 7 left a poll update pending, list it as an open item: what the new
+poll says and that it still needs the user's "yes" to go live once the
+release is out.

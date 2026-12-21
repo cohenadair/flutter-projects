@@ -40,7 +40,7 @@ holds the incidents and quirks behind them.
 
 - **Seen:** activity-log `2.0.5+2026111702` (Android).
 - **Fix:** before every run, check for other builds of the project and
-  re-check `git status` (`build-and-upload-release` Step 7).
+  re-check `git status` (`build-and-upload-release` Step 8).
 
 ### Version prompt silently does nothing
 
@@ -63,20 +63,21 @@ holds the incidents and quirks behind them.
   with `Please set the query parameter changesNotSentForReview to true.`
 - **Seen:** tapd 3.1.0 (2026120801, 2026120802), internal track, 2026-12-08;
   tapd 3.1.0 (2026120902), 2026-12-09; tapd 3.1.0 (2026121101, 2026121103), 2026-12-11;
-  tapd 3.1.1 (2026121601), 2026-12-16.
+  tapd 3.1.1 (2026121601), 2026-12-16; tapd 3.1.1 (2026121801), 2026-12-18.
 - **Cause:** Play won't auto-send this app's changes for review. Usually a
   rejected or blocked submission is waiting in Console (not confirmed here).
   The edit isn't committed, so nothing changed on Play.
 - **Fix:** ask the user to check Console's Publishing overview.
   `build_and_upload_release.sh` has no flag for
   `changesNotSentForReview`. For an RC build on the internal track this is
-  pre-approved (`build-and-upload-release` → Step 9); otherwise get the
+  pre-approved (`build-and-upload-release` → Step 10); otherwise get the
   user's OK. Then upload the built AAB once
   with a scratchpad copy of its `play_api_curl` and `google_play_upload`,
   adding `?changesNotSentForReview=true` to `:commit` (no rebuild). Run it
   from `<project>/mobile`: the key path in `release_credentials.sh` is
   relative. The user then sends the changes from Console, which also sends
-  anything else waiting there. Worked 2026-12-08 (twice), 2026-12-09 and 2026-12-11.
+  anything else waiting there. Worked 2026-12-08 (twice), 2026-12-09, 2026-12-11 and 2026-12-18.
+  The `sed -n` range drifts: end it at the closing `}` of `google_play_upload` (line 383 on 2026-12-18).
   When asking, say that "review" means Google Play's policy review of the
   app's pending changes, not a production release: the user took
   "upload without review" to mean binaries were going to production review.
@@ -89,6 +90,20 @@ holds the incidents and quirks behind them.
 - **`store_release.py prepare`:** hits the same 400 when committing the draft; it now retries
   the commit with `changesNotSentForReview=true` automatically (worked for tapd 3.1.0, 2026-12-10).
   The draft then waits in Console for the user to send.
+
+### Google Play rejects a kids-appealing app over ads or target audience
+
+- **Symptom:** rejection email saying the app is designed for children, or
+  that its ads are inappropriate, although AdMob's console is set to G only.
+- **Seen:** tapd, 2026-12-18.
+- **Cause:** Google judges Tapd a children's app, so the Families Policy
+  applies, and it is checked in the app, not only in the AdMob console.
+  Declaring 13+ only was also rejected.
+- **Fix:** set `RequestConfiguration` (`ageRestrictedTreatment: child`,
+  `maxAdContentRating: G`) before `MobileAds.instance.initialize()`, then the
+  user updates Play Console's Target audience (they chose under-13 only, which
+  doesn't restrict who can install), Ads and Data safety forms and resubmits.
+  Whether Google accepted this is not recorded here yet.
 
 ### A build finished processing but isn't available in TestFlight
 

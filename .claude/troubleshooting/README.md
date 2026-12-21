@@ -29,7 +29,7 @@ it, and what fixed it. Written for Claude; readable by anyone.
 
 Error tables that a skill acts on stay in that skill, and are not copied
 here:
-- `build-and-upload-release` → Step 9, **Known fixable categories** and
+- `build-and-upload-release` → Step 10, **Known fixable categories** and
   **Not auto-fixable**
 - `store-release` → Step 7, **Handle errors**
 
