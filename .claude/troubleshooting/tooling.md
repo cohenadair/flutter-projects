@@ -1,5 +1,25 @@
 # Tooling: git, shell, Next.js, HTML
 
+## ffmpeg
+
+### `do not match the corresponding second input link xfade timebase`
+
+- **Symptom:** `First input link main timebase (1/1000000) do not match the
+  corresponding second input link xfade timebase (1/15360)`.
+- **Seen:** social posts video, 2026-12-15.
+- **Cause:** `xfade` inputs with different timebases (here a `concat` output
+  and a plain file).
+- **Fix:** end both input chains with `fps=30,settb=AVTB` before `xfade`.
+
+### `high profile doesn't support 4:4:4`
+
+- **Symptom:** `x264 [error]: high profile doesn't support 4:4:4` when
+  encoding a video built from PNG stills.
+- **Seen:** social posts video, 2026-12-20.
+- **Cause:** RGB input makes x264 pick 4:4:4, which `-profile:v high` rejects.
+- **Fix:** end the filter chain with `format=yuv420p` (or pass
+  `-pix_fmt yuv420p`).
+
 ## git
 
 ### `flutter pub get` version solving fails in a worktree of an old tag
