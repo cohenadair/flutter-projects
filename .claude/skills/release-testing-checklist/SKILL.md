@@ -28,6 +28,7 @@ runs, posted as GitHub issues):
 | Mode | When | What it does |
 |---|---|---|
 | **Create** (default) | The user wants a new checklist | Steps 1–7 |
+| **Run** | The user asks you to run the checklist | **Run mode** section only |
 | **Completed** | The user says a checklist is done | **Completed mode** section only |
 
 ---
@@ -240,9 +241,9 @@ item count. Revise the note in place if they ask for changes.
 ## Step 6 — Closing the loop
 
 The user works through the checklist themselves in Obsidian (checking items
-off, one device/platform at a time). Don't check off items, rename, move, or
-delete the note on the user's behalf — the only rename is Completed mode's,
-when the user asks for it.
+off, one device/platform at a time). Unless they ask for Run mode, don't check
+off items. Don't rename, move, or delete the note on the user's behalf — the
+only rename is Completed mode's, when the user asks for it.
 
 ---
 
@@ -260,6 +261,21 @@ gh issue create --repo <owner>/<repo> \
 
 The repo owner is per-project (Step 1.2). Report the issue URL back to the
 user.
+
+---
+
+## Run mode
+
+Only when the user asks you to run the checklist (e.g. "run through the
+checklist", "run the tests for me in an emulator").
+
+1. Drive the simulator or emulator, using `verify-feature` for setup.
+2. Check off (`- [x]`) each item, or platform sub-item, only after performing
+   it on that platform and seeing the expected result.
+3. Send screenshots for the items where the user would want to judge the
+   result.
+4. Finish by listing the issues found and every item you couldn't verify,
+   with why. Leave those unchecked.
 
 ---
 
