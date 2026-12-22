@@ -2,6 +2,16 @@
 
 ## ffmpeg
 
+### `git grep -E` with `\b` or `\s` finds nothing on macOS
+
+- **Symptom:** `git grep -nE '\b(todo|fixme)\b'` exits with no matches,
+  although the files contain them. No error is printed.
+- **Seen:** anglers-log, activity-log, tapd, 2026-12-22.
+- **Cause:** macOS `git grep -E` uses POSIX extended regex, which doesn't
+  support these escapes.
+- **Fix:** use `git grep -niwE 'todo|fixme'` (`-w` for whole words) and
+  `[[:space:]]` for whitespace.
+
 ### `do not match the corresponding second input link xfade timebase`
 
 - **Symptom:** `First input link main timebase (1/1000000) do not match the
