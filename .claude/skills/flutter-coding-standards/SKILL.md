@@ -23,7 +23,7 @@ Each app's Flutter root and its main `lib/` folders:
 |---|---|---|
 | pro-iq | `pro-iq/` | `managers/`, `wrappers/`, `riverpod/`, `models/gen/protobuf/` |
 | anglers-log | `anglers-log/mobile/` | `database/`, `map/`, `channels/`, `model/`, `wrappers/` |
-| activity-log | `activity-log/mobile/` | `database/`, `model/`, `i18n/`, `wrappers/` |
+| activity-log | `activity-log/mobile/` | `database/`, `model/`, `l10n/`, `wrappers/` |
 | tapd | `tapd/mobile/` | `components/`, `effects/`, `overlays/`, `managers/`, `wrappers/` |
 | adair-flutter-lib | `adair-flutter-lib/` | shared `managers/`, `wrappers/`, `widgets/`, `pages/`, `utils/` |
 

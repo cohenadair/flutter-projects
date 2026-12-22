@@ -192,7 +192,7 @@ ARB-localization-driven Flutter widget):
 - The new version's call goes at the **top** of the children list in
   `build()`, and its `_build*` method is placed first among the `_build*`
   methods (reverse chronological order, newest first, in both places).
-- Each bullet is `BulletListItem(Strings.of(context).changeLog_{digits}_{n})`,
+- Each bullet is `BulletListItem(L10n.get.app.changeLog_{digits}_{n})`,
   where `{digits}` drops the dots from the version (`2.7.19` → `2719`) and
   `{n}` is a 1-based index within that version.
 - Add the string keys to **every locale ARB file** the project maintains

@@ -56,7 +56,7 @@ A non-null-check ternary where the positive condition is first is also correct:
 ```dart
 // Good — positive condition first, non-null both branches
 showHeader
-    ? Text(Strings.of(context).hint)
+    ? Text(L10n.get.app.hint)
     : const SizedBox(),
 ```
 
@@ -158,9 +158,7 @@ expect(Activity.fromMap(map).createdAt, 0);
 - **Singleton constructors stay private.** Never give a manager (or wrapper)
   a public or `@visibleForTesting` constructor — only the private `._()`.
   Tests swap instances with `set()` (a mock) or `reset()` (a fresh real
-  instance, then use `.get`). **Exception:** anglers-log's `AppManager`
-  keeps its public constructor for now, because `TestAppManager` in
-  `test/app_manager_test.dart` subclasses it (see its TODO).
+  instance, then use `.get`).
 - **Managers aren't Riverpod consumers.** Singletons have no `Ref`, so they
   can't read providers like `currentUserProvider`. When a manager needs the
   current user, the caller passes it in.
@@ -192,10 +190,9 @@ When a wrapper or manager that exists in a downstream project (`pro-iq`,
 4. **Delete** the original file from the downstream project.
 5. **Update all call sites** in the downstream project: change imports to
    `package:adair_flutter_lib/wrappers/my_wrapper.dart` and replace
-   service-locator patterns (e.g., `AppManager.get.myWrapper`,
-   `MyWrapper.of(context)`) with `MyWrapper.get`.
+   any `MyWrapper.of(context)` with `MyWrapper.get`.
 6. **Update downstream test stubs**: remove the local `MockMyWrapper` field and
-   `when(app.myWrapper).thenReturn(...)` stub. Downstream tests now access the
+   its `MyWrapper.set(...)` call. Downstream tests now access the
    mock via `managers.lib.myWrapper` (set automatically by adair-flutter-lib's
    `StubbedManagers` constructor).
    **Exception:** tapd's `StubbedManagers` doesn't wrap the lib's: add the

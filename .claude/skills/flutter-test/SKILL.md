@@ -88,8 +88,8 @@ class StubbedManagers {
 ```dart
 late StubbedManagers managers;
 
-setUp(() async {
-  managers = await StubbedManagers.create();
+setUp(() {
+  managers = StubbedManagers.create();
   // configure stubs specific to this test file
   when(managers.myManager.someProperty).thenReturn(someValue);
 });
@@ -113,8 +113,8 @@ import 'package:mockito/mockito.dart';
 void main() {
   late StubbedManagers managers;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
   });
 
   test("Returns cached value when cache is valid", () {
@@ -169,8 +169,8 @@ import 'package:mockito/mockito.dart';
 void main() {
   late StubbedManagers managers;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
   });
 
   testWidgets("Shows label when value is non-null", (tester) async {
