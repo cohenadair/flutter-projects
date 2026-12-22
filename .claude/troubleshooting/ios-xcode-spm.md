@@ -5,6 +5,16 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
 
 ## Swift Package Manager
 
+### Simulator typed text is cut off (`test@exa`)
+
+- **Symptom:** after the simulator tool's `text` action, the field holds only
+  the first part of the string, though the tool reports all characters typed.
+- **Seen:** activity-log, 2026-12-22.
+- **Cause:** likely a `swipe` sent right after `text`, before the keys had
+  all arrived.
+- **Fix:** pass `read_screen: true` on `text` (it waits for the screen to
+  settle) and check the field's value before the next input.
+
 ### Simulator install: "Activity Log" Needs to Be Updated
 
 - **Symptom:** `does not contain code for any platform and CPU architecture
