@@ -181,6 +181,8 @@ When a wrapper or manager that exists in a downstream project (`pro-iq`,
 
 1. **Create** the new file in `adair-flutter-lib/lib/wrappers/` (or `managers/`)
    using the standard singleton pattern (`get get`, `@visibleForTesting` set/reset).
+   The static `get` / `set` / `reset` names mean an instance method can't reuse
+   them: `HttpWrapper`'s GET request is `httpGet`.
 2. **Add the package** to `adair-flutter-lib/pubspec.yaml` if the wrapper depends on
    a new pub package.
 3. **Add the mock** to `adair-flutter-lib/test/mocks/mocks.dart`
@@ -196,6 +198,8 @@ When a wrapper or manager that exists in a downstream project (`pro-iq`,
    `when(app.myWrapper).thenReturn(...)` stub. Downstream tests now access the
    mock via `managers.lib.myWrapper` (set automatically by adair-flutter-lib's
    `StubbedManagers` constructor).
+   **Exception:** tapd's `StubbedManagers` doesn't wrap the lib's: add the
+   mock there and in tapd's `mocks.dart`, as for its other lib wrappers.
 7. **Regenerate mocks** in both `adair-flutter-lib` and the downstream project:
    `dart run build_runner build`.
 
