@@ -141,13 +141,13 @@ Then run `check` — every platform should print OK.
      that any claim matches what's free vs Pro (Activity Log: lock screen
      timer, calendar and Excel export are Pro). Still cards show screenshots
      inside a phone frame (user, 2026-12-14).
-   - Tapd: cut single target-set segments (with their game audio) from iCloud
-     `projects/tapd/marketing/store-videos/tapd-promo.mp4`, draw a new headline
-     over its top caption (top 285 px) and cross-fade (0.5 s, picture and sound)
-     into the end card (the promo's last frame plus the App Store and Google Play
-     badges from `tapd/web/public/`, held 1.7 s), as every post does into its last card.
-     Check the last frames of each cut for the next set bleeding in. Silent raw
-     gameplay is in `store-videos/raw/`.
+   - Tapd: build from the silent raw recordings in iCloud
+     `projects/tapd/marketing/store-videos/raw/` with
+     [`scripts/tapd_gameplay_video.py`](scripts/tapd_gameplay_video.py) (one
+     target set per post; rebuilds the game audio, draws a two-line headline
+     and cross-fades into the end card). Don't crop `tapd-promo.mp4`: its
+     layout lacks the post padding. For the end card, take the last frame of an
+     earlier Tapd post.
    - New simulator recordings for posts: not built yet.
 3. Agree with the user: voiceover or music only. For a voiceover, write the
    script in `voiceover-<slug>.md` (about 3 words a second) and get approval
@@ -359,7 +359,8 @@ every app, not only release posts:
   decorations well clear of them.
 
 `scripts/release_video.py` has these measurements (`PAD`, `FADE`, the phone
-size). Videos already queued or approved stay as they are.
+size). With no bottom text, the phone fades out at the bottom padding.
+Videos already queued or approved stay as they are unless the user asks.
 
 **End cards** (2026-12-20):
 
@@ -367,7 +368,7 @@ size). Videos already queued or approved stay as they are.
 |---|---|
 | Anglers' Log | Done and approved: iCloud `projects/anglers-log/marketing/end-card.png`. |
 | Activity Log | iCloud `projects/activity-log/marketing/end-card.png`, content centered vertically (user, 2026-12-20). |
-| Tapd | **Needs one.** Until then posts use the promo's last frame plus badges (Plan, step 2). |
+| Tapd | **Needs one.** Until then posts reuse the last frame of an earlier Tapd post (Plan, step 2). |
 
 ## Release posts
 
