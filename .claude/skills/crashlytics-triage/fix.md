@@ -245,9 +245,8 @@ guarantees each PR's diff is exactly that issue's fix.
 
 1. **Determine the default branch** (if not already known for this repo this
    run): `gh repo view <owner>/<repo> --json defaultBranchRef -q
-   .defaultBranchRef.name`. Don't assume — it differs across repos in this
-   monorepo (e.g. `anglers-log` uses `master`, `adair-flutter-lib` uses
-   `main`). Reuse this value in Step 7 instead of looking it up again.
+   .defaultBranchRef.name`. Every repo in this
+   monorepo uses `main`. Reuse this value in Step 7 instead of looking it up again.
 2. **Determine the base branch/ref for the worktree:**
    - **Default:** the repo's default branch at its current remote tip. Fetch
      first so the worktree starts from the true tip —
@@ -348,13 +347,13 @@ platform.
 ## Step 7 — Open the GitHub PR (pre-authorized, scoped to this skill)
 
 **Override, specific to `crashlytics-triage` fix branches only:** committing,
-pushing to a non-`main`/`master` branch, and running `gh pr create` proceed
+pushing to a non-`main` branch, and running `gh pr create` proceed
 without asking for per-PR confirmation. The user pre-authorized this
 explicitly (2026-08-15) because it's narrow: crash fixes only, never touching
-`main`/`master` directly.
+`main` directly.
 
 This override does **not** relax anything else. Regardless of skill, always:
-- Never push to `main`/`master` — branch name must not be either.
+- Never push to `main` — branch name must not be it.
 - Never force-push.
 - Never merge the PR — opening it is as far as this skill goes.
 - Never skip hooks (`--no-verify`) or bypass signing.

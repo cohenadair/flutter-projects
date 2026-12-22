@@ -151,16 +151,12 @@ files, e.g. a check for changed non-Dart code such as Cloud Functions.
 ### Phase B — branch diff (fallback)
 
 Used only when Phase A finds **zero** uncommitted changes in any submodule
-AND the current branch is not `main` or `master`.
+AND the current branch is not `main`.
 
-For each submodule, determine its base branch and list changed files:
+For each submodule, list the files changed against `main`:
 
 ```bash
-# Determine base branch (try main first, then master)
-git -C <submodule> rev-parse --verify main 2>/dev/null && echo main || echo master
-
-# List files changed relative to base
-git -C <submodule> diff --stat <base>...HEAD
+git -C <submodule> diff --stat main...HEAD
 ```
 
 Submodules with output from the diff command are the affected submodules.
@@ -170,9 +166,9 @@ mode is active (e.g. "Branch diff mode: comparing to main").
 
 ### Edge cases
 
-- **On main/master with no uncommitted changes:** Nothing to prepare — tell
+- **On main with no uncommitted changes:** Nothing to prepare — tell
   the user and stop.
-- **Submodule has neither `main` nor `master`:** Skip that submodule and
+- **Submodule has no `main` branch:** Skip that submodule and
   note it in the scope report.
 
 The Flutter project root for each submodule is the submodule directory

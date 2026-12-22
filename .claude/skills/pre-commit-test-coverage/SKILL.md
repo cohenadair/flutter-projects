@@ -28,10 +28,10 @@ git submodule foreach git diff --stat HEAD
 ### Phase B — branch diff (fallback)
 
 Used only when Phase A finds zero uncommitted changes and the current branch is
-not `main` or `master`.
+not `main`.
 
 ```bash
-git -C <submodule> diff --stat <base>...HEAD
+git -C <submodule> diff --stat main...HEAD
 ```
 
 For each affected submodule, build two lists:

@@ -106,7 +106,7 @@ Pull **both** of these repos:
 Run steps 1–3 for each repo.
 
 1. **Check the branch:** `git -C <repo> branch --show-current` must be the
-   repo's default branch (`main` or `master`). If it isn't, stop and ask.
+   repo's default branch (`main`). If it isn't, stop and ask.
    Don't switch branches yourself. **Exception:** if the user asked to
    release from a named feature branch and it's checked out, build it as
    is: skip the app repo's pull, and note in the final report how many
