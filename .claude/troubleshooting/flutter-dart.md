@@ -2,6 +2,17 @@
 
 ## Compiler & language
 
+### Tapd: "Must set Root.get.buildContext" from a shared library widget
+
+- **Symptom:** an assertion `Must set Root.get.buildContext` (a null error in
+  release) when Tapd shows a lib widget that uses `L10n.get.lib`, such as
+  `TextInput` or `showOkDialog`. Widget tests pass, because `Testable` sets it.
+- **Seen:** tapd, 2026-12-22 (found before shipping).
+- **Cause:** Tapd has one `MaterialApp` per overlay, not
+  `AdairFlutterLibApp`, so nothing sets the root context.
+- **Fix:** set `Root.get.buildContext = context` in the Tapd widget that
+  builds the lib widget; see `tapd/mobile/lib/pages/feedback_page.dart`.
+
 ### `SizedBox` width ignored in a `ListTile` subtitle
 
 - **Symptom:** a `Wrap` inside a fixed-width `SizedBox` lays out as if it
