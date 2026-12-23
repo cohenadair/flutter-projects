@@ -254,3 +254,15 @@ edge (a target is missed only once it's fully off screen).
 ## Exporting the studio zip from the in-app browser
 
 The studio's Export downloads a blob in the browser pane, which doesn't land on disk. Run a tiny local `node` receiver (CORS on, POST body saved to a file), patch `HTMLAnchorElement.prototype.click` in the page to POST any `blob:` href to it, then click Export. Export of all devices takes about 6 minutes (48 images) and the hidden pane is slow but finishes. Don't wait for it inside one `javascript_tool` call, which times out after 45s; start it, then poll with short calls.
+
+### Screenshot capture: `ios build failed; see ... build-ios.log`
+
+- **Symptom:** the log only says `Encountered error while building for
+  simulator`, or shows Dart errors in `screenshots/capture/capture_app.dart`.
+- **Seen:** anglers-log, 2026-12-23.
+- **Cause:** the capture entrypoint imports app code but is outside `lib/` and
+  `test/`, so refactors and `flutter analyze` in the app miss it.
+- **Fix:** run `flutter build ios --simulator --debug -t
+  ../screenshots/capture/capture_app.dart` from the app's root to see the
+  errors, then update the entrypoint. When moving or deleting app code, also
+  grep `<app>/screenshots/capture/` (anglers-log, tapd).
