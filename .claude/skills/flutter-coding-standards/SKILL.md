@@ -31,8 +31,9 @@ Every app also has `pages/` (one page per `*_page.dart`), `widgets/`,
 `utils/`, and `l10n/`. Shared resources come from adair-flutter-lib:
 
 - `res/dimen.dart`: padding, spacing, and size constants
-- `res/style.dart`: font weight constants and text style helpers
-- `res/theme.dart`: theme extension helpers (`colorApp`, `colorError`, …)
+- `res/style.dart`: font weight constants
+- `res/theme.dart`: `BuildContext` colors and text styles (`colorApp`,
+  `colorError`, `stylePrimary`, `styleError`, …)
 
 ---
 

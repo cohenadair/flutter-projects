@@ -245,6 +245,15 @@ When a wrapper or manager that exists in a downstream project (`pro-iq`,
   `Theme.of(context).textTheme.*` styles (e.g. `labelSmall`, `bodyMedium`,
   `headlineMedium`). Use the closest available style even if it differs by 1–2pt
   from the design.
+- **Shared text styles** are `BuildContext` getters built on the theme
+  (`context.stylePrimary`, `styleSecondary`, `styleError`, `styleSubtext`,
+  `styleListHeading`, ...) in `adair_flutter_lib/res/theme.dart`. App-only
+  ones go in the app's own `res/theme.dart` extension. Don't add top-level
+  style functions or constants, or a widget that only wraps `Text` in a
+  style. The library's `ErrorText` stays: it also hides itself when empty.
+- **Text inside a colored button**: these getters set the theme's text color,
+  which replaces the button's own. Take only the size, e.g.
+  `TextStyle(fontSize: context.stylePrimary.fontSize)`.
 - **Font weight**: Use `fontWeightBold` (`FontWeight.w500`) or `fontWeightBoldTitle`
   (`FontWeight.w700`) from `adair_flutter_lib/res/style.dart`. Do not define custom
   `FontWeight` constants.
