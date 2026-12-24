@@ -31,6 +31,18 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
   probably crashed`), `xcrun simctl erase` the simulator. To fake a time
   zone: `SIMCTL_CHILD_TZ=America/Vancouver xcrun simctl launch ...`.
 
+### Simulator: `defaults write` has no effect on an app's preferences
+
+- **Symptom:** values set with `xcrun simctl spawn <udid> defaults write
+  <bundle id> flutter.<key> ...` never reach the app.
+- **Seen:** tapd on an iOS 27.2 simulator, 2026-12-24.
+- **Cause:** a bare bundle ID writes outside the app's container.
+- **Fix:** terminate the app, then pass the full path without `.plist`:
+  `$(xcrun simctl get_app_container <udid> <bundle id>
+  data)/Library/Preferences/<bundle id>`. Reading the plist straight after a
+  change in the app can show the old value for a few seconds; wait, or
+  restart the app.
+
 ### `Could not resolve package dependencies` during a release build
 
 - **Symptom:** iOS/macOS build fails resolving packages, a missing `.zip`
