@@ -21,12 +21,17 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
   combination that is runnable on this device` for
   `ActiveSessionExtension.appex`, `[iOS-simulator, x86_64]`.
 - **Seen:** activity-log on an iOS 27.2 simulator, 2026-12-03.
-- **Cause:** `ios/Runner.xcodeproj/project.pbxproj` sets
-  `EXCLUDED_ARCHS[sdk=iphonesimulator*] = arm64`, so the extension is built
-  x86_64 only.
-- **Fix (to verify the app only):** copy `Runner.app` to the scratchpad,
-  delete its `PlugIns` folder, then `xcrun simctl install`. Live Activities
-  can't be tested this way; the project setting isn't fixed yet.
+- **Cause:** `ios/Runner.xcodeproj/project.pbxproj` set
+  `EXCLUDED_ARCHS[sdk=iphonesimulator*] = arm64` on the extension and
+  `RunnerTests`, so they were built x86_64 only.
+- **Fix:** both lines removed 2026-12-24. On an older checkout, copy
+  `Runner.app` to the scratchpad, delete its `PlugIns` folder, then
+  `xcrun simctl install` (Live Activities can't be tested that way).
+- **Testing Live Activities on a simulator:** they need Pro. Build with
+  `-t <scratch>/main_pro.dart`, a file that calls `SubscriptionManager.set()`
+  with a fake whose `isPro` is true, then the app's `main()`. Afterwards run
+  `flutter build ios --simulator --debug --config-only`, or
+  `ios/Flutter/Generated.xcconfig` keeps pointing at the scratch file.
 - **Related:** if SpringBoard then keeps crashing (`The system shell
   probably crashed`), `xcrun simctl erase` the simulator. To fake a time
   zone: `SIMCTL_CHILD_TZ=America/Vancouver xcrun simctl launch ...`.
