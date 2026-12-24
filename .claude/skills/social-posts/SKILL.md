@@ -40,7 +40,7 @@ queue) and **on-screen captions** (burned into the video).
 | `marketing/<app>/voiceover-<slug>.md` | A video's script and build settings. Committed. |
 | `marketing/<app>/captions-<slug>.json` | Its on-screen captions. Committed. |
 | iCloud `projects/<app>/marketing/yyyy-mm-dd/` | The post's media, by due date. Never in the repo. |
-| [`scripts/release_video.py`](scripts/release_video.py) | Intro, feature slides and end card for a release post. |
+| [`scripts/release_video.py`](scripts/release_video.py) | Intro, feature slides and end card for a release post; plain screenshot slides for a still post. |
 | [`scripts/transcribe.swift`](scripts/transcribe.swift), [`scripts/captions.swift`](scripts/captions.swift) | Word timings; caption images. |
 | iCloud `projects/keys/meta-page-token-<app>-social-posts-skill.json` | Facebook Page token (also used for Instagram). Never in the repo. |
 | iCloud `projects/keys/google-oauth-client-<app>-social-posts-skill.json` | Google OAuth Desktop client. |
@@ -146,7 +146,8 @@ Then run `check` — every platform should print OK.
      [`scripts/tapd_gameplay_video.py`](scripts/tapd_gameplay_video.py) (one
      target set per post; rebuilds the game audio, draws a two-line headline
      and cross-fades into the end card). Don't crop `tapd-promo.mp4`: its
-     layout lacks the post padding. For the end card, take the last frame of an
+     layout lacks the post padding. All five target sets are used
+     once the 2026-12-30 jewels post is out; then use stills or new recordings. For the end card, take the last frame of an
      earlier Tapd post.
    - New simulator recordings for posts: not built yet.
 3. Agree with the user: voiceover or music only. For a voiceover, write the
@@ -214,11 +215,14 @@ badges like Activity Log's). Cross-fade into it (0.5 s).
 (`sips` rasterizes it small, so it looks blurry once scaled up).
 
 **Still image (no recording needed, the user is OK with these):** the script
-can't post images, so put a headline and a store screenshot
-(`<app>/screenshots/assets/screenshots/`) on a 1080x1920 canvas, loop it into
-an 8 s video (`ffmpeg -loop 1 -t 8`), then `add-music`. Draw the text with
-Python's Pillow: Homebrew's ImageMagick can't render fonts here (it fails on
-a missing `gs`).
+can't post images, so make a short video from store screenshots
+(`<app>/screenshots/assets/screenshots/apple/iphone/en/`) with
+[`scripts/release_video.py`](scripts/release_video.py): leave out `version`
+(no intro card), give one or more slides, then `add-music`. It applies the
+**Layout** rules and cross-fades. Backgrounds: Anglers' Log `#08364f`,
+Activity Log `#151515`, Tapd `#1E0336` with `font` set to Arial Rounded Bold.
+For a Tapd still, use the game's own audio (`build_audio` in
+`tapd/screenshots/capture/build_video.py`) instead of `add-music`.
 
 ### Queue and approve
 
