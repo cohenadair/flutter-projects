@@ -12,8 +12,7 @@ description: >
   issue and open a PR", "fix <issue URL>", "work on ticket 42", "take this
   issue to a PR", or invokes /ship-ticket directly. Also use (Step 9 only)
   when the user says to merge a verified ticket or PR, e.g. "merge it" or
-  "merge PR 14". For a requirements doc without implementing,
-  use `github-requirements-generation` instead.
+  "merge PR 14".
 ---
 
 # Ship ticket
@@ -105,11 +104,9 @@ uses it, and Step 6 replays it.
 - **⚠️ Can't verify**: continue if the cause is clear from the code, and
   carry the flag into the PR. Otherwise stop and ask.
 
-**Feature:** work out the requirements with the `github-requirements-generation`
-skill's Steps 2, 3, and 5 (project, exploration, template). Write the result
-to the scratchpad as `requirements-<repo-name>-<n>.md` instead of asking
-for a path, and ignore its "Do NOT add or write unit tests" line, since
-this skill writes tests. If its caveats find ambiguous scope, a new
+**Feature:** work out the requirements as [requirements.md](requirements.md)
+describes, and write them to the scratchpad as
+`requirements-<repo-name>-<n>.md`. If its caveats find ambiguous scope, a new
 package, or a migration or breaking serialization change, stop and ask
 before implementing.
 
