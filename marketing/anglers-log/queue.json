@@ -92,7 +92,7 @@
     },
     {
       "id": "2026-12-22-licenses",
-      "status": "pending",
+      "status": "posted",
       "due": "2026-12-22T12:00:00-05:00",
       "platforms": [
         "ig",
@@ -102,11 +102,12 @@
       "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/anglers-log/marketing/2026-12-22/licenses-final.mp4",
       "caption": "Left your fishing license in the other jacket? 🎣\n\nAnglers' Log Pro now stores photos of the front and back of your licenses. Also new in this update for all users: add tide details to your trips.\n\nFree to start on iPhone & Android → link in bio\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp",
       "yt_title": "Your fishing license, on your phone 🎣 #shorts",
-      "yt_description": "Anglers' Log Pro now stores photos of the front and back of your fishing licenses. Also new in this update for all users: add tide details to your trips. Free to start on iPhone and Android.\n\nGet it here: https://anglerslog.ca/?src=yt_2026-12-22-licenses\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp"
+      "yt_description": "Anglers' Log Pro now stores photos of the front and back of your fishing licenses. Also new in this update for all users: add tide details to your trips. Free to start on iPhone and Android.\n\nGet it here: https://anglerslog.ca/?src=yt_2026-12-22-licenses\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp",
+      "posted": "2026-12-22T17:12:38+00:00"
     },
     {
       "id": "2026-12-23-calendar",
-      "status": "pending",
+      "status": "posted",
       "due": "2026-12-23T12:00:00-05:00",
       "platforms": [
         "ig",
@@ -116,7 +117,8 @@
       "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/anglers-log/marketing/2026-12-23/calendar-final.mp4",
       "caption": "Which days did you fish this month? 📅\n\nThe calendar in Anglers' Log shows every day you were out and what you caught.\n\nFree to start on iPhone & Android → link in bio\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp",
       "yt_title": "See every day you fished 📅 #shorts",
-      "yt_description": "The calendar in Anglers' Log shows every day you were out and what you caught. Free to start on iPhone and Android.\n\nGet it here: https://anglerslog.ca/?src=yt_2026-12-23-calendar\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp"
+      "yt_description": "The calendar in Anglers' Log shows every day you were out and what you caught. Free to start on iPhone and Android.\n\nGet it here: https://anglerslog.ca/?src=yt_2026-12-23-calendar\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp",
+      "posted": "2026-12-23T17:12:38+00:00"
     },
     {
       "id": "2026-12-25-summary",
@@ -131,6 +133,48 @@
       "caption": "How many fish did you catch this season? 🐟\n\nThe catch summary in Anglers' Log adds it all up, with your best hours and months.\n\nFree to start on iPhone & Android → link in bio\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp",
       "yt_title": "Know your catch totals 🐟 #shorts",
       "yt_description": "The catch summary in Anglers' Log adds up your catches and shows your best hours and months. Free to start on iPhone and Android.\n\nGet it here: https://anglerslog.ca/?src=yt_2026-12-25-summary\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp"
+    },
+    {
+      "id": "2026-12-28-search",
+      "status": "pending",
+      "due": "2026-12-28T12:00:00-05:00",
+      "platforms": [
+        "ig",
+        "fb",
+        "yt"
+      ],
+      "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/anglers-log/marketing/2026-12-28/search-final.mp4",
+      "caption": "When did you catch that big walleye? 🔍\n\nSearch your catches in Anglers' Log by species, fishing spot, bait or even your notes.\n\nFree to start on iPhone & Android → link in bio\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp",
+      "yt_title": "Find any catch you've logged 🔍 #shorts",
+      "yt_description": "When did you catch that big walleye? 🔍\n\nSearch your catches in Anglers' Log by species, fishing spot, bait or even your notes.\n\nFree to start on iPhone and Android.\n\nGet it here: https://anglerslog.ca/?src=yt_2026-12-28-search\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp"
+    },
+    {
+      "id": "2026-12-30-spots",
+      "status": "pending",
+      "due": "2026-12-30T12:00:00-05:00",
+      "platforms": [
+        "ig",
+        "fb",
+        "yt"
+      ],
+      "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/anglers-log/marketing/2026-12-30/spots-final.mp4",
+      "caption": "How many good spots have you forgotten? 📍\n\nAnglers' Log keeps all your fishing spots on one map. Tap a spot to see what you caught there.\n\nFree to start on iPhone & Android → link in bio\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp",
+      "yt_title": "All your fishing spots on one map 📍 #shorts",
+      "yt_description": "How many good spots have you forgotten? 📍\n\nAnglers' Log keeps all your fishing spots on one map. Tap a spot to see what you caught there.\n\nFree to start on iPhone and Android.\n\nGet it here: https://anglerslog.ca/?src=yt_2026-12-30-spots\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp"
+    },
+    {
+      "id": "2027-01-01-new-year",
+      "status": "pending",
+      "due": "2027-01-01T12:00:00-05:00",
+      "platforms": [
+        "ig",
+        "fb",
+        "yt"
+      ],
+      "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/anglers-log/marketing/2027-01-01/new-year-final.mp4",
+      "caption": "What's your fishing goal for 2027? 🎣\n\nLog every catch from day one, and Anglers' Log keeps track of your personal bests.\n\nFree to start on iPhone & Android → link in bio\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp",
+      "yt_title": "Log every catch in 2027 🎣 #shorts",
+      "yt_description": "What's your fishing goal for 2027? 🎣\n\nLog every catch from day one, and Anglers' Log keeps track of your personal bests.\n\nFree to start on iPhone and Android.\n\nGet it here: https://anglerslog.ca/?src=yt_2027-01-01-new-year\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp"
     }
   ]
 }

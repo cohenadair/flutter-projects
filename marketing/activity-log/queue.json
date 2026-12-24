@@ -60,7 +60,7 @@
     },
     {
       "id": "2026-12-23-fullscreen",
-      "status": "pending",
+      "status": "posted",
       "due": "2026-12-23T12:00:00-05:00",
       "platforms": [
         "ig",
@@ -70,7 +70,8 @@
       "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/activity-log/marketing/2026-12-23/fullscreen-final.mp4",
       "caption": "One big timer, nothing else. ⏱️\n\nTap the full-screen icon on any activity to see only the running time.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
       "yt_title": "One big timer, no distractions #shorts",
-      "yt_description": "Tap the full-screen icon on any activity to see only the running time.\n\nGet it here: https://activitylog.ca/?src=yt_2026-12-23-fullscreen\n\n#activitylogapp #timetracking #productivity #habits"
+      "yt_description": "Tap the full-screen icon on any activity to see only the running time.\n\nGet it here: https://activitylog.ca/?src=yt_2026-12-23-fullscreen\n\n#activitylogapp #timetracking #productivity #habits",
+      "posted": "2026-12-23T17:15:38+00:00"
     },
     {
       "id": "2026-12-25-export",
@@ -99,6 +100,34 @@
       "caption": "Which days did you actually work out? 📅\n\nWith Activity Log Pro, a calendar shows what you did each day. Tap a day to see every session.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
       "yt_title": "Which days did you work out? #shorts",
       "yt_description": "Which days did you actually work out? 📅\n\nWith Activity Log Pro, a calendar shows what you did each day. Tap a day to see every session.\n\nFree to start. Get it here: https://activitylog.ca/?src=yt_2026-12-28-calendar\n\n#activitylogapp #timetracking #productivity #habits"
+    },
+    {
+      "id": "2026-12-30-sort",
+      "status": "pending",
+      "due": "2026-12-30T12:00:00-05:00",
+      "platforms": [
+        "ig",
+        "fb",
+        "yt"
+      ],
+      "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/activity-log/marketing/2026-12-30/sort-final.mp4",
+      "caption": "What takes up most of your time? ⏳\n\nSort your activities in Activity Log by total session time and see what comes out on top.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
+      "yt_title": "What takes up most of your time? #shorts",
+      "yt_description": "What takes up most of your time? ⏳\n\nSort your activities in Activity Log by total session time and see what comes out on top.\n\nFree to start. Get it here: https://activitylog.ca/?src=yt_2026-12-30-sort\n\n#activitylogapp #timetracking #productivity #habits"
+    },
+    {
+      "id": "2027-01-01-new-year",
+      "status": "pending",
+      "due": "2027-01-01T12:00:00-05:00",
+      "platforms": [
+        "ig",
+        "fb",
+        "yt"
+      ],
+      "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/activity-log/marketing/2027-01-01/new-year-final.mp4",
+      "caption": "Picking up a new habit for 2027? 🎯\n\nTap once to start a session, tap again to stop, and Activity Log charts your progress over time.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
+      "yt_title": "Pick one habit for 2027 #shorts",
+      "yt_description": "Picking up a new habit for 2027? 🎯\n\nTap once to start a session, tap again to stop, and Activity Log charts your progress over time.\n\nFree to start. Get it here: https://activitylog.ca/?src=yt_2027-01-01-new-year\n\n#activitylogapp #timetracking #productivity #habits"
     }
   ]
 }
