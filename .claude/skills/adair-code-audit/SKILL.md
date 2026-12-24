@@ -364,6 +364,13 @@ For each affected Flutter submodule, read every changed `.dart` file under
 `lib/` — including any files touched by Step 5's fixes — and write or update
 tests to achieve as close to **100% branch coverage** as possible.
 
+Also cover the **existing** behavior around the diff, not only the new lines:
+follow tests.md → **Cover existing behavior before changing it** (its "already
+made" paragraph, since the diff exists by now). Do the same before each Step 5
+fix, against the code as it was before that fix. List every old assertion the
+diff changed or deleted, and restore the behavior if the request didn't call
+for the change.
+
 See `flutter-conventions` → [tests.md](../flutter-conventions/tests.md) for full testing conventions (no
 `group()`, one test per branch, `StubbedManagers`, `pumpContext`, stub
 patterns, etc.) and Dart/Flutter style rules.
@@ -415,7 +422,10 @@ project-level file.
 
 All tests must pass. If any fail, investigate and fix:
 
-- If the fix is in a **test file** (wrong stub, missing mock, incorrect assertion) → fix it directly.
+- If the fix is in a **test file** (wrong stub, missing mock, a mistake in a new test) → fix it directly.
+- If an **assertion that passed before the change** now fails, treat it as a regression and fix the
+  implementation. Update the assertion only when the request calls for the new behavior, and report
+  it as old → new.
 - If the fix is in an **implementation file** (`lib/`, or non-Dart source) → fix it and
   describe the problem and the fix in the final report. Stop and ask only when the test
   and the code disagree about what the behavior should be and the request doesn't say.
@@ -511,6 +521,8 @@ Areas** section (see below). Example format:
 ✅ Step 1 — Affected submodules: pro-iq, adair-flutter-lib
 ✅ Step 6 — Tests: added 12 tests to data_manager_test.dart; added
             text_input_autocomplete_test.dart (8 tests).
+            Existing behavior: 3 tests added for untested code around the
+            diff. Changed on purpose: none.
 ✅ Step 7 — Formatting: dart format applied, 3 files changed.
 ✅ Step 8 — Tests: all 47 tests pass.
 ⚠️  Step 9 — Coverage:

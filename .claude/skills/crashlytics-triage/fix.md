@@ -291,6 +291,10 @@ guarantees each PR's diff is exactly that issue's fix.
 
 - Load `flutter-conventions` before writing the fix, and
   `flutter-coding-standards` for widget- or logic-shaped fixes.
+- Before editing, write the changing area's missing tests against the
+  unchanged code: `flutter-conventions` → tests.md → **Cover existing
+  behavior before changing it**. For a library upgrade (Step 5), the area is
+  the call sites that use the package.
 - Add or extend a test that reproduces the crash scenario so it can't
   regress — see the `flutter-test` skill for conventions (`flutter-conventions` → tests.md; flat `test()`
   list, one test per branch, `StubbedManagers`, etc.).

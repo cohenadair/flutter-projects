@@ -118,6 +118,9 @@ before implementing.
 - List possible side effects before changing code (root `CLAUDE.md`).
 - Follow `flutter-conventions` (the rules), plus `flutter-coding-standards`
   for widgets and logic and `flutter-test` for tests.
+- **Write the changing area's missing tests first**, against the unchanged
+  code: `flutter-conventions` → tests.md → **Cover existing behavior before
+  changing it**. This applies to bugs and features.
 - **Bugs**: add a test that reproduces the bug. Confirm it fails for the
   right reason: temporarily revert the fix with `Edit` (never `git stash`),
   check that the test fails with the same symptom the repro showed, then
@@ -207,6 +210,8 @@ and Gaps if any>
 
 ## Test plan
 - [x] Unit/widget tests added: <files>
+- [x] Existing behavior covered before the change: <files, or "already covered">
+- [x] Existing behavior changed on purpose: <old → new, or "none">
 - [x] adair-code-audit pre-commit checklist
 - [ ] <anything unverified, flagged>
 

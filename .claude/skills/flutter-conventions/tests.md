@@ -4,6 +4,39 @@ Part of the `flutter-conventions` skill ([SKILL.md](SKILL.md)). Patterns
 and examples (StubbedManagers shapes, mockito reference) are in the
 `flutter-test` skill.
 
+## Cover existing behavior before changing it
+
+Applies to every change to existing code: features, bug fixes, refactors,
+moves to `adair-flutter-lib`, and dependency upgrades. The goal is that old
+behavior only ever changes on purpose.
+
+1. **Find the changing area**: the functions, widgets and pages the change
+   will edit, move or delete, plus the callers whose behavior depends on
+   them, in every app that uses the code. Not the rest of the file.
+2. **Find what's untested there.** Run the area's tests with `--coverage`,
+   then read the tests too. A covered line can still have no assertion on
+   its result: the trip page's date pickers were covered, but no test
+   changed a trip's date, which hid a time zone bug.
+3. **Write the missing tests first, against the unchanged code**, and run
+   them. They must pass before the change starts. Test what the user sees
+   or what gets saved, not internals, so the tests survive a refactor.
+4. **If a test shows the current behavior is wrong**, don't lock the bug in.
+   Fix it if it's within the request, and keep the failing test as its
+   regression test. Otherwise report it and leave the behavior alone.
+5. **Make the change, then rerun the same tests.** A failure is a regression
+   until shown otherwise: fix the code, not the test. Only change an old
+   assertion when the request calls for the new behavior, and list each one
+   in the report as old behavior → new behavior. Updating a test for a
+   renamed or moved API is fine if what it asserts stays the same.
+
+Tests move with the code they cover; never delete one without a replacement
+unless its behavior was removed on purpose. If something can't be tested
+(e.g. native code, or a wrapper, per the rule below), say so in the report.
+
+**If the change is already made**, write the missing tests now and check the
+ones for old behavior against the old code too, in a sibling worktree at the
+base commit (never `git stash`).
+
 ## Rules
 
 - **No `group()`** — use a flat list of `test()` / `testWidgets()` calls inside

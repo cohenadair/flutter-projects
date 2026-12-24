@@ -22,7 +22,7 @@ Read them whenever the change touches their area:
 | File | Read when the change touches |
 |---|---|
 | [firestore-protos.md](firestore-protos.md) | Firestore, protobuf messages, `DataManager` (mostly pro-iq) |
-| [tests.md](tests.md) | Any `test/` file, mocks, or `StubbedManagers` |
+| [tests.md](tests.md) | Any existing `lib/` code (write its missing tests **before** changing it), any `test/` file, mocks, or `StubbedManagers` |
 
 **Changing a rule:** edit it here (or in a companion file), never in
 `CLAUDE.md` or another skill. A rule for one sub-project goes in that

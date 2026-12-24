@@ -159,5 +159,10 @@ from Step 4 cross-referenced against the source (which branch, guard, or
 ```
 
 This skill only reports the shortfall and its cause — it does not write
-tests itself. The calling skill (`adair-code-audit`) is responsible for
-asking the user whether to write tests to close each gap.
+tests itself. The calling skill (`adair-code-audit`) writes the tests that
+close each gap, without asking.
+
+Also list the uncovered lines in the rest of each changed function, widget or
+page, even when Changed Coverage is above 90%. That's existing behavior the
+change could break unnoticed (see `flutter-conventions` → tests.md → **Cover
+existing behavior before changing it**).
