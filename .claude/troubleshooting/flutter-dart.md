@@ -2,6 +2,18 @@
 
 ## Compiler & language
 
+### "has no instance getter" after removing code that looked unused
+
+- **Symptom:** `NoSuchMethodError: Class 'TimeZoneLocation' has no instance
+  getter 'displayNameUtc'`, with no `dart analyze` error.
+- **Seen:** anglers-log, adair-flutter-lib, 2026-12-24.
+- **Cause:** the member is read through a `dynamic` variable
+  (`time_zone_input.dart` `_buildItem`), so the analyzer and any
+  reference search based on it report it as unused.
+- **Fix:** before removing a member, also `grep` for its bare name in all
+  apps' `lib/`. Keep `displayNameUtc`, `displayUtc`, and
+  `formatHoursMinutes`.
+
 ### Tapd: "Must set Root.get.buildContext" from a shared library widget
 
 - **Symptom:** an assertion `Must set Root.get.buildContext` (a null error in
@@ -207,6 +219,16 @@
   your edits.
 
 ## Tests & mocks
+
+### `flutter test --total-shards` fails with PathNotFoundException
+
+- **Symptom:** `PathNotFoundException: Cannot open file, path =
+  'test/resources/legacy_importer/tmp/...'` in "Import Android images".
+- **Seen:** anglers-log, 2026-12-24.
+- **Cause:** shards run at the same time in one checkout share the tests'
+  temp folders and delete each other's files.
+- **Fix:** run anglers-log as one `flutter test` process. Run different
+  projects in parallel instead.
 
 ### Widget test hangs forever awaiting a `Completer` inside `tester.runAsync`
 
