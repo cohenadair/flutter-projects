@@ -202,9 +202,10 @@ When a wrapper or manager that exists in a downstream project (`pro-iq`,
 
 ## Error handling
 
-- **Never log personal data.** `_log.e` / `_log.w` reasons, messages, and
-  custom keys go to Crashlytics: no emails, Google or Apple account names,
-  user-entered names, or locations. Log IDs or counts instead.
+- **Never log personal data or secrets.** `_log.e` / `_log.w` / `_log.d`
+  reasons, messages, and custom keys go to Crashlytics in release builds: no
+  emails, Google or Apple account names, user-entered names, locations, API
+  keys, tokens, or full request URLs. Log IDs, counts, or the host instead.
 - **No empty `catch` blocks.** Every `catch` must at minimum call
   `_log.e(e, reason: "…")` to log the exception to Firebase Crashlytics. Declare
   `_log` at the file level: `final _log = Log("ClassName");`.

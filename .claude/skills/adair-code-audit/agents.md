@@ -4,12 +4,29 @@ Part of the `adair-code-audit` skill ([SKILL.md](SKILL.md)), Step 2. Give
 each agent its section below in full, plus the scope sentence from Step 2
 and any additions from the affected submodules' project-level files.
 
+**Full-audit mode:** there is no diff, so apply checks worded about "the
+diff" to existing code, and tell each agent to:
+- open the surrounding code and callers before reporting, and mark each
+  finding confirmed or suspected;
+- group convention violations by rule, with counts and examples, instead of
+  listing every instance;
+- say what it didn't cover.
+
+Re-read the code behind the top findings yourself before ranking them.
+
 ## Agent 1 — Bugs & Crashes
 
 Universal Flutter checks:
 
 - **Uncaught force casts** — `value as SomeType` without a surrounding try/catch can
   throw `CastError`. Prefer an `is` check or wrap with try/catch + logging.
+- **Destructive step before its replacement is ready** — deleting or clearing
+  stored data before the new data is downloaded, parsed, and validated (e.g.
+  a restore or import). A failure in between loses the user's data. Download
+  to a temporary file and swap, or use one transaction.
+- **Secrets or personal data in logs** — full request URLs (keys, tokens,
+  coordinates), response bodies, or user-entered text in any `_log.*` call.
+  `_log.d` counts too: `Log` sends it to Crashlytics in release builds.
 - **Empty or logging-free catch blocks** — every `catch` must at minimum log the
   exception. Silent swallowing hides real failures.
 - **`setState` or `context` after async gap without `!mounted` guard** — any use of

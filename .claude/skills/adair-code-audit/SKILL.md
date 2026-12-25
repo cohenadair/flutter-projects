@@ -299,6 +299,9 @@ the Step 4 false positives in each affected submodule's project-level file.
   analyzer, and extension methods (e.g. `firstWhereOrNull`) often resolve via
   re-exports they can't see. Run `dart analyze lib test` from the Flutter
   root before listing any compile-error finding.
+- **Dependencies no Dart file imports** — `firebase_analytics` and
+  `firebase_crashlytics` may be declared for native setup. Don't propose
+  removing them without an iOS and an Android build.
 - **Efficiency/cost suggestions (Agent 4)** — a missing `.limit()` or a full collection
   read may be intentional (e.g. an admin tool, a small bounded collection). Treat these
   as discussion points, not defects, unless the collection is known to be large/growing.
