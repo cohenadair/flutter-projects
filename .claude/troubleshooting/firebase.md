@@ -92,7 +92,10 @@
 - **Seen:** tapd Android, 2026-12-03. Closed issues `17ba69fb…` and
   `47127b34…` had events on 3.0.4, but `topIssues` filtered to that version
   returned no results.
-- **Fix:** query each one with `topVersions` and `filter.issueId`.
+- **Fix:** query each one with `topVersions` and `filter.issueId`. To see
+  whether anything is hidden, call `topVersions` without an `issueId`: its
+  totals include muted and closed issues, so the per-issue counts should add
+  up to them.
 - **Related:** `crashlytics-triage` → update-me.md → UM-4b.
 
 ### `crashlytics_batch_get_events` output saved to a file instead of inline
