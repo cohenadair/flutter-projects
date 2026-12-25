@@ -220,6 +220,19 @@
 
 ## Tests & mocks
 
+### sqflite in unit tests: "databaseFactory not initialized", or a second test uses the first test's folder
+
+- **Symptom:** "Bad state: databaseFactory not initialized" from `openDb()`;
+  then the first test passes but later ones fail with PathNotFoundException on
+  the first test's (deleted) temp folder. Each passes when run alone.
+- **Seen:** anglers-log, 2026-12-24.
+- **Cause:** the plugin isn't registered in unit tests, and sqflite caches
+  `getDatabasesPath()` for the whole test process.
+- **Fix:** set `databaseFactory = databaseFactorySqflitePlugin`, mock the
+  `com.tekartik.sqflite` method channel, and call
+  `databaseFactory.setDatabasesPath(dir.path)` in every test. See `stubReplace`
+  in `anglers-log/mobile/test/local_database_manager_test.dart`.
+
 ### `flutter test --total-shards` fails with PathNotFoundException
 
 - **Symptom:** `PathNotFoundException: Cannot open file, path =
