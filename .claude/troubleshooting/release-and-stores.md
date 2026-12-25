@@ -48,6 +48,19 @@ holds the incidents and quirks behind them.
   which a tool invocation isn't.
 - **Fix:** always pass `--version=X.Y.Z` explicitly.
 
+### Pro IQ's Android upload fails right after a good build (wrong tenant's AAB)
+
+- **Symptom:** `✓ Built .../proIqRelease/app-proIq-release.aab`, then
+  `Google Play upload failed` at `==> [android] Uploading AAB`.
+- **Seen:** pro-iq, 2026-11-24.
+- **Cause:** `build_and_upload_release.sh` took the first `.aab` anywhere in
+  `build/app/outputs/bundle`, where earlier tenants' bundles stay, so it
+  chose Hill Method Coaching's. That this caused the 2026-11-24 failure is
+  inferred: the log has no Google error text.
+- **Fix:** the script now searches only `<flavor>Release/` (`release/` with
+  no flavor). Checked 2026-12-25 with a stand-in `flutter` and
+  `--skip-upload`, not with a real upload.
+
 ## Play API shows production `completed` for a release Console never sent to review
 
 - **Seen:** tapd 3.0.5 (2026112701), 2026-12-03. Console blocked the

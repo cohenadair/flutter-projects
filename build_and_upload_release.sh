@@ -631,12 +631,17 @@ build_and_upload() {
 
     # A flavor's release AAB lands under a flavor-qualified subdirectory
     # (e.g. build/app/outputs/bundle/proIqRelease/), not the flat
-    # .../bundle/release/ path used when no flavor is configured — search the
-    # whole bundle output tree so this works either way.
+    # .../bundle/release/ path used when no flavor is configured. Search only
+    # this build's directory: other flavors' bundles from earlier runs stay on
+    # disk, and searching the whole tree can pick another tenant's AAB.
+    local aab_dir="build/app/outputs/bundle/release"
+    if [[ -n "$FLAVOR" ]]; then
+      aab_dir="build/app/outputs/bundle/${FLAVOR}Release"
+    fi
     local aab_path
-    aab_path=$(find "build/app/outputs/bundle" -name "*.aab" | head -1)
+    aab_path=$(find "$aab_dir" -name "*.aab" | head -1)
     if [[ -z "$aab_path" ]]; then
-      echo "no .aab found in build/app/outputs/bundle/" > "$status_file"; return 1
+      echo "no .aab found in $aab_dir/" > "$status_file"; return 1
     fi
 
     if [[ "$SKIP_UPLOAD" == "true" ]]; then
