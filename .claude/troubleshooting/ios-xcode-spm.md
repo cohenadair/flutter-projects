@@ -36,6 +36,19 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
   probably crashed`), `xcrun simctl erase` the simulator. To fake a time
   zone: `SIMCTL_CHILD_TZ=America/Vancouver xcrun simctl launch ...`.
 
+### Native test fails or crashes now and then: shared `UserDefaults` value missing
+
+- **Seen:** activity-log `EndSessionIntentTests`, 2026-12-24 (crash on
+  `logs.last!` with an empty list).
+- **Cause:** native tests run inside the real app. Its Dart startup code
+  (`LiveActivitiesManager._checkGroupDataIos`) clears the app group's `logs`
+  and `ended_activity_ids` about 0.3 s in, while tests are running.
+- **Fix:** in `setUp()`, call `testOnlySetDefaults(...)` with a test-only
+  `UserDefaults` suite. Never use the app group's storage in a native test.
+- **Checking a flaky native test:** `xcodebuild build-for-testing`, then
+  `test-without-building -only-testing:<test> -test-iterations 10
+  -test-repetition-relaunch-enabled YES -parallel-testing-enabled NO`.
+
 ### Simulator: `defaults write` has no effect on an app's preferences
 
 - **Symptom:** values set with `xcrun simctl spawn <udid> defaults write
