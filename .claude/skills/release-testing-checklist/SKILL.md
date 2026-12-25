@@ -103,6 +103,18 @@ confirms none of this range has shipped yet, which is worth surfacing to the
 user (as opposed to a checklist for a release already partially in the
 field).
 
+**The last tag can be older than the last shipped build** (Tapd 3.1.1 shipped
+without one). If `pubspec.yaml` was bumped after the tag, check whether that
+version is in users' hands (GitHub release, store, Crashlytics versions); if it
+is, start the range at its bump commit and title the note "since" that version.
+
+**Include the shared library.** Every app builds `adair-flutter-lib` from its
+local path, so its changes ship too but aren't in the app's own log:
+
+```bash
+git -C adair-flutter-lib log --since=<date of the last shipped build> --oneline
+```
+
 ---
 
 ## Step 3 — Read every commit's actual diff, not just its message
