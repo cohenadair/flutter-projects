@@ -13,3 +13,6 @@ google-play-release-pipeline-key.json
 .claude/skills/store-release/config.json
 .claude/skills/store-release/*.p8
 .claude/skills/skill-maintenance/state.json
+
+# Local audit reports
+.claude/plans/
