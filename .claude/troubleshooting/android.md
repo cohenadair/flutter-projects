@@ -45,6 +45,15 @@
 - **Fix:** never chain steps blind; screenshot after each step and check
   `android.sh focus` shows the app's package.
 
+### Force quitting an app from the recent apps screen
+
+- **Seen:** activity-log on Pixel_9_Pro, 2026-12-26. Short, fast swipes
+  (200-250 ms) left the app open, so the "relaunch" was the same process.
+- **Fix:** `adb shell input touchscreen swipe 640 1900 640 50 500` with the
+  app's card in the middle. Check that `adb shell pidof <package>` is empty
+  before reopening. Don't use `am force-stop` when the app's notification
+  has to stay: it removes it.
+
 ### Seeding an app's files or preferences on the emulator
 
 - **Fix:** with a debug build and the app stopped: `adb push <file>
