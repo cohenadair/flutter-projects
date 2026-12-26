@@ -45,6 +45,19 @@
 - **Fix:** never chain steps blind; screenshot after each step and check
   `android.sh focus` shows the app's package.
 
+### Seeding an app's files or preferences on the emulator
+
+- **Fix:** with a debug build and the app stopped: `adb push <file>
+  /data/local/tmp/`, then `adb shell run-as <package> cp
+  /data/local/tmp/<file> <path in the app's data folder>`.
+
+### No location updates after "No thanks" on Location Accuracy
+
+- **Seen:** anglers-log, 2026-12-25.
+- **Cause:** declining Google's Location Accuracy dialog stops updates for
+  that session, even with the location permission granted.
+- **Fix:** tap "Turn on" instead when the test needs a moving location.
+
 ## Builds
 
 ### Release build crashes at launch: `Failed to create an instance of androidx.work.impl.WorkDatabase`

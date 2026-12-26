@@ -56,6 +56,24 @@
   logs "codebase source must be specified" but `emulators:exec` still
   exits 0. Check that the log shows the function running.
 
+### Testing a disabled account or a changed password on the auth emulator
+
+- **Seen:** pro-iq, 2026-12-25.
+- **Disabled account:** the app stays signed in until its saved ID token
+  expires (up to an hour). Move the device's clock 2 hours ahead to force
+  the refresh, then set it back.
+- **Changed password:** the auth emulator doesn't end existing sessions, so
+  "session expired" can't be tested locally.
+- **Android shows the generic sign-in error instead of `user-disabled`:**
+  firebase_auth 6.7.1's `getIdToken` wraps the exception (`Tasks.await`), and
+  the plugin only reads the code from a direct `FirebaseAuthException`, so
+  Dart gets `unknown`. It's the plugin, not the test setup.
+
+### Functions emulator asks for secrets on start
+
+- **Fix:** put fake values in `functions/.secret.local` (gitignored), and
+  delete it afterwards.
+
 ### `firebase deploy --only functions`: "Could not get operation details for operation … The service has encountered an internal error"
 
 - **Seen:** pro-iq, `sendPasswordResetEmail`, 2026-12-03.

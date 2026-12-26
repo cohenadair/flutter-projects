@@ -9,9 +9,10 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
 
 - **Symptom:** after the simulator tool's `text` action, the field holds only
   the first part of the string, though the tool reports all characters typed.
-- **Seen:** activity-log, 2026-12-22.
-- **Cause:** likely a `swipe` sent right after `text`, before the keys had
-  all arrived.
+- **Seen:** activity-log, 2026-12-22 and 2026-12-25 (a `tap` on the next
+  field right after `text` cut the name short and lost the email).
+- **Cause:** the next `swipe` or `tap` arrives before the keys have all
+  landed.
 - **Fix:** pass `read_screen: true` on `text` (it waits for the screen to
   settle) and check the field's value before the next input.
 
@@ -238,10 +239,12 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
 
 - **Symptom:** a `flutter build ios --simulator --debug` app installed with
   the simulator tool's `launch` (or `simctl launch`) stays blank.
-- **Seen:** tapd, 2026-12-06.
-- **Cause:** debug builds are JIT and wait for the Flutter tool to attach
-  and send the kernel; with no `flutter run` attached, nothing renders.
-- **Fix:** run `flutter run -d <udid>` with `run_in_background: true`
+- **Seen:** tapd, 2026-12-06. Not seen on 2026-12-25: Activity Log and Tapd
+  `--debug` builds rendered and relaunched normally with `simctl install` +
+  `simctl launch` on iOS 27.2, so try that first.
+- **Cause:** not established (first put down to debug builds waiting for the
+  Flutter tool, which the 2026-12-25 runs disprove).
+- **Fix:** if it does stay blank, run `flutter run -d <udid>` with `run_in_background: true`
   (output to a log file in the scratchpad), then drive it with the
   simulator tool. Stop that process when done. Or build `--profile` /
   `--release` for a standalone launch.
@@ -280,6 +283,18 @@ All four apps are on SPM (pro-iq 2026-08-18; activity-log, anglers-log; tapd
   scratch.
 - **Fix:** run the first build with `run_in_background: true` and wait for
   its completion notice, instead of retrying it.
+
+### Checking whether an app's music or sounds play, on the simulator
+
+- **Seen:** tapd, 2026-12-25.
+- **Doesn't work:** `pmset -g assertions` lists the app as playing for as
+  long as its audio connection is open, even when it's silent.
+- **Fix:** `xcrun simctl spawn <udid> log show --last 1m --info --style
+  compact --predicate 'process == "Tapd" AND eventMessage CONTAINS "new
+  playback state"'`. Each line has the player's address and `Playing` or
+  `Paused`. Tapd's two music players start and pause within 10 ms at launch
+  while loading; that isn't audible. On Android, use `adb shell dumpsys
+  media.audio_flinger`.
 
 ## Runtime
 
