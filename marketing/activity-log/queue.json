@@ -75,7 +75,7 @@
     },
     {
       "id": "2026-12-25-export",
-      "status": "pending",
+      "status": "posted",
       "due": "2026-12-25T12:00:00-05:00",
       "platforms": [
         "ig",
@@ -85,7 +85,8 @@
       "video": "~/Library/Mobile Documents/com~apple~CloudDocs/projects/activity-log/marketing/2026-12-25/export-final.mp4",
       "caption": "Want your sessions in a spreadsheet? 📊\n\nWith Pro, export your activity log to Excel and keep your data.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
       "yt_title": "Take your sessions to Excel #shorts",
-      "yt_description": "With Pro, export your activity log to Excel and keep your data.\n\nGet it here: https://activitylog.ca/?src=yt_2026-12-25-export\n\n#activitylogapp #timetracking #productivity #habits"
+      "yt_description": "With Pro, export your activity log to Excel and keep your data.\n\nGet it here: https://activitylog.ca/?src=yt_2026-12-25-export\n\n#activitylogapp #timetracking #productivity #habits",
+      "posted": "2026-12-25T17:13:30+00:00"
     },
     {
       "id": "2026-12-28-calendar",

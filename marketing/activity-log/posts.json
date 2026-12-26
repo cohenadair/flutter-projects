@@ -806,6 +806,29 @@
           }
         }
       ]
+    },
+    {
+      "id": "2026-12-25-export",
+      "posted": "2026-12-25T17:13:30+00:00",
+      "video": "/Users/cohen/Library/Mobile Documents/com~apple~CloudDocs/projects/activity-log/marketing/2026-12-25/export-final.mp4",
+      "caption": "Want your sessions in a spreadsheet? 📊\n\nWith Pro, export your activity log to Excel and keep your data.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
+      "yt_title": "Take your sessions to Excel #shorts",
+      "results": {
+        "ig": {
+          "media_id": "18396440779231093",
+          "url": "https://www.instagram.com/reel/DhYSVKWyDjp/"
+        },
+        "fb": {
+          "video_id": "1595455402636249",
+          "url": "https://www.facebook.com/reel/1595455402636249/"
+        },
+        "yt": {
+          "video_id": "FFoc4NjZj1o",
+          "url": "https://youtube.com/shorts/FFoc4NjZj1o",
+          "privacy": "public"
+        }
+      },
+      "metrics": []
     }
   ]
 }
