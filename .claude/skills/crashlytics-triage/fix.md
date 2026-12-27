@@ -314,6 +314,10 @@ guarantees each PR's diff is exactly that issue's fix.
 - Run the affected tests (and `dart format`) before proposing a PR — use the
   `run-flutter-tests` skill or a targeted `flutter test` run scoped to the
   changed files.
+- **When asked to downgrade an issue's log level**, check whether the log line
+  is shared, and downgrade only the failure in that issue (e.g. HTTP
+  502/503/504, not every non-200). Real errors, such as a rejected API key,
+  must still reach Crashlytics (user, 2026-12-26).
 - List possible side effects of the fix (per the collaboration preference in
   `CLAUDE.md`) before moving to the PR step.
 
