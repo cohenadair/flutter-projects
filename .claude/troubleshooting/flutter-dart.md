@@ -233,6 +233,17 @@
   `databaseFactory.setDatabasesPath(dir.path)` in every test. See `stubReplace`
   in `anglers-log/mobile/test/local_database_manager_test.dart`.
 
+### `flutter test` exits 1 with "Failed to get the install name of LocalFile"
+
+- **Symptom:** a run ends without running any test, with `Failed to get the
+  install name of LocalFile: '.../build/native_assets/macos/objective_c.dylib'`
+  and `otool-classic: can't open file`.
+- **Seen:** activity-log, 2026-12-26, two shards started together.
+- **Cause:** two `flutter test` processes in one project rebuild the same
+  `build/native_assets` folder at the same time.
+- **Fix:** rerun the failed shard on its own. Run different projects in
+  parallel instead of shards of one project.
+
 ### `flutter test --total-shards` fails with PathNotFoundException
 
 - **Symptom:** `PathNotFoundException: Cannot open file, path =

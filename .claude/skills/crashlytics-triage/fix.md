@@ -270,9 +270,11 @@ guarantees each PR's diff is exactly that issue's fix.
    ```
    `<base>` is `origin/<default-branch>` or the earlier issue's branch name,
    per the exception above.
-   Gitignored config (`firebase.json`, Firebase options, plists,
-   pro-iq's `dart-defines/`) isn't in the new worktree. Copy it from the
-   main checkout before building (list in
+   Gitignored config (`assets/sensitive.properties`, `firebase.json`,
+   Firebase options, plists, pro-iq's `dart-defines/`) isn't in the new
+   worktree. Copy it from the main checkout before the first test or build;
+   without `sensitive.properties`, even `flutter test` fails with `Failed to
+   build asset bundle` (list in
    `.claude/troubleshooting/ios-xcode-spm.md` → Worktrees).
    Run `flutter pub get` in it before the first `dart format`, or the
    formatter reformats dozens of unrelated files (see

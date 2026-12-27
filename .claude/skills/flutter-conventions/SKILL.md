@@ -279,7 +279,8 @@ When a wrapper or manager that exists in a downstream project (`pro-iq`,
   private `static const`, and have the test hardcode the same duration and
   advance fake time past it (`FakeAsync().run` from
   `package:quiver/testing/async.dart` in unit tests, `tester.pump(duration)`
-  in widget tests). Example in `flutter-coding-standards`.
+  in widget tests). tapd doesn't depend on `quiver`: use `testWidgets` and
+  `tester.pump(duration)` there for unit tests too. Example in `flutter-coding-standards`.
 
 ## Widget structure
 
