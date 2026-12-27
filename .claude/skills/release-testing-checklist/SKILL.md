@@ -57,8 +57,10 @@ The **Obsidian folder** column is the project's folder under
 |---|---|---|
 | Activity Log | iOS, Android | `Activity Log` |
 | Anglers' Log | iOS, Android | `Anglers' Log` |
-| Pro IQ | iOS, Android, macOS | `Freelance/Pro IQ` |
 | Tapd | iOS, Android | `Tapd` |
+
+Pro IQ is freelance work, developed separately: don't create, update, or run
+its checklists unless the user asks for one by name.
 
 If the sub-project isn't in this table, ask the user which platforms it
 ships to and which Obsidian folder it uses, then add a row here so future
@@ -284,6 +286,14 @@ checklist", "run the tests for me in an emulator").
 1. Drive the simulator or emulator, using `verify-feature` for setup.
 2. Check off (`- [x]`) each item, or platform sub-item, only after performing
    it on that platform and seeing the expected result.
+   For "upgrade from the store version" items, build the last release tag in
+   a temporary worktree (each app with the `adair-flutter-lib` tag it shipped
+   with), seed it, install the new build over it, then compare the stored data
+   as well as the screens. Say in the report that both were debug builds.
+   These can't be verified here, so leave them unchecked: purchases and Pro
+   status (store account), Rate buttons (the simulator has no App Store, and
+   the emulator's Play Store asks for a Google sign-in), and Google sign-in
+   or backup items.
 3. Send screenshots for the items where the user would want to judge the
    result.
 4. Finish by listing the issues found and every item you couldn't verify,

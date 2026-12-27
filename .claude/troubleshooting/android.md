@@ -12,6 +12,18 @@
   adb screenshots and input work headless.
 - **Related:** `reproduce-bug` devices.md → Android (check memory first).
 
+### Every screenshot takes ~10 s and taps land late
+
+- **Symptom:** `adb exec-out screencap` takes about 10 s, `android.sh` times
+  out, and a tap's result shows up several steps later. The emulator log says
+  `Software GL rendering will be used due to system memory pressure`.
+- **Seen:** tapd and activity-log, 2026-12-27.
+- **Cause:** too little free memory at boot, often right after builds or an
+  iOS simulator, so the emulator picks software graphics until it restarts.
+- **Fix:** `adb emu kill`, then boot with `-no-window -no-snapshot`
+  (screenshots dropped to 0.5 s). Until then, `adb emu screenrecord
+  screenshot <dir>` captures from the host in about 0.5 s.
+
 ### Emulator hangs on boot (`offline` in adb) or crawls
 
 - **Symptom:** the VM sits idle and `adb devices` shows `offline`, or the
