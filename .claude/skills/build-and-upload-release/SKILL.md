@@ -44,6 +44,12 @@ If the user's request doesn't name one and it's not obvious from context
 (e.g. continuing a prior run discussed in this conversation), ask which
 project before doing anything else.
 
+**Several projects in one request:** settle every project's Step 2, 6 and 7
+questions together, then build one project at a time, because each build
+already runs its platforms in parallel. Start the projects with nothing left
+to answer while the user decides the rest, and repeat the Step 5 and Step 8
+checks before each build.
+
 ## Step 2 — Prompt for the version number immediately
 
 **"RC build"** means an ordinary run of this skill (TestFlight and the Play
@@ -210,6 +216,8 @@ for its version would need a new build and upload to fix it.
    shows the proposed entries (every locale) for approval before it edits
    anything. **Don't start the build until the user has approved the
    wording.** A yes to "add the entry" doesn't count as approving it.
+   Put the full wording in a chat message, not in a question card's
+   option preview, because the user couldn't see it there.
    Build only once the approved entry exists, or if the user explicitly
    says to release without it.
 5. If the entry exists but is uncommitted, say so in the final report
