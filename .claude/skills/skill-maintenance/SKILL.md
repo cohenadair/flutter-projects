@@ -153,7 +153,8 @@ adopts what's better. The weekly scheduled task runs it after Sweep.
    no changes".
 2. **For each new model**, read its "Prompting Claude <model>" page and
    migration guide with the Claude docs tools (`search_docs`, `get_doc`),
-   or on platform.claude.com if those are missing. Don't work from memory.
+   or on platform.claude.com if those are missing (`curl` its `/llms.txt` for
+   the page list; each page is served as `.md`). Don't work from memory.
    Look in the skills for:
    - instructions the guide says the model no longer needs, or that now
      cause over-triggering, over-verifying, or verbosity;
