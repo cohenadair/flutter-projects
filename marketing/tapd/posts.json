@@ -274,6 +274,29 @@
         }
       },
       "metrics": []
+    },
+    {
+      "id": "2026-12-28-fruit",
+      "posted": "2026-12-28T17:13:27+00:00",
+      "video": "/Users/cohen/Library/Mobile Documents/com~apple~CloudDocs/projects/tapd/marketing/2026-12-28/fruit-final.mp4",
+      "caption": "Grapes or blueberries? Quick! 🍇\n\nTap only the fruit that matches the target. Unlock the Fruit set with coins you earn by playing.\n\nFree to play on iPhone & Android → link in bio\n\n#tapd #mobilegame #arcadegame #reflexgame",
+      "yt_title": "Don't mix up your fruit #shorts",
+      "results": {
+        "ig": {
+          "media_id": "18140401024785043",
+          "url": "https://www.instagram.com/reel/DhgAtz1ppEn/"
+        },
+        "fb": {
+          "video_id": "1884768255877601",
+          "url": "https://www.facebook.com/reel/1884768255877601/"
+        },
+        "yt": {
+          "video_id": "f3IHH4t5Jbo",
+          "url": "https://youtube.com/shorts/f3IHH4t5Jbo",
+          "privacy": "public"
+        }
+      },
+      "metrics": []
     }
   ]
 }

@@ -1938,6 +1938,29 @@
         }
       },
       "metrics": []
+    },
+    {
+      "id": "2026-12-28-search",
+      "posted": "2026-12-28T17:12:37+00:00",
+      "video": "/Users/cohen/Library/Mobile Documents/com~apple~CloudDocs/projects/anglers-log/marketing/2026-12-28/search-final.mp4",
+      "caption": "When did you catch that big walleye? 🔍\n\nSearch your catches in Anglers' Log by species, fishing spot, bait or even your notes.\n\nFree to start on iPhone & Android → link in bio\n\n#fishing #fishingtips #fishinglife #anglerslog #anglerslogapp",
+      "yt_title": "Find any catch you've logged 🔍 #shorts",
+      "results": {
+        "ig": {
+          "media_id": "18123841084974120",
+          "url": "https://www.instagram.com/reel/DhgAmiNpoxA/"
+        },
+        "fb": {
+          "video_id": "1716466886945422",
+          "url": "https://www.facebook.com/reel/1716466886945422/"
+        },
+        "yt": {
+          "video_id": "YnUJYTV0b1k",
+          "url": "https://youtube.com/shorts/YnUJYTV0b1k",
+          "privacy": "public"
+        }
+      },
+      "metrics": []
     }
   ]
 }

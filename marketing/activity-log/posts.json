@@ -829,6 +829,29 @@
         }
       },
       "metrics": []
+    },
+    {
+      "id": "2026-12-28-calendar",
+      "posted": "2026-12-28T17:19:31+00:00",
+      "video": "/Users/cohen/Library/Mobile Documents/com~apple~CloudDocs/projects/activity-log/marketing/2026-12-28/calendar-final.mp4",
+      "caption": "Which days did you actually work out? 📅\n\nWith Activity Log Pro, a calendar shows what you did each day. Tap a day to see every session.\n\nFree to start, link in bio.\n\n#activitylogapp #timetracking #productivity #habits",
+      "yt_title": "Which days did you work out? #shorts",
+      "results": {
+        "fb": {
+          "video_id": "1904840947175824",
+          "url": "https://www.facebook.com/reel/1904840947175824/"
+        },
+        "yt": {
+          "video_id": "zHIr4JRRc_U",
+          "url": "https://youtube.com/shorts/zHIr4JRRc_U",
+          "privacy": "public"
+        },
+        "ig": {
+          "media_id": "17981766356938452",
+          "url": "https://www.instagram.com/reel/DhgLNmzJPB2/"
+        }
+      },
+      "metrics": []
     }
   ]
 }
