@@ -84,7 +84,7 @@
   in one Bash call.
 - **Fix:** `cd <repo> &&` before *every* repo-specific command, and put
   destructive multi-repo operations in separate Bash calls.
-- **Related:** memory `feedback_git_multirepo_bash_cd.md`.
+- **Related:** `.claude/CLAUDE.md` → Git.
 
 ### `git worktree remove` refuses: "working trees containing submodules cannot be moved or removed"
 
@@ -191,7 +191,7 @@
 - **Fix:** the user restarts the dev server. To check a change compiles,
   use `npx tsc --noEmit` instead; check for a running `next dev`
   (`ps aux | grep "next dev"`) before any `next build`.
-- **Related:** memory `feedback_no_next_build_alongside_dev_server.md`.
+- **Related:** `.claude/CLAUDE.md` → Devices, builds & running sessions.
 
 ## Generated HTML
 

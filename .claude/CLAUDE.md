@@ -10,6 +10,50 @@
 
 ---
 
+# Git
+
+- **Never unstage files, even temporarily.** Staging tracks what the user has
+  reviewed, and `git stash` / `git stash pop` flattens it. To compare or
+  isolate a change, copy the files to the scratchpad and restore them, or use
+  `git diff` / `git show`. If only a stash would work, ask first.
+- **Never stage or commit submodule pointer updates in this parent repo**,
+  even when asked to commit the working tree changes. Stage other files by
+  path, leave the pointers modified, and say so; the user bumps them.
+- **`cd <repo> &&` before every repo-specific git command** in a multi-repo
+  Bash call, and put destructive multi-repo operations in separate calls. A
+  missing `cd` once deleted a tag on the wrong remote.
+- **Squash merges keep only the title:**
+  `gh pr merge <n> --squash --delete-branch --body ""`. Afterwards, check
+  that `git log -1 --format=%b <merge-sha>` is empty.
+- **Delete a PR's branch right after merging it**, remote and local. Never
+  delete the default branch or `pr-media` (it holds PR evidence images).
+
+---
+
+# Devices, builds & running sessions
+
+- **Never kill the user's own `flutter run` / dart sessions**, even when they
+  block a `flutter clean` or build. Ask the user to stop them.
+- **Run at most one iOS simulator or Android emulator at a time.** Reuse a
+  booted one of the right platform; shut down any others without asking, and
+  confirm they're gone before booting. The exception is a device running the
+  user's own `flutter run`: ask. Mention any device you shut down.
+- **Never create simulators or AVDs; use the existing ones** (Android:
+  `Pixel_9_Pro`; the `Screenshots_*` AVDs belong to the capture tool). Wiping
+  the app under test's data is fine. Don't erase a whole device or edit an
+  AVD's `config.ini`, except: if the emulator is too full to install a build
+  (`INSTALL_FAILED_INSUFFICIENT_STORAGE`), boot it with `-wipe-data` without
+  asking. If no device fits, say it couldn't be tested.
+- **Never suggest CocoaPods** (`Podfile`, `pod install`, podspec flags).
+  Every project uses Swift Package Manager. Answer native dependency
+  questions from `Package.resolved` under
+  `ios/Runner.xcworkspace/xcshareddata/swiftpm/`.
+- **Never run `next build` where `next dev` is running** (e.g.
+  `screenshots/studio`); it corrupts the shared `.next/`. Use
+  `npx tsc --noEmit`.
+
+---
+
 # Flutter code
 
 - **Before writing, editing, reviewing, or testing any Dart code — even a
