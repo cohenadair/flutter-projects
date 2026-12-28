@@ -114,6 +114,22 @@
 
 ## Shell (zsh)
 
+### `rm` denied by "a built-in Claude Code safety check, not by the user"
+
+- **Symptom:** `Permission for this command was denied by a built-in Claude
+  Code safety check, not by the user. The check stops removals that can
+  delete far more than intended`. The whole Bash call is refused, so nothing
+  else in it runs either.
+- **Seen:** four sessions, 2026-12-22 to 2026-12-27 (scratchpad cleanup and
+  worktree removal in multi-command scripts).
+- **Cause:** the `rm` target can't be resolved before running: a variable
+  that may be empty (`$W/*.csv`), or an `rm` inside a quoted string, `eval`,
+  or shell syntax the check can't parse.
+- **Fix:** write scripts so it doesn't trigger: use a literal absolute path,
+  or `"${W:?}"/*.csv`, and keep the `rm` out of quoted strings and loops. If
+  the message says the removal needs the user, don't resend it in another
+  form: run the rest without it and tell the user what's left to delete.
+
 ### `(eval):1: = not found` / `===== not found`
 
 - **Cause:** in zsh, an unquoted word that starts with `=` (e.g.

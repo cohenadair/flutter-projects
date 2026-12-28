@@ -154,8 +154,11 @@
 
 - **Seen:** tapd Android and iOS, crashlytics-triage and an RC sound
   investigation, 2026-12-03 and 2026-12-06.
+- **Newer wording (2026-12-25):** `Must specify 'filter.issueId' parameter
+  (required even when 'filter.issueVariantId' is set…`. A variant ID alone
+  is no longer enough.
 - **Cause:** `crashlytics_list_events` can't list events app-wide; it only
-  lists one issue's (or variant's) events.
+  lists one issue's events.
 - **Fix:** get the issue IDs first from `crashlytics_get_report`
   (`topIssues`), then call `crashlytics_list_events` with
   `filter.issueId` for each issue you need samples from.
