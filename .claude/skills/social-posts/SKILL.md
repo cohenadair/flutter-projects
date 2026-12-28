@@ -229,7 +229,8 @@ For a Tapd still, use the game's own audio (`build_audio` in
 1. Add the item to `queue.json`: `id` (`YYYY-MM-DD-<slug>`), `status:
    "draft"`, `due` (ISO with the user's UTC offset on that date), `platforms`,
    `video`, `caption`, `yt_title`, `yt_description`.
-2. `validate` it, then show the user the video and the post text.
+2. `validate` it (it doesn't read the queue: pass `--video`, `--caption` and
+   the `--yt-…` text), then show the user the video and the post text.
 3. **Posting publishes publicly, so only the user's own approval in chat
    turns `"draft"` into `"pending"`.** Nothing without `"pending"` posts.
 
