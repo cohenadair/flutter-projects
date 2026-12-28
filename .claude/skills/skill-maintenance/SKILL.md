@@ -31,7 +31,7 @@ the next run. This skill is how.
 | A Dart/Flutter code rule | `flutter-conventions` (`SKILL.md`, `tests.md`, `firestore-protos.md`) |
 | Error → cause → fix, tool or API quirks | `.claude/troubleshooting/<area>.md` (see its README) |
 | User preferences and project state | Memory, not the repo |
-| Collaboration preferences for every task | `.claude/CLAUDE.md` |
+| Collaboration preferences for every task, and any rule that must always hold (since Claude Code 2.1.348 `MEMORY.md` isn't presented as instructions to follow exactly) | `.claude/CLAUDE.md` |
 
 Never put the same fact in two places; link instead. A skill keeps the
 decision tables it acts on (e.g. `build-and-upload-release`'s retry
