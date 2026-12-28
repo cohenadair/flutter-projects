@@ -108,7 +108,11 @@ Drive the app:
 
 - **iOS**: `mcp__Claude_Code_iOS_Simulator__control` (`screenshot`, `tap`,
   `swipe`, `text`, `press_key`). Coordinates are device points from the
-  latest screenshot.
+  latest screenshot. Pass the same `device` (UDID) on every call, including
+  `screenshot`. Tapping by label (`marker`) is often refused in the Flutter
+  apps with "would go to the element listed below" (a `ScrollArea` covers
+  the page): after a screenshot confirms nothing is really on top, tap the
+  `x`, `y` the message gives.
 - **Android**: `scripts/android.sh` in this skill's folder: `shot`, `tap`
   (in the 40% view's coordinates), `type`, `settle`, `focus`, `launch`,
   `fresh`. Run it without arguments for usage. It waits for the screen to
