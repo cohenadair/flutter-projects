@@ -39,7 +39,8 @@ couldn't be tested.
 
 **Access needs the user's OK.** The simulator tools refuse a device until
 the user attaches it in the simulator panel and clicks "Let Claude use it".
-That's once per device. Call `attach` as soon as the device is booted. If
+That's once per device. Call `attach` first, before building: it boots the
+simulator if it's off (pass `device`), so don't boot it separately. If
 access hasn't been granted, ask the user right away (they may be working
 remotely and unable to see the panel), and offer Android as the fallback
 only if the bug isn't iOS-specific.
@@ -107,8 +108,10 @@ each app's Xcode project and `android/app/build.gradle*`.
 Drive the app:
 
 - **iOS**: `mcp__Claude_Code_iOS_Simulator__control` (`screenshot`, `tap`,
-  `swipe`, `text`, `press_key`). Coordinates are device points from the
-  latest screenshot. Pass the same `device` (UDID) on every call, including
+  `swipe`, `text`, `press_key`). Coordinates are pixels of the
+  latest screenshot, not Flutter's logical points. `inspect`, or
+  `read_screen: true` on an input, lists elements with their frames, so use
+  a screenshot only for what text can't show. Pass the same `device` (UDID) on every call, including
   `screenshot`. Tapping by label (`marker`) is often refused in the Flutter
   apps with "would go to the element listed below" (a `ScrollArea` covers
   the page): after a screenshot confirms nothing is really on top, tap the
